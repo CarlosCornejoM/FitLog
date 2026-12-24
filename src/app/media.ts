@@ -71,7 +71,7 @@ export async function deleteExerciseImage(name: string) {
 
 const EXERCISE_MEDIA_REV = '02e4fd1a676455a4a7624d8d2d96cb8e2fd59e70'
 const EXERCISE_MEDIA_BASE = `https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/${EXERCISE_MEDIA_REV}/media/`
-const exerciseSlug = (name: string) => name.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const exerciseSlug = (name: string) => name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 /** Identificadores candidatos del dataset; solo se solicitan animaciones GIF. */
 export function exerciseDatasetCandidates(id: number, name: string): string[] {
   return [...new Set([exerciseGifs[id], exerciseSlug(englishName(name)), exerciseSlug(name)].filter((v): v is string => !!v))]
