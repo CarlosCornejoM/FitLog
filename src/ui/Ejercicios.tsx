@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useDB } from '../app/estado'
-import { deleteExerciseImage, exerciseDatasetCandidates, exerciseImage, saveExerciseImage } from '../app/media'
+import { deleteExerciseImage, exerciseDatasetCandidates, exerciseImage, findExerciseDatasetEntry, loadExerciseDataset, saveExerciseImage, type ExerciseDatasetCatalog, type ExerciseDatasetEntry } from '../app/media'
 import { fetchPage, native } from '../app/nativo'
 import { go, replace } from '../app/ruta'
 import { cutoffFor } from '../core/cuerpo'
@@ -35,35 +35,13 @@ function Edit({ id, onClose }: { id: number | null; onClose: () => void }) {
 }
 
 
-interface DatasetExercise {
-  id: string; name: string; category: string; mechanic?: string; laterality: string
-  equipment: string[]; muscles: { primary: string[]; secondary: string[] }; metrics: string[]
-  variantOf?: string; steps: string[]; tips: string[]
-}
-interface DatasetTaxonomy {
-  [key: string]: any
-}
-interface DatasetCatalog { exercises: DatasetExercise[]; byId: Map<string, DatasetExercise>; taxonomy: DatasetTaxonomy }
-const DATASET_SITE = 'https://laurentwu.github.io/open-exercises-dataset/'
+type DatasetExercise = ExerciseDatasetEntry
+type DatasetCatalog = ExerciseDatasetCatalog
 const DATASET_RAW = 'https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/02e4fd1a676455a4a7624d8d2d96cb8e2fd59e70/'
-let datasetCatalogPromise: Promise<DatasetCatalog> | null = null
 async function datasetJson(url: string) {
   const r = await fetch(url, { cache: 'force-cache' })
   if (!r.ok) throw new Error(`Dataset HTTP ${r.status}`)
   return r.json()
-}
-/** Carga el índice inglés una sola vez: contiene pasos, consejos y relaciones entre variantes. */
-function loadDatasetCatalog(): Promise<DatasetCatalog> {
-  if (!datasetCatalogPromise) datasetCatalogPromise = (async () => {
-    const index = await datasetJson(DATASET_SITE + 'data/index.json')
-    const [language, taxonomy] = await Promise.all([
-      datasetJson(new URL(index.files.languages.en, DATASET_SITE).toString()),
-      datasetJson(new URL(index.files.taxonomy, DATASET_SITE).toString()),
-    ])
-    const exercises = language.exercises as DatasetExercise[]
-    return { exercises, byId: new Map(exercises.map(e => [e.id, e])), taxonomy }
-  })().catch(e => { datasetCatalogPromise = null; throw e })
-  return datasetCatalogPromise
 }
 function useDatasetExercise(id: number, name: string) {
   const [result, setResult] = useState<{ exercise: DatasetExercise; catalog: DatasetCatalog } | null>(null)
@@ -74,20 +52,21 @@ function useDatasetExercise(id: number, name: string) {
     if (!name) { setLoading(false); return () => { live = false } }
     const candidates = exerciseDatasetCandidates(id, name)
     ;(async () => {
-      let catalog: DatasetCatalog | null = null
-      try { catalog = await loadDatasetCatalog() } catch { /* se intenta el JSON individual */ }
+      try {
+        const catalog = await loadExerciseDataset()
+        const exercise = findExerciseDatasetEntry(id, name, catalog)
+        if (live && exercise) { setResult({ exercise, catalog }); return }
+      } catch { /* fallback a los JSON individuales */ }
       for (const slug of candidates) {
-        const found = catalog?.byId.get(slug)
-        if (found && catalog) { if (live) setResult({ exercise: found, catalog }); return }
         try {
           const [meta, locale, taxonomy] = await Promise.all([
             datasetJson(DATASET_RAW + `exercises/${slug}.json`),
             datasetJson(DATASET_RAW + `locales/en/exercises/${slug}.json`),
-            catalog ? Promise.resolve(catalog.taxonomy) : datasetJson(DATASET_RAW + 'locales/en/taxonomy.json'),
+            datasetJson(DATASET_RAW + 'locales/en/taxonomy.json'),
           ])
           const exercise = { ...meta, ...locale } as DatasetExercise
           const fallback: DatasetCatalog = { exercises: [exercise], byId: new Map([[exercise.id, exercise]]), taxonomy }
-          if (live) setResult({ exercise, catalog: catalog ?? fallback })
+          if (live) setResult({ exercise, catalog: fallback })
           return
         } catch { /* siguiente identificador candidato */ }
       }
