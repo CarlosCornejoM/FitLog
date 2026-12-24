@@ -105,11 +105,15 @@ export function loadExerciseDataset(): Promise<ExerciseDatasetCatalog> {
 const datasetNorm = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 /** Busca primero por ID y luego por nombre/alias inglés exacto, sin emparejamientos aproximados. */
 export function findExerciseDatasetEntry(id: number, name: string, catalog: ExerciseDatasetCatalog): ExerciseDatasetEntry | undefined {
-  const bySlug = exerciseDatasetCandidates(id, name).map(slug => catalog.byId.get(slug)).find(Boolean)
-  if (bySlug) return bySlug
+  const slugMatches = exerciseDatasetCandidates(id, name).map(slug => catalog.byId.get(slug)).filter((e): e is ExerciseDatasetEntry => !!e)
+  const withGif = slugMatches.find(e => !!e.media?.gif)
+  if (withGif) return withGif
   const target = datasetNorm(englishName(name))
   const matches = catalog.exercises.filter(e => datasetNorm(e.name) === target || (e.aliases ?? []).some(a => datasetNorm(a) === target))
-  return matches.length === 1 ? matches[0] : undefined
+  const matchingGif = matches.filter(e => !!e.media?.gif)
+  if (matchingGif.length === 1) return matchingGif[0]
+  if (matches.length === 1) return matches[0]
+  return slugMatches[0]
 }
 export async function resolveExerciseGif(id: number, name: string): Promise<string | null> {
   try {
