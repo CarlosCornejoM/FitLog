@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { addDays, isDate, today, type ISO } from '../core/fechas'
 import { leave, syncNow, useDB, useSync } from '../app/estado'
 import { saveExerciseImage, savePhoto } from '../app/media'
 import { native, saveFile } from '../app/nativo'
@@ -11,7 +12,7 @@ import { bodyRows } from '../core/cuerpo'
 import { importDesktop } from '../core/importar'
 import { commit, importPeriods, normalizePhases, periods, state } from '../core/rutina'
 import * as se from '../core/series'
-import { clearSimulation, loadSimulation, simulated, YEARS } from '../core/simulacion'
+import { clearSimulation, loadSimulation, simulated, simulationStart, YEARS } from '../core/simulacion'
 import * as st from '../core/storage'
 import { attempt, Danger, Field, FileButton, Head, Num, Sheet, Switch, toast } from './base'
 import { Reference } from './Cuerpo'
@@ -32,9 +33,38 @@ function AccountPanel() {
     {del && <Danger label="Eliminar cuenta, datos y fotos" onConfirm={async () => { await authCall('delete-user', { password: del }); await leave(true) }} />}</>
 }
 function Stages() {
-  const rows = bodyRows(), [t, setT] = useState(st.getSetting('body_periods') || (rows.length ? an.serializeBodyPeriods(an.defaultBodyPeriods(rows[0][0])) : ''))
-  return <><p className="small muted">Una etapa por línea: tipo, inicio y fin. Tipos: bulk, cut o normo.</p><textarea className="input" rows={9} value={t} placeholder="bulk 2026-01-05 2026-06-01" onChange={e => setT(e.target.value)} />
-    <button className="btn main full" onClick={() => attempt(() => { st.setSetting('body_periods', an.serializeBodyPeriods(an.parseBodyPeriods(t))); toast('Etapas guardadas') })}>Guardar</button></>
+  const rows = bodyRows(), first = simulationStart() ?? rows[0]?.[0] ?? today()
+  const [periods, setPeriods] = useState<an.BodyPeriod[]>(() => an.loadBodyPeriods(first))
+  const [weeks, setWeeks] = useState(8)
+  const change = (index: number, next: an.BodyPeriod) => setPeriods(old => old.map((p, i) => i === index ? next : p))
+  const add = (kind: an.Kind) => {
+    const start = periods[periods.length - 1]?.[2] ?? first
+    setPeriods(old => [...old, [kind, start, addDays(start, weeks * 7)]])
+  }
+  const names: Record<an.Kind, string> = { bulk: 'Volumen', cut: 'Definición', normo: 'Mantenimiento' }
+  return <div className="stack">
+    <p className="small muted">Define el orden y las fechas de cada etapa con controles visuales. Las fechas finales no se incluyen en la etapa siguiente.</p>
+    {periods.map(([kind, start, end], i) => <div className="card stage-editor" key={i}>
+      <div className="row between"><strong>Etapa {i + 1} · {names[kind]}</strong><button className="btn plain small" onClick={() => setPeriods(old => old.filter((_, j) => j !== i))}>Quitar</button></div>
+      <div className="stage-types">
+        {(['bulk', 'cut', 'normo'] as an.Kind[]).map(k => <button key={k} className={'btn ' + (kind === k ? 'main' : '')} aria-pressed={kind === k} onClick={() => change(i, [k, start, end])}>{names[k]}</button>)}
+      </div>
+      <div className="grid2">
+        <Field label="Inicio"><input className="input" type="date" value={start} onChange={e => isDate(e.target.value) && change(i, [kind, e.target.value, end])} /></Field>
+        <Field label="Fin"><input className="input" type="date" value={end} onChange={e => isDate(e.target.value) && change(i, [kind, start, e.target.value])} /></Field>
+      </div>
+    </div>)}
+    <div className="card stack">
+      <strong>Añadir una etapa</strong>
+      <div className="stage-types">{([4, 8, 12, 16] as const).map(n => <button key={n} className={'btn ' + (weeks === n ? 'main' : '')} aria-pressed={weeks === n} onClick={() => setWeeks(n)}>{n} semanas</button>)}</div>
+      <div className="stage-types">
+        <button className="btn" onClick={() => add('bulk')}>+ Volumen</button>
+        <button className="btn" onClick={() => add('cut')}>+ Definición</button>
+        <button className="btn" onClick={() => add('normo')}>+ Mantenimiento</button>
+      </div>
+    </div>
+    <button className="btn main full" onClick={() => attempt(() => { const parsed = an.parseBodyPeriods(an.serializeBodyPeriods(periods)); st.setSetting('body_periods', an.serializeBodyPeriods(parsed)); toast('Etapas guardadas') })}>Guardar etapas</button>
+  </div>
 }
 function Scale() {
   const [url, setUrl] = useState(st.getSetting('openscale_drive_url')), [user, setUser] = useState(st.getSetting('openscale_drive_user')), [sel, setSel] = useState(ba.importSelection()), [fields, setFields] = useState(false), done = (n: number) => toast(n ? `${n} días actualizados` : 'Ya estaba al día')
