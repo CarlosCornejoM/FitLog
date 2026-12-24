@@ -94,6 +94,10 @@ export interface Loaded { sets: number; body: number; meas: number }
 const TABLES = [['sets', 'json_array(id)'], ['body', 'json_array(date)'], ['scale', 'json_array(date)'], ['meas', 'json_array(date,site)']] as const
 const counts = (): Loaded => { const c = Object.fromEntries(st.query('SELECT tbl,COUNT(*) FROM _demo GROUP BY tbl')); return { sets: c.sets ?? 0, body: c.body ?? 0, meas: c.meas ?? 0 } }
 export const simulated = () => st.query('SELECT 1 FROM _demo LIMIT 1').length > 0
+export const simulationStart = (): ISO | null => {
+  const value = st.query("SELECT MIN(json_extract(pk,'$[0]')) FROM _demo WHERE tbl='body'")[0]?.[0]
+  return typeof value === 'string' ? value as ISO : null
+}
 const wipe = () => { for (const [t, pk] of TABLES) st.con.run(`DELETE FROM ${t} WHERE ${pk} IN (SELECT pk FROM _demo WHERE tbl='${t}')`); st.con.run('DELETE FROM _demo') }
 
 /** Quita solo lo simulado que no se haya editado. */
