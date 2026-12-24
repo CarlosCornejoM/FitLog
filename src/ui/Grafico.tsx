@@ -18,7 +18,7 @@ function ticks(lo: number, hi: number, n = 4) {
 }
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 
-/** Gráfico temporal: arrastre para desplazar, pellizco para zoom y pulsación larga para consultar ecuaciones. */
+/** Gráfico temporal: arrastre para desplazar y pellizco para zoom. */
 export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, equations = [] }: {
   lines: Line[]; unit?: string; dec?: number; refs?: [number, string][]; areas?: Area[]; from?: ISO | null; equations?: string[]
 }) {
@@ -26,7 +26,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
   const [W, setW] = useState(340), [at, setAt] = useState<number | null>(null), [table, setTable] = useState(false)
   const [viewState, setViewState] = useState<View | null>(null), [equationOpen, setEquationOpen] = useState(false)
   const pointers = useRef(new Map<number, Point>()), gesture = useRef<Gesture | null>(null)
-  const holdTimer = useRef<number | null>(null), moved = useRef(false), held = useRef(false)
+  const moved = useRef(false)
 
   useEffect(() => {
     const f = () => { if (box.current) setW(box.current.clientWidth) }
@@ -34,7 +34,6 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     return () => window.removeEventListener('resize', f)
   }, [table])
   useEffect(() => { setViewState(null); setAt(null) }, [lines, from])
-  useEffect(() => () => { if (holdTimer.current !== null) window.clearTimeout(holdTimer.current) }, [])
 
   const data = useMemo(() => lines.map(l => ({
     ...l,
@@ -86,21 +85,16 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     const v = x0 + ((localX(clientX) - L) / plotW) * (x1 - x0)
     setAt(xs.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a))
   }
-  const clearHold = () => {
-    if (holdTimer.current !== null) window.clearTimeout(holdTimer.current)
-    holdTimer.current = null
-  }
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     const pts = [...pointers.current.values()]
     if (pts.length === 1) {
-      moved.current = false; held.current = false; setAt(null)
+      moved.current = false; setAt(null)
       gesture.current = { kind: 'pan', startX: e.clientX, startY: e.clientY, startView: view }
-      if (equations.length) holdTimer.current = window.setTimeout(() => { held.current = true; setEquationOpen(true) }, 600)
     } else if (pts.length === 2) {
-      clearHold(); moved.current = true
+      moved.current = true
       gesture.current = { kind: 'pinch', startDistance: Math.max(1, distance(pts[0], pts[1])), startCenter: (pts[0].x + pts[1].x) / 2, startCenterY: (pts[0].y + pts[1].y) / 2, startView: view }
     }
   }
@@ -122,10 +116,10 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
       const yFraction = (localY(g.startCenterY) - T) / plotH, yAnchor = start.y1 - yFraction * (start.y1 - start.y0)
       const nextY1 = yAnchor + ((localY(centerY) - T) / plotH) * ySpan
       setViewState(clampView({ x0: nextX0, x1: nextX0 + span, y0: nextY1 - ySpan, y1: nextY1 }))
-      clearHold(); moved.current = true
+      moved.current = true
     } else if (pts.length === 1 && g?.kind === 'pan') {
       const dx = e.clientX - g.startX, dy = e.clientY - g.startY
-      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) { clearHold(); moved.current = true }
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved.current = true
       if (moved.current) {
         const r = box.current?.getBoundingClientRect(), scaleX = r ? W / Math.max(1, r.width) : 1, scaleY = r ? H / Math.max(1, r.height) : 1
         const shiftX = (dx * scaleX / plotW) * (g.startView.x1 - g.startView.x0)
@@ -136,15 +130,14 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
   }
   const onPointerUp = (e: PointerEvent<HTMLDivElement>, cancelled = false) => {
     const wasActive = pointers.current.has(e.pointerId), touch = e.pointerType === 'touch'
-    clearHold()
-    if (wasActive && !cancelled && touch && !moved.current && !held.current) nearest(e.clientX)
+    if (wasActive && !cancelled && touch && !moved.current) nearest(e.clientX)
     pointers.current.delete(e.pointerId)
     const remaining = [...pointers.current.values()]
     if (remaining.length === 1) {
       gesture.current = { kind: 'pan', startX: remaining[0].x, startY: remaining[0].y, startView: viewState ? { ...viewState, y0: viewState.y0 ?? view.y0, y1: viewState.y1 ?? view.y1 } : view }
       moved.current = true
     } else if (!remaining.length) {
-      gesture.current = null; moved.current = false; held.current = false
+      gesture.current = null; moved.current = false
     }
   }
   const hit = at === null ? [] : data.map((l, i) => ({ l, i, p: l.pts.find(p => p.x === at) })).filter(h => h.p)
@@ -158,7 +151,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     {table ? <div className="scroll"><table className="table num"><thead><tr><th>Fecha</th>{data.map(l => <th key={l.label}>{l.label}{unit && ` (${unit})`}</th>)}</tr></thead>
       <tbody>{[...xs].reverse().map(x => <tr key={x}><td>{dmy(all.find(p => p.x === x)!.d)}</td>{data.map(l => <td key={l.label}>{nf(l.pts.find(p => p.x === x)?.y, dec)}</td>)}</tr>)}</tbody></table></div>
       : <div className="chart" ref={box} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={e => onPointerUp(e)} onPointerCancel={e => onPointerUp(e, true)}
-        onPointerLeave={() => { if (!pointers.current.size) setAt(null) }} onContextMenu={e => { if (equations.length) { e.preventDefault(); setEquationOpen(true) } }} onDoubleClick={() => { setViewState(null); setAt(null) }}>
+        onPointerLeave={() => { if (!pointers.current.size) setAt(null) }} onContextMenu={e => e.preventDefault()} onDoubleClick={() => { setViewState(null); setAt(null) }}>
         <svg height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={lines.map(l => l.label).join(', ')}>
           <defs><clipPath id={clip}><rect x={L} y={T} width={plotW} height={H - T - B} /></clipPath></defs>
           {ticks(y0, y1).map(t => <g key={t}><line x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} stroke="var(--line)" /><text x={L - 7} y={Y(t) + 4} textAnchor="end">{nf(t, 2)}</text></g>)}
@@ -178,8 +171,8 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
       </div>}
     {data.length > 1 && !table && <div className="legend">{data.map((l, i) => <span key={l.label}><i className="key" style={{ background: COLORS[i] }} />{l.label}</span>)}</div>}
     {refs.map(([v, n]) => <p key={n} className="tiny muted">┄ {n}: {nf(v, dec)} {unit}</p>)}
-    {!table && <p className="tiny muted chart-hint">Arrastra para desplazar · pellizca con dos dedos para zoom · {equations.length > 0 && 'mantén presionado para ver ecuaciones · '}doble toque/clic para restablecer.</p>}
-    <div className="row"><button className="btn plain small" onClick={() => setTable(!table)}>{table ? 'Ver gráfico' : 'Ver tabla'}</button>{viewState && <button className="btn plain small" onClick={() => setViewState(null)}>Restablecer zoom</button>}</div>
+    {!table && <p className="tiny muted chart-hint">Arrastra para desplazar · pellizca con dos dedos para zoom · doble toque/clic para restablecer.</p>}
+    <div className="row"><button className="btn plain small" onClick={() => setTable(!table)}>{table ? 'Ver gráfico' : 'Ver tabla'}</button>{equations.length > 0 && <button className="btn plain small" onClick={() => setEquationOpen(true)}>Ver ecuaciones</button>}{viewState && <button className="btn plain small" onClick={() => setViewState(null)}>Restablecer zoom</button>}</div>
     {equationOpen && <Sheet title="Ecuaciones y referencias" onClose={() => setEquationOpen(false)}>
       <div className="stack">{equations.map((eq, i) => <p key={i} className="small">{eq}</p>)}</div>
       <p className="tiny muted" style={{ marginTop: 12 }}>Las estimaciones dependen de la calidad de las mediciones y no sustituyen una medición clínica o instrumental.</p>
