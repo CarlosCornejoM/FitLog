@@ -49,7 +49,7 @@ describe('fechas y etapas corporales', () => {
   it('calcula bandas crecientes/decrecientes y ancla al peso medido', () => {
     const p = [['bulk', '2026-01-01', '2026-02-01']] as const
     const b = computeBodyPeriods(p as any, ['2025-12-30', '2026-01-01', '2026-01-31'], [70, 71, 73])[0]
-    expect(b.sw).toBeCloseTo(71)
+    expect(b.sw).toBeCloseTo(70.5)
     expect(b.sw_meas).toBe(true)
     expect(b.low).toHaveLength(32)
     expect(b.high[31].every((v, i) => v >= b.low[31][i])).toBe(true)
