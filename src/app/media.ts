@@ -76,6 +76,51 @@ const exerciseSlug = (name: string) => name.normalize('NFD').replace(/\p{M}/gu, 
 export function exerciseDatasetCandidates(id: number, name: string): string[] {
   return [...new Set([exerciseGifs[id], exerciseSlug(englishName(name)), exerciseSlug(name)].filter((v): v is string => !!v))]
 }
+
+export interface ExerciseDatasetEntry {
+  id: string; name: string; aliases?: string[]; category: string; mechanic?: string; laterality: string
+  equipment: string[]; muscles: { primary: string[]; secondary: string[] }; metrics: string[]
+  variantOf?: string; steps: string[]; tips: string[]; media?: { gif?: string | null }
+}
+export interface ExerciseDatasetCatalog {
+  exercises: ExerciseDatasetEntry[]
+  byId: Map<string, ExerciseDatasetEntry>
+  taxonomy: Record<string, any>
+}
+let exerciseDatasetCache: Promise<ExerciseDatasetCatalog> | null = null
+/** Catálogo completo oficial (incluye GIF disponible, pasos, consejos y variantes). */
+export function loadExerciseDataset(): Promise<ExerciseDatasetCatalog> {
+  if (!exerciseDatasetCache) exerciseDatasetCache = (async () => {
+    const [dataResponse, taxonomyResponse] = await Promise.all([
+      fetch('https://laurentwu.github.io/open-exercises-dataset/data/en.json', { cache: 'force-cache' }),
+      fetch('https://laurentwu.github.io/open-exercises-dataset/data/taxonomy.json', { cache: 'force-cache' }),
+    ])
+    if (!dataResponse.ok || !taxonomyResponse.ok) throw new Error('No se pudo cargar el catálogo de ejercicios.')
+    const [data, taxonomy] = await Promise.all([dataResponse.json(), taxonomyResponse.json()])
+    const exercises = data.exercises as ExerciseDatasetEntry[]
+    return { exercises, byId: new Map(exercises.map(e => [e.id, e])), taxonomy }
+  })().catch(e => { exerciseDatasetCache = null; throw e })
+  return exerciseDatasetCache
+}
+const datasetNorm = (value: string) => value.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+/** Busca primero por ID y luego por nombre/alias inglés exacto, sin emparejamientos aproximados. */
+export function findExerciseDatasetEntry(id: number, name: string, catalog: ExerciseDatasetCatalog): ExerciseDatasetEntry | undefined {
+  const bySlug = exerciseDatasetCandidates(id, name).map(slug => catalog.byId.get(slug)).find(Boolean)
+  if (bySlug) return bySlug
+  const target = datasetNorm(englishName(name))
+  const matches = catalog.exercises.filter(e => datasetNorm(e.name) === target || (e.aliases ?? []).some(a => datasetNorm(a) === target))
+  return matches.length === 1 ? matches[0] : undefined
+}
+export async function resolveExerciseGif(id: number, name: string): Promise<string | null> {
+  try {
+    const catalog = await loadExerciseDataset()
+    const exercise = findExerciseDatasetEntry(id, name, catalog)
+    return exercise?.media?.gif ? `https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/${EXERCISE_MEDIA_REV}/${exercise.media.gif}` : null
+  } catch {
+    return exerciseDatasetCandidates(id, name)[0] ? `${EXERCISE_MEDIA_BASE}${exerciseDatasetCandidates(id, name)[0]}.gif` : null
+  }
+}
+
 /** Imagen propia; si no existe, usa exclusivamente GIFs del Open Exercises Dataset. */
 export function exerciseImage(id: number, name: string): { path?: string; urls?: string[] } | null {
   const own = st.query('SELECT path FROM exercise_images WHERE k=?', [`exercise:${name}`])[0]?.[0]
