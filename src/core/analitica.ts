@@ -42,7 +42,12 @@ export function defaultBodyPeriods(first: ISO): BodyPeriod[] {
 export function loadBodyPeriods(first: ISO): BodyPeriod[] {
   try {
     const p = parseBodyPeriods(st.getSetting('body_periods'))
-    if (p.length) return p
+    if (p.length > 1) return p
+    if (p.length === 1) {
+      // Una etapa aislada sirve como punto de partida, pero la planificación
+      // inicial se completa con ciclos posteriores para simular varios años.
+      return [...p, ...defaultBodyPeriods(p[0][2])]
+    }
   } catch { /* texto dañado: plan por defecto */ }
   return defaultBodyPeriods(first)
 }
