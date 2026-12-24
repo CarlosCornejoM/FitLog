@@ -26,7 +26,7 @@ function simulateBody(start: ISO, W0: number, periods: ReturnType<typeof parseBo
     const d = addDays(start, day)
     const index = periods.findIndex(([, a, b]) => a <= d && d < b)
     const nextKind: Kind = index < 0 ? 'normo' : periods[index][0]
-    const key = index < 0 ? `gap:${day}` : `period:${index}`
+    const key = index < 0 ? 'gap' : `period:${index}`
     if (key !== current) {
       current = key; kind = nextKind
       const durationDays = index < 0 ? 7 : Math.max(7, (new Date(periods[index][2] + 'T00:00:00Z').getTime() - new Date(periods[index][1] + 'T00:00:00Z').getTime()) / 86400000)
