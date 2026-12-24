@@ -12,7 +12,7 @@ const BULK = [[0.0025, 0.0035], [0.0035, 0.004], [0.004, 0.005]]
 const CUT = [[0.003, 0.005], [0.005, 0.0075], [0.0075, 0.01]]
 const NORMO = [0.03, 0.02, 0.01]
 const PLAN: [Kind, number][] = [['bulk', 40], ['cut', 12], ['normo', 4], ['bulk', 28], ['cut', 20], ['normo', 4], ['bulk', 26], ['cut', 22], ['normo', 4], ['bulk', 26], ['cut', 22]]
-const ALIASES: Record<string, Kind> = { bulk: 'bulk', cut: 'cut', cut_slow: 'cut', 'cut-slow': 'cut', cutslow: 'cut', 'cut lento': 'cut', normo: 'normo',
+const ALIASES: Record<string, Kind> = { bulk: 'bulk', volumen: 'bulk', cut: 'cut', definicion: 'cut', 'definición': 'cut', cut_slow: 'cut', 'cut-slow': 'cut', cutslow: 'cut', 'cut lento': 'cut', normo: 'normo',
   normocalorica: 'normo', normocalórica: 'normo', normocalórico: 'normo', mantenimiento: 'normo' }
 
 export function parseBodyPeriods(text: string): BodyPeriod[] {
