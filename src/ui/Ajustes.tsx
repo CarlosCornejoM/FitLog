@@ -38,7 +38,7 @@ function Stages() {
   const [weeks, setWeeks] = useState(8)
   const change = (index: number, next: an.BodyPeriod) => setPeriods(old => old.map((p, i) => i === index ? next : p))
   const add = (kind: an.Kind) => {
-    const start = periods[periods.length - 1]?.[2] ?? first
+    const start = periods.reduce((latest, p) => p[2] > latest ? p[2] : latest, first)
     setPeriods(old => [...old, [kind, start, addDays(start, weeks * 7)]])
   }
   const names: Record<an.Kind, string> = { bulk: 'Volumen', cut: 'Definición', normo: 'Mantenimiento' }
@@ -91,6 +91,7 @@ function Simulation() {
   const load = () => { setBusy(true); setTimeout(() => { attempt(() => { const r = loadSimulation(); toast(`${n(r.sets)} series, ${n(r.body)} pesajes y ${n(r.meas)} medidas simuladas`) }); setBusy(false) }, 60) }
   return <><p className="muted">Crea {YEARS} años de entrenamientos, pesajes y medidas de ejemplo desde el inicio de tu rutina, para ver cómo evolucionan los gráficos.</p>
     <p className="small muted">No reemplaza tus registros y se queda en este dispositivo: no se sube a tu cuenta. Si editas un dato simulado, pasa a ser tuyo.</p>
+    <p className="small muted">El calendario de Volumen, Definición y Mantenimiento se alinea con la fecha inicial de la simulación. Si ya guardaste etapas propias, se conservan y tienen prioridad.</p>
     <button className="btn main full" disabled={busy} onClick={load}>{busy ? 'Generando…' : on ? 'Volver a generar' : 'Cargar simulación'}</button>
     {on && !busy && <Danger label="Quitar simulación" onConfirm={() => { const r = clearSimulation(); toast(`Simulación quitada: ${n(r.sets)} series y ${n(r.body)} pesajes`) }} />}</>
 }
