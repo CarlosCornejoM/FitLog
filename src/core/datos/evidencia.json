@@ -1,0 +1,51 @@
+[
+ {
+  "id": "ACSM2026",
+  "autor": "ACSM (2026)",
+  "titulo": "Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/",
+  "uso": "Volumen semanal; frecuencia; cargas; fallo; síntesis de revisiones"
+ },
+ {
+  "id": "PELLAND2025",
+  "autor": "Pelland y cols. (2025/2026)",
+  "titulo": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+  "uso": "Rendimientos decrecientes; series directas e indirectas ×0,5"
+ },
+ {
+  "id": "ROBINSON2024",
+  "autor": "Robinson y cols. (2024)",
+  "titulo": "Exploring the Dose-Response Relationship Between Estimated Proximity to Failure and Hypertrophy",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+  "uso": "Proximidad al fallo y respuesta hipertrófica"
+ },
+ {
+  "id": "REFALO2023",
+  "autor": "Refalo y cols. (2023)",
+  "titulo": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/36334240/",
+  "uso": "Fallo muscular no obligatorio en todas las series"
+ },
+ {
+  "id": "SINGER2024",
+  "autor": "Singer y cols. (2024)",
+  "titulo": "Give it a rest: inter-set rest interval duration and hypertrophy",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39205815/",
+  "uso": "Descansos adecuados; beneficios pequeños de descansos más largos"
+ },
+ {
+  "id": "ISSN2017",
+  "autor": "Jäger y cols. / ISSN (2017)",
+  "titulo": "International Society of Sports Nutrition Position Stand: protein and exercise",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+  "uso": "Proteína diaria 1,4–2,0 g/kg para mayoría de personas que entrenan"
+ },
+ {
+  "id": "ROM2025",
+  "autor": "Wolf y cols. (2025)",
+  "titulo": "Lengthened partial repetitions elicit similar muscular adaptations as full range of motion",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39959841/",
+  "uso": "Rangos amplios y trabajo en posición elongada cuando sea tolerable"
+ }
+]

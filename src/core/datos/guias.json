@@ -1,0 +1,35 @@
+{
+ "medidas": {
+  "Cuello": "Rodea el cuello justo bajo la laringe (nuez), con la cinta horizontal. Cabeza erguida, sin comprimir la piel.",
+  "Hombros": "Mide el perímetro alrededor de ambos hombros, pasando por la parte más prominente de los deltoides y la espalda/pecho. Brazos relajados. No es la anchura de hombro a hombro.",
+  "Pecho": "Pasa la cinta horizontal alrededor del tórax, a la altura de los pezones o máxima circunferencia. Brazos relajados y espiración normal.",
+  "Brazo": "Rodea el punto medio entre hombro y codo, con el brazo relajado y colgando. Usa siempre el mismo lado y postura.",
+  "Antebrazo": "Mide la mayor circunferencia del antebrazo, con mano y músculos relajados. Mantén el mismo brazo en cada registro.",
+  "Cintura": "Rodea el abdomen a la altura del ombligo, con cinta horizontal, sin apretar, tras una espiración normal. Repite siempre en ese punto.",
+  "Cadera": "Rodea la zona de mayor perímetro de glúteos/cadera, con pies juntos, cinta horizontal y sin comprimir. No midas sobre los huesos de la pelvis.",
+  "Muslo": "Mide la mayor circunferencia del muslo de pie y relajado. Usa siempre la misma pierna y altura.",
+  "Pantorrilla": "Mide la mayor circunferencia de la pantorrilla de pie, con peso distribuido en ambos pies. Usa siempre la misma pierna."
+ },
+ "referencia": {
+  "height_cm": "Descalzo, de pie contra una pared, talones apoyados, mirada al frente. Mide del suelo a la parte más alta de la cabeza.",
+  "wrist_cm": "Rodea la parte más estrecha de la muñeca, inmediatamente por encima de los huesos prominentes, sin comprimir la piel.",
+  "ankle_cm": "Rodea la parte más estrecha del tobillo, justo por encima de los maléolos (huesos laterales), con el pie apoyado.",
+  "manual_bf": "Porcentaje de grasa estimado manualmente. Solo referencia constante si no hay otra medición; no sustituye la lectura BIA ni un cálculo fechado."
+ },
+ "cuerpo": {
+  "w": "Pésate sin calzado y en condiciones similares, idealmente por la mañana tras ir al baño.",
+  "fat": "Porcentaje indicado por la báscula BIA. Pésate en condiciones de hidratación similares; es una estimación.",
+  "bmi": "IMC calculado por openScale a partir del peso y la estatura configurada en ese perfil.",
+  "visceral": "Índice de grasa visceral mostrado por la báscula; no es un perímetro medido con cinta.",
+  "bmr": "Metabolismo basal estimado por la báscula en kcal/día; no se mide con cinta.",
+  "tdee": "Gasto energético diario total estimado por openScale; depende del perfil y nivel de actividad configurados."
+ },
+ "estimacion": {
+  "height": "Descalzo, de pie contra una pared, talones apoyados, mirada al frente. Mide del suelo a la parte más alta de la cabeza.",
+  "weight": "Pésate sin calzado y en condiciones similares, idealmente por la mañana tras ir al baño.",
+  "waist": "Rodea el abdomen a la altura del ombligo, con cinta horizontal, sin apretar, tras una espiración normal. Repite siempre en ese punto.",
+  "neck": "Rodea el cuello justo bajo la laringe (nuez), con la cinta horizontal. Cabeza erguida, sin comprimir la piel.",
+  "hip": "Rodea la zona de mayor perímetro de glúteos/cadera, con pies juntos, cinta horizontal y sin comprimir. No midas sobre los huesos de la pelvis.",
+  "age": "Edad en años cumplidos en la fecha de la estimación. Algunas fórmulas la necesitan."
+ }
+}

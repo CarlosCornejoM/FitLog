@@ -1,0 +1,4108 @@
+{
+ "indice": {
+  "bench-press": {
+   "name": "Bench Press",
+   "slug": "bench-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press de banca con barra",
+    "press banca plano con barra",
+    "press de pecho plano con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/bench-press/kg",
+   "measure": "1rm"
+  },
+  "squat": {
+   "name": "Squat",
+   "slug": "squat",
+   "equipment": "barbell",
+   "aliases": [
+    "sentadilla trasera con barra",
+    "sentadilla con barra",
+    "sentadilla libre con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/squat/kg",
+   "measure": "1rm"
+  },
+  "deadlift": {
+   "name": "Deadlift",
+   "slug": "deadlift",
+   "equipment": "barbell",
+   "aliases": [
+    "peso muerto convencional con barra",
+    "peso muerto con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/deadlift/kg",
+   "measure": "1rm"
+  },
+  "shoulder-press": {
+   "name": "Shoulder Press",
+   "slug": "shoulder-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press de hombros con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/shoulder-press/kg",
+   "measure": "1rm"
+  },
+  "barbell-curl": {
+   "name": "Barbell Curl",
+   "slug": "barbell-curl",
+   "equipment": "barbell",
+   "aliases": [
+    "curl de biceps con barra",
+    "curl con barra",
+    "curl de biceps con barra de 1,5 m"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/barbell-curl/kg",
+   "measure": "1rm"
+  },
+  "incline-bench-press": {
+   "name": "Incline Bench Press",
+   "slug": "incline-bench-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press inclinado con barra",
+    "press de banca inclinado con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/incline-bench-press/kg",
+   "measure": "1rm"
+  },
+  "bent-over-row": {
+   "name": "Bent Over Row",
+   "slug": "bent-over-row",
+   "equipment": "barbell",
+   "aliases": [
+    "remo con barra",
+    "remo inclinado con barra",
+    "remo inclinado con barra de pie"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/bent-over-row/kg",
+   "measure": "1rm"
+  },
+  "front-squat": {
+   "name": "Front Squat",
+   "slug": "front-squat",
+   "equipment": "barbell",
+   "aliases": [
+    "sentadilla frontal con barra",
+    "sentadilla frontal"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/front-squat/kg",
+   "measure": "1rm"
+  },
+  "hex-bar-deadlift": {
+   "name": "Hex Bar Deadlift",
+   "slug": "hex-bar-deadlift",
+   "equipment": "barbell",
+   "aliases": [
+    "peso muerto con barra hexagonal",
+    "peso muerto con trap bar"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/hex-bar-deadlift/kg",
+   "measure": "1rm"
+  },
+  "hip-thrust": {
+   "name": "Hip Thrust",
+   "slug": "hip-thrust",
+   "equipment": "barbell",
+   "aliases": [
+    "hip thrust con barra",
+    "empuje de cadera con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/hip-thrust/kg",
+   "measure": "1rm"
+  },
+  "romanian-deadlift": {
+   "name": "Romanian Deadlift",
+   "slug": "romanian-deadlift",
+   "equipment": "barbell",
+   "aliases": [
+    "peso muerto rumano con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/romanian-deadlift/kg",
+   "measure": "1rm"
+  },
+  "power-clean": {
+   "name": "Power Clean",
+   "slug": "power-clean",
+   "equipment": "barbell",
+   "aliases": [
+    "cargada de potencia con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/power-clean/kg",
+   "measure": "1rm"
+  },
+  "military-press": {
+   "name": "Military Press",
+   "slug": "military-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press militar con barra",
+    "press militar de pie con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/military-press/kg",
+   "measure": "1rm"
+  },
+  "sumo-deadlift": {
+   "name": "Sumo Deadlift",
+   "slug": "sumo-deadlift",
+   "equipment": "barbell",
+   "aliases": [
+    "peso muerto sumo con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/sumo-deadlift/kg",
+   "measure": "1rm"
+  },
+  "clean-and-jerk": {
+   "name": "Clean and Jerk",
+   "slug": "clean-and-jerk",
+   "equipment": "barbell",
+   "aliases": [
+    "dos tiempos con barra",
+    "cargada y envion con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/clean-and-jerk/kg",
+   "measure": "1rm"
+  },
+  "ez-bar-curl": {
+   "name": "EZ Bar Curl",
+   "slug": "ez-bar-curl",
+   "equipment": "barbell",
+   "aliases": [
+    "curl de biceps con barra ez",
+    "curl con barra z"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/ez-bar-curl/kg",
+   "measure": "1rm"
+  },
+  "lying-tricep-extension": {
+   "name": "Lying Tricep Extension",
+   "slug": "lying-tricep-extension",
+   "equipment": "barbell",
+   "aliases": [
+    "extension de triceps tumbado con barra",
+    "press frances con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/lying-tricep-extension/kg",
+   "measure": "1rm"
+  },
+  "close-grip-bench-press": {
+   "name": "Close Grip Bench Press",
+   "slug": "close-grip-bench-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press banca agarre cerrado con barra",
+    "press cerrado con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/close-grip-bench-press/kg",
+   "measure": "1rm"
+  },
+  "snatch": {
+   "name": "Snatch",
+   "slug": "snatch",
+   "equipment": "barbell",
+   "aliases": [
+    "arrancada con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/snatch/kg",
+   "measure": "1rm"
+  },
+  "preacher-curl": {
+   "name": "Preacher Curl",
+   "slug": "preacher-curl",
+   "equipment": "barbell",
+   "aliases": [
+    "curl predicador con barra",
+    "curl scott con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/preacher-curl/kg",
+   "measure": "1rm"
+  },
+  "seated-shoulder-press": {
+   "name": "Seated Shoulder Press",
+   "slug": "seated-shoulder-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press de hombros sentado con barra",
+    "press militar sentado con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/seated-shoulder-press/kg",
+   "measure": "1rm"
+  },
+  "barbell-shrug": {
+   "name": "Barbell Shrug",
+   "slug": "barbell-shrug",
+   "equipment": "barbell",
+   "aliases": [
+    "encogimientos de trapecio con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/barbell-shrug/kg",
+   "measure": "1rm"
+  },
+  "t-bar-row": {
+   "name": "T Bar Row",
+   "slug": "t-bar-row",
+   "equipment": "barbell",
+   "aliases": [
+    "remo en barra t",
+    "remo con barra t"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/t-bar-row/kg",
+   "measure": "1rm"
+  },
+  "clean": {
+   "name": "Clean",
+   "slug": "clean",
+   "equipment": "barbell",
+   "aliases": [
+    "cargada con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/clean/kg",
+   "measure": "1rm"
+  },
+  "push-press": {
+   "name": "Push Press",
+   "slug": "push-press",
+   "equipment": "barbell",
+   "aliases": [
+    "push press con barra",
+    "press con impulso con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/push-press/kg",
+   "measure": "1rm"
+  },
+  "smith-machine-bench-press": {
+   "name": "Smith Machine Bench Press",
+   "slug": "smith-machine-bench-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press banca en smith",
+    "press de banca en smith",
+    "press de banca en multipower"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/smith-machine-bench-press/kg",
+   "measure": "1rm"
+  },
+  "decline-bench-press": {
+   "name": "Decline Bench Press",
+   "slug": "decline-bench-press",
+   "equipment": "barbell",
+   "aliases": [
+    "press declinado con barra",
+    "press de banca declinado con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/decline-bench-press/kg",
+   "measure": "1rm"
+  },
+  "pull-ups": {
+   "name": "Pull Ups",
+   "slug": "pull-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "dominadas pronas",
+    "dominadas agarre prono",
+    "dominadas pronacion"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/pull-ups/kg",
+   "measure": "1rm"
+  },
+  "push-ups": {
+   "name": "Push Ups",
+   "slug": "push-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "flexiones de brazos",
+    "flexiones en suelo",
+    "flexiones tradicionales"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/push-ups/kg",
+   "measure": "1rm"
+  },
+  "dips": {
+   "name": "Dips",
+   "slug": "dips",
+   "equipment": "bodyweight",
+   "aliases": [
+    "fondos en paralelas",
+    "fondos de triceps en paralelas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dips/kg",
+   "measure": "1rm"
+  },
+  "chin-ups": {
+   "name": "Chin Ups",
+   "slug": "chin-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "dominadas supinas",
+    "dominadas agarre supino"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/chin-ups/kg",
+   "measure": "1rm"
+  },
+  "crunches": {
+   "name": "Crunches",
+   "slug": "crunches",
+   "equipment": "bodyweight",
+   "aliases": [
+    "crunch abdominal",
+    "encogimientos abdominales"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/crunches/kg",
+   "measure": "1rm"
+  },
+  "sit-ups": {
+   "name": "Sit Ups",
+   "slug": "sit-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "abdominales sit up",
+    "incorporaciones abdominales"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/sit-ups/kg",
+   "measure": "1rm"
+  },
+  "muscle-ups": {
+   "name": "Muscle Ups",
+   "slug": "muscle-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "muscle up",
+    "muscle ups"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/muscle-ups/kg",
+   "measure": "1rm"
+  },
+  "bodyweight-squat": {
+   "name": "Bodyweight Squat",
+   "slug": "bodyweight-squat",
+   "equipment": "bodyweight",
+   "aliases": [
+    "sentadilla con peso corporal",
+    "sentadilla sin peso"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/bodyweight-squat/kg",
+   "measure": "1rm"
+  },
+  "one-arm-push-ups": {
+   "name": "One Arm Push Ups",
+   "slug": "one-arm-push-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "flexiones a una mano"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/one-arm-push-ups/kg",
+   "measure": "1rm"
+  },
+  "neutral-grip-pull-ups": {
+   "name": "Neutral Grip Pull Ups",
+   "slug": "neutral-grip-pull-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "dominadas agarre neutro"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/neutral-grip-pull-ups/kg",
+   "measure": "1rm"
+  },
+  "diamond-push-ups": {
+   "name": "Diamond Push Ups",
+   "slug": "diamond-push-ups",
+   "equipment": "bodyweight",
+   "aliases": [
+    "flexiones diamante"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/diamond-push-ups/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-bench-press": {
+   "name": "Dumbbell Bench Press",
+   "slug": "dumbbell-bench-press",
+   "equipment": "dumbbell",
+   "aliases": [
+    "press de banca con mancuernas",
+    "press plano con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-bench-press/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-curl": {
+   "name": "Dumbbell Curl",
+   "slug": "dumbbell-curl",
+   "equipment": "dumbbell",
+   "aliases": [
+    "curl de biceps con mancuerna",
+    "curl de biceps alterno con mancuernas",
+    "curl alterno con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-curl/kg",
+   "measure": "1rm"
+  },
+  "incline-dumbbell-bench-press": {
+   "name": "Incline Dumbbell Bench Press",
+   "slug": "incline-dumbbell-bench-press",
+   "equipment": "dumbbell",
+   "aliases": [
+    "press inclinado con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/incline-dumbbell-bench-press/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-shoulder-press": {
+   "name": "Dumbbell Shoulder Press",
+   "slug": "dumbbell-shoulder-press",
+   "equipment": "dumbbell",
+   "aliases": [
+    "press de hombros de pie con mancuernas",
+    "press militar de pie con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-shoulder-press/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-lateral-raise": {
+   "name": "Dumbbell Lateral Raise",
+   "slug": "dumbbell-lateral-raise",
+   "equipment": "dumbbell",
+   "aliases": [
+    "elevacion lateral con mancuernas",
+    "elevacion lateral unilateral con mancuerna",
+    "elevaciones laterales de pie con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-lateral-raise/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-row": {
+   "name": "Dumbbell Row",
+   "slug": "dumbbell-row",
+   "equipment": "dumbbell",
+   "aliases": [
+    "remo con mancuerna",
+    "remo unilateral con mancuerna",
+    "remo unilateral con mancuerna y apoyo en banco"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-row/kg",
+   "measure": "1rm"
+  },
+  "hammer-curl": {
+   "name": "Hammer Curl",
+   "slug": "hammer-curl",
+   "equipment": "dumbbell",
+   "aliases": [
+    "curl martillo con mancuernas",
+    "curl martillo con mancuerna"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/hammer-curl/kg",
+   "measure": "1rm"
+  },
+  "seated-dumbbell-shoulder-press": {
+   "name": "Seated Dumbbell Shoulder Press",
+   "slug": "seated-dumbbell-shoulder-press",
+   "equipment": "dumbbell",
+   "aliases": [
+    "press militar sentado con mancuernas",
+    "press de hombros sentado con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/seated-dumbbell-shoulder-press/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-bulgarian-split-squat": {
+   "name": "Dumbbell Bulgarian Split Squat",
+   "slug": "dumbbell-bulgarian-split-squat",
+   "equipment": "dumbbell",
+   "aliases": [
+    "sentadilla bulgara con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-bulgarian-split-squat/kg",
+   "measure": "1rm"
+  },
+  "goblet-squat": {
+   "name": "Goblet Squat",
+   "slug": "goblet-squat",
+   "equipment": "dumbbell",
+   "aliases": [
+    "sentadilla goblet",
+    "sentadilla copa con mancuerna"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/goblet-squat/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-fly": {
+   "name": "Dumbbell Fly",
+   "slug": "dumbbell-fly",
+   "equipment": "dumbbell",
+   "aliases": [
+    "aperturas con mancuernas",
+    "aperturas con mancuernas en banco plano"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-fly/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-shrug": {
+   "name": "Dumbbell Shrug",
+   "slug": "dumbbell-shrug",
+   "equipment": "dumbbell",
+   "aliases": [
+    "encogimientos con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-shrug/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-romanian-deadlift": {
+   "name": "Dumbbell Romanian Deadlift",
+   "slug": "dumbbell-romanian-deadlift",
+   "equipment": "dumbbell",
+   "aliases": [
+    "peso muerto rumano con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-romanian-deadlift/kg",
+   "measure": "1rm"
+  },
+  "lying-dumbbell-tricep-extension": {
+   "name": "Lying Dumbbell Tricep Extension",
+   "slug": "lying-dumbbell-tricep-extension",
+   "equipment": "dumbbell",
+   "aliases": [
+    "extension de triceps tumbado con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/lying-dumbbell-tricep-extension/kg",
+   "measure": "1rm"
+  },
+  "sled-leg-press": {
+   "name": "Sled Leg Press",
+   "slug": "sled-leg-press",
+   "equipment": "machine",
+   "aliases": [
+    "prensa de piernas inclinada",
+    "prensa inclinada 45 grados"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/sled-leg-press/kg",
+   "measure": "1rm"
+  },
+  "leg-extension": {
+   "name": "Leg Extension",
+   "slug": "leg-extension",
+   "equipment": "machine",
+   "aliases": [
+    "extension de cuadriceps en maquina",
+    "extension de piernas en maquina",
+    "extension de rodilla en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/leg-extension/kg",
+   "measure": "1rm"
+  },
+  "horizontal-leg-press": {
+   "name": "Horizontal Leg Press",
+   "slug": "horizontal-leg-press",
+   "equipment": "machine",
+   "aliases": [
+    "prensa horizontal de piernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/horizontal-leg-press/kg",
+   "measure": "1rm"
+  },
+  "chest-press": {
+   "name": "Chest Press",
+   "slug": "chest-press",
+   "equipment": "machine",
+   "aliases": [
+    "press de pecho en maquina",
+    "press de banca en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/chest-press/kg",
+   "measure": "1rm"
+  },
+  "hack-squat": {
+   "name": "Hack Squat",
+   "slug": "hack-squat",
+   "equipment": "machine",
+   "aliases": [
+    "sentadilla hack en maquina",
+    "hack squat en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/hack-squat/kg",
+   "measure": "1rm"
+  },
+  "machine-shoulder-press": {
+   "name": "Machine Shoulder Press",
+   "slug": "machine-shoulder-press",
+   "equipment": "machine",
+   "aliases": [
+    "press de hombros en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/machine-shoulder-press/kg",
+   "measure": "1rm"
+  },
+  "machine-chest-fly": {
+   "name": "Machine Chest Fly",
+   "slug": "machine-chest-fly",
+   "equipment": "machine",
+   "aliases": [
+    "aperturas de pecho en maquina",
+    "contractora de pecho"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/machine-chest-fly/kg",
+   "measure": "1rm"
+  },
+  "seated-leg-curl": {
+   "name": "Seated Leg Curl",
+   "slug": "seated-leg-curl",
+   "equipment": "machine",
+   "aliases": [
+    "curl femoral sentado en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/seated-leg-curl/kg",
+   "measure": "1rm"
+  },
+  "lying-leg-curl": {
+   "name": "Lying Leg Curl",
+   "slug": "lying-leg-curl",
+   "equipment": "machine",
+   "aliases": [
+    "curl femoral tumbado en maquina",
+    "curl femoral acostado en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/lying-leg-curl/kg",
+   "measure": "1rm"
+  },
+  "machine-calf-raise": {
+   "name": "Machine Calf Raise",
+   "slug": "machine-calf-raise",
+   "equipment": "machine",
+   "aliases": [
+    "elevacion de talones en maquina"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/machine-calf-raise/kg",
+   "measure": "1rm"
+  },
+  "hip-adduction": {
+   "name": "Hip Adduction",
+   "slug": "hip-adduction",
+   "equipment": "machine",
+   "aliases": [
+    "aduccion de cadera en maquina",
+    "maquina aductores"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/hip-adduction/kg",
+   "measure": "1rm"
+  },
+  "lat-pulldown": {
+   "name": "Lat Pulldown",
+   "slug": "lat-pulldown",
+   "equipment": "cable",
+   "aliases": [
+    "jalon al pecho",
+    "jalon al pecho en polea alta",
+    "lat pulldown"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/lat-pulldown/kg",
+   "measure": "1rm"
+  },
+  "tricep-pushdown": {
+   "name": "Tricep Pushdown",
+   "slug": "tricep-pushdown",
+   "equipment": "cable",
+   "aliases": [
+    "extension de triceps en polea alta",
+    "extension de triceps en polea alta con cuerda",
+    "tricep pushdown"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/tricep-pushdown/kg",
+   "measure": "1rm"
+  },
+  "seated-cable-row": {
+   "name": "Seated Cable Row",
+   "slug": "seated-cable-row",
+   "equipment": "cable",
+   "aliases": [
+    "remo sentado en polea baja",
+    "remo en polea baja sentado"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/seated-cable-row/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-pullover": {
+   "name": "Dumbbell Pullover",
+   "slug": "dumbbell-pullover",
+   "equipment": "dumbbell",
+   "aliases": [
+    "pullover con mancuerna",
+    "pullover con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-pullover/kg",
+   "measure": "1rm"
+  },
+  "nordic-hamstring-curl": {
+   "name": "Nordic Hamstring Curl",
+   "slug": "nordic-hamstring-curl",
+   "equipment": "bodyweight",
+   "aliases": [
+    "curl nordico",
+    "curl nórdico"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/nordic-hamstring-curl/kg",
+   "measure": "reps"
+  },
+  "hanging-knee-raise": {
+   "name": "Hanging Knee Raise",
+   "slug": "hanging-knee-raise",
+   "equipment": "bodyweight",
+   "aliases": [
+    "elevacion de rodillas colgado",
+    "elevaciones de rodillas colgado"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/hanging-knee-raise/kg",
+   "measure": "reps"
+  },
+  "dumbbell-calf-raise": {
+   "name": "Dumbbell Calf Raise",
+   "slug": "dumbbell-calf-raise",
+   "equipment": "dumbbell",
+   "aliases": [
+    "elevacion de talones de pie con mancuernas",
+    "elevaciones de talones con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-calf-raise/kg",
+   "measure": "1rm"
+  },
+  "standing-cable-crunch": {
+   "name": "Standing Cable Crunch",
+   "slug": "standing-cable-crunch",
+   "equipment": "cable",
+   "aliases": [
+    "crunch abdominal en polea de pie",
+    "crunch de pie en polea"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/standing-cable-crunch/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-push-press": {
+   "name": "Dumbbell Push Press",
+   "slug": "dumbbell-push-press",
+   "equipment": "dumbbell",
+   "aliases": [
+    "push press con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-push-press/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-clean-and-press": {
+   "name": "Dumbbell Clean and Press",
+   "slug": "dumbbell-clean-and-press",
+   "equipment": "dumbbell",
+   "aliases": [
+    "cargada y press con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-clean-and-press/kg",
+   "measure": "1rm"
+  },
+  "cable-fly": {
+   "name": "Cable Fly",
+   "slug": "cable-fly",
+   "equipment": "cable",
+   "aliases": [
+    "aperturas en polea",
+    "aperturas con polea",
+    "crossover con polea"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/cable-fly/kg",
+   "measure": "1rm"
+  },
+  "incline-cable-curl": {
+   "name": "Incline Cable Curl",
+   "slug": "incline-cable-curl",
+   "equipment": "cable",
+   "aliases": [
+    "curl inclinado en polea"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/incline-cable-curl/kg",
+   "measure": "1rm"
+  },
+  "barbell-calf-raise": {
+   "name": "Barbell Calf Raise",
+   "slug": "barbell-calf-raise",
+   "equipment": "barbell",
+   "aliases": [
+    "elevacion de talones con barra",
+    "elevaciones de gemelos con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/barbell-calf-raise/kg",
+   "measure": "1rm"
+  },
+  "lunge": {
+   "name": "Lunge",
+   "slug": "lunge",
+   "equipment": "bodyweight",
+   "aliases": [
+    "zancadas sin carga",
+    "zancadas con peso corporal"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/lunge/kg",
+   "measure": "reps"
+  },
+  "single-leg-seated-calf-raise": {
+   "name": "Single Leg Seated Calf Raise",
+   "slug": "single-leg-seated-calf-raise",
+   "equipment": "bodyweight",
+   "aliases": [
+    "elevacion de talon sentado a una pierna sin carga"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/single-leg-seated-calf-raise/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-reverse-fly": {
+   "name": "Dumbbell Reverse Fly",
+   "slug": "dumbbell-reverse-fly",
+   "equipment": "dumbbell",
+   "aliases": [
+    "aperturas inversas con mancuernas",
+    "pajaros con mancuernas"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-reverse-fly/kg",
+   "measure": "1rm"
+  },
+  "barbell-pullover": {
+   "name": "Barbell Pullover",
+   "slug": "barbell-pullover",
+   "equipment": "barbell",
+   "aliases": [
+    "pullover con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/barbell-pullover/kg",
+   "measure": "1rm"
+  },
+  "glute-ham-raise": {
+   "name": "Glute Ham Raise",
+   "slug": "glute-ham-raise",
+   "equipment": "bodyweight",
+   "aliases": [
+    "elevacion gluteo femoral",
+    "glute ham raise"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/glute-ham-raise/kg",
+   "measure": "reps"
+  },
+  "bent-arm-barbell-pullover": {
+   "name": "Bent Arm Barbell Pullover",
+   "slug": "bent-arm-barbell-pullover",
+   "equipment": "barbell",
+   "aliases": [
+    "pullover con brazos flexionados con barra"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/bent-arm-barbell-pullover/kg",
+   "measure": "1rm"
+  },
+  "cable-lateral-raise": {
+   "name": "Cable Lateral Raise",
+   "slug": "cable-lateral-raise",
+   "equipment": "cable",
+   "aliases": [
+    "elevacion lateral en polea",
+    "elevacion lateral unilateral en polea"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/cable-lateral-raise/kg",
+   "measure": "1rm"
+  },
+  "dumbbell-tricep-extension": {
+   "name": "Dumbbell Tricep Extension",
+   "slug": "dumbbell-tricep-extension",
+   "equipment": "dumbbell",
+   "aliases": [
+    "extension de triceps con mancuerna",
+    "extension de triceps sobre la cabeza con mancuerna"
+   ],
+   "url": "https://strengthlevel.com/strength-standards/dumbbell-tricep-extension/kg",
+   "measure": "1rm"
+  }
+ },
+ "tablas": {
+  "bench-press": [
+   "Press de banca con barra",
+   [
+    [
+     50.0,
+     27.0,
+     41.0,
+     58.0,
+     78.0,
+     101.0
+    ],
+    [
+     55.0,
+     32.0,
+     47.0,
+     65.0,
+     87.0,
+     110.0
+    ],
+    [
+     60.0,
+     37.0,
+     53.0,
+     72.0,
+     95.0,
+     119.0
+    ],
+    [
+     65.0,
+     42.0,
+     59.0,
+     79.0,
+     102.0,
+     128.0
+    ],
+    [
+     70.0,
+     47.0,
+     64.0,
+     85.0,
+     110.0,
+     136.0
+    ],
+    [
+     75.0,
+     51.0,
+     70.0,
+     92.0,
+     117.0,
+     144.0
+    ],
+    [
+     80.0,
+     56.0,
+     75.0,
+     98.0,
+     124.0,
+     151.0
+    ],
+    [
+     85.0,
+     60.0,
+     80.0,
+     104.0,
+     130.0,
+     158.0
+    ],
+    [
+     90.0,
+     65.0,
+     85.0,
+     109.0,
+     137.0,
+     165.0
+    ],
+    [
+     95.0,
+     69.0,
+     90.0,
+     115.0,
+     143.0,
+     172.0
+    ],
+    [
+     100.0,
+     73.0,
+     95.0,
+     120.0,
+     149.0,
+     179.0
+    ],
+    [
+     105.0,
+     77.0,
+     99.0,
+     125.0,
+     155.0,
+     185.0
+    ],
+    [
+     110.0,
+     81.0,
+     104.0,
+     131.0,
+     160.0,
+     191.0
+    ],
+    [
+     115.0,
+     85.0,
+     108.0,
+     135.0,
+     166.0,
+     197.0
+    ],
+    [
+     120.0,
+     89.0,
+     113.0,
+     140.0,
+     171.0,
+     203.0
+    ],
+    [
+     125.0,
+     93.0,
+     117.0,
+     145.0,
+     176.0,
+     209.0
+    ],
+    [
+     130.0,
+     97.0,
+     121.0,
+     150.0,
+     181.0,
+     214.0
+    ],
+    [
+     135.0,
+     100.0,
+     125.0,
+     154.0,
+     186.0,
+     220.0
+    ],
+    [
+     140.0,
+     104.0,
+     129.0,
+     158.0,
+     191.0,
+     225.0
+    ]
+   ]
+  ],
+  "front-squat": [
+   "Sentadilla frontal con barra",
+   [
+    [
+     50.0,
+     30.0,
+     45.0,
+     64.0,
+     87.0,
+     112.0
+    ],
+    [
+     55.0,
+     35.0,
+     51.0,
+     72.0,
+     95.0,
+     121.0
+    ],
+    [
+     60.0,
+     40.0,
+     57.0,
+     79.0,
+     104.0,
+     130.0
+    ],
+    [
+     65.0,
+     45.0,
+     63.0,
+     86.0,
+     111.0,
+     139.0
+    ],
+    [
+     70.0,
+     50.0,
+     69.0,
+     92.0,
+     119.0,
+     147.0
+    ],
+    [
+     75.0,
+     54.0,
+     74.0,
+     98.0,
+     126.0,
+     155.0
+    ],
+    [
+     80.0,
+     59.0,
+     79.0,
+     104.0,
+     133.0,
+     163.0
+    ],
+    [
+     85.0,
+     63.0,
+     85.0,
+     110.0,
+     139.0,
+     170.0
+    ],
+    [
+     90.0,
+     68.0,
+     90.0,
+     116.0,
+     146.0,
+     177.0
+    ],
+    [
+     95.0,
+     72.0,
+     94.0,
+     121.0,
+     152.0,
+     184.0
+    ],
+    [
+     100.0,
+     76.0,
+     99.0,
+     127.0,
+     158.0,
+     190.0
+    ],
+    [
+     105.0,
+     80.0,
+     104.0,
+     132.0,
+     163.0,
+     197.0
+    ],
+    [
+     110.0,
+     84.0,
+     108.0,
+     137.0,
+     169.0,
+     203.0
+    ],
+    [
+     115.0,
+     88.0,
+     113.0,
+     142.0,
+     174.0,
+     209.0
+    ],
+    [
+     120.0,
+     91.0,
+     117.0,
+     147.0,
+     180.0,
+     215.0
+    ],
+    [
+     125.0,
+     95.0,
+     121.0,
+     151.0,
+     185.0,
+     220.0
+    ],
+    [
+     130.0,
+     99.0,
+     125.0,
+     156.0,
+     190.0,
+     226.0
+    ],
+    [
+     135.0,
+     102.0,
+     129.0,
+     160.0,
+     195.0,
+     231.0
+    ],
+    [
+     140.0,
+     106.0,
+     133.0,
+     165.0,
+     200.0,
+     236.0
+    ]
+   ]
+  ],
+  "squat": [
+   "Sentadilla trasera con barra",
+   [
+    [
+     50.0,
+     36.0,
+     55.0,
+     78.0,
+     106.0,
+     137.0
+    ],
+    [
+     55.0,
+     43.0,
+     63.0,
+     88.0,
+     118.0,
+     150.0
+    ],
+    [
+     60.0,
+     49.0,
+     71.0,
+     98.0,
+     129.0,
+     162.0
+    ],
+    [
+     65.0,
+     56.0,
+     79.0,
+     107.0,
+     139.0,
+     174.0
+    ],
+    [
+     70.0,
+     62.0,
+     86.0,
+     116.0,
+     149.0,
+     185.0
+    ],
+    [
+     75.0,
+     69.0,
+     94.0,
+     124.0,
+     159.0,
+     196.0
+    ],
+    [
+     80.0,
+     75.0,
+     101.0,
+     132.0,
+     168.0,
+     206.0
+    ],
+    [
+     85.0,
+     81.0,
+     108.0,
+     140.0,
+     177.0,
+     216.0
+    ],
+    [
+     90.0,
+     87.0,
+     115.0,
+     148.0,
+     186.0,
+     226.0
+    ],
+    [
+     95.0,
+     93.0,
+     121.0,
+     156.0,
+     194.0,
+     235.0
+    ],
+    [
+     100.0,
+     98.0,
+     128.0,
+     163.0,
+     203.0,
+     244.0
+    ],
+    [
+     105.0,
+     104.0,
+     134.0,
+     170.0,
+     211.0,
+     253.0
+    ],
+    [
+     110.0,
+     109.0,
+     140.0,
+     177.0,
+     218.0,
+     261.0
+    ],
+    [
+     115.0,
+     115.0,
+     147.0,
+     184.0,
+     226.0,
+     270.0
+    ],
+    [
+     120.0,
+     120.0,
+     152.0,
+     191.0,
+     233.0,
+     278.0
+    ],
+    [
+     125.0,
+     125.0,
+     158.0,
+     197.0,
+     240.0,
+     285.0
+    ],
+    [
+     130.0,
+     130.0,
+     164.0,
+     203.0,
+     247.0,
+     293.0
+    ],
+    [
+     135.0,
+     135.0,
+     169.0,
+     209.0,
+     254.0,
+     300.0
+    ],
+    [
+     140.0,
+     140.0,
+     175.0,
+     215.0,
+     261.0,
+     307.0
+    ]
+   ]
+  ],
+  "hip-thrust": [
+   "Hip thrust con barra",
+   [
+    [
+     50.0,
+     20.0,
+     46.0,
+     85.0,
+     135.0,
+     193.0
+    ],
+    [
+     55.0,
+     26.0,
+     55.0,
+     96.0,
+     149.0,
+     210.0
+    ],
+    [
+     60.0,
+     32.0,
+     63.0,
+     107.0,
+     163.0,
+     227.0
+    ],
+    [
+     65.0,
+     38.0,
+     72.0,
+     118.0,
+     176.0,
+     242.0
+    ],
+    [
+     70.0,
+     44.0,
+     80.0,
+     129.0,
+     189.0,
+     257.0
+    ],
+    [
+     75.0,
+     50.0,
+     88.0,
+     139.0,
+     201.0,
+     272.0
+    ],
+    [
+     80.0,
+     56.0,
+     96.0,
+     149.0,
+     213.0,
+     285.0
+    ],
+    [
+     85.0,
+     62.0,
+     104.0,
+     158.0,
+     225.0,
+     298.0
+    ],
+    [
+     90.0,
+     68.0,
+     111.0,
+     168.0,
+     236.0,
+     311.0
+    ],
+    [
+     95.0,
+     74.0,
+     119.0,
+     177.0,
+     246.0,
+     324.0
+    ],
+    [
+     100.0,
+     80.0,
+     126.0,
+     186.0,
+     257.0,
+     335.0
+    ],
+    [
+     105.0,
+     86.0,
+     133.0,
+     194.0,
+     267.0,
+     347.0
+    ],
+    [
+     110.0,
+     91.0,
+     140.0,
+     203.0,
+     277.0,
+     358.0
+    ],
+    [
+     115.0,
+     97.0,
+     147.0,
+     211.0,
+     286.0,
+     369.0
+    ],
+    [
+     120.0,
+     102.0,
+     154.0,
+     219.0,
+     295.0,
+     379.0
+    ],
+    [
+     125.0,
+     107.0,
+     160.0,
+     227.0,
+     305.0,
+     390.0
+    ],
+    [
+     130.0,
+     113.0,
+     167.0,
+     234.0,
+     313.0,
+     400.0
+    ],
+    [
+     135.0,
+     118.0,
+     173.0,
+     242.0,
+     322.0,
+     409.0
+    ],
+    [
+     140.0,
+     123.0,
+     179.0,
+     249.0,
+     330.0,
+     419.0
+    ]
+   ]
+  ],
+  "romanian-deadlift": [
+   "Peso muerto rumano con barra",
+   [
+    [
+     50.0,
+     32.0,
+     51.0,
+     76.0,
+     106.0,
+     140.0
+    ],
+    [
+     55.0,
+     37.0,
+     58.0,
+     85.0,
+     117.0,
+     152.0
+    ],
+    [
+     60.0,
+     43.0,
+     65.0,
+     93.0,
+     127.0,
+     163.0
+    ],
+    [
+     65.0,
+     49.0,
+     72.0,
+     102.0,
+     136.0,
+     174.0
+    ],
+    [
+     70.0,
+     54.0,
+     79.0,
+     110.0,
+     145.0,
+     184.0
+    ],
+    [
+     75.0,
+     60.0,
+     85.0,
+     117.0,
+     154.0,
+     194.0
+    ],
+    [
+     80.0,
+     65.0,
+     92.0,
+     125.0,
+     163.0,
+     203.0
+    ],
+    [
+     85.0,
+     70.0,
+     98.0,
+     132.0,
+     171.0,
+     213.0
+    ],
+    [
+     90.0,
+     75.0,
+     104.0,
+     139.0,
+     179.0,
+     221.0
+    ],
+    [
+     95.0,
+     80.0,
+     110.0,
+     145.0,
+     186.0,
+     230.0
+    ],
+    [
+     100.0,
+     85.0,
+     115.0,
+     152.0,
+     194.0,
+     238.0
+    ],
+    [
+     105.0,
+     90.0,
+     121.0,
+     158.0,
+     201.0,
+     246.0
+    ],
+    [
+     110.0,
+     95.0,
+     126.0,
+     164.0,
+     208.0,
+     254.0
+    ],
+    [
+     115.0,
+     99.0,
+     132.0,
+     170.0,
+     214.0,
+     261.0
+    ],
+    [
+     120.0,
+     104.0,
+     137.0,
+     176.0,
+     221.0,
+     268.0
+    ],
+    [
+     125.0,
+     108.0,
+     142.0,
+     182.0,
+     227.0,
+     275.0
+    ],
+    [
+     130.0,
+     112.0,
+     147.0,
+     188.0,
+     233.0,
+     282.0
+    ],
+    [
+     135.0,
+     116.0,
+     151.0,
+     193.0,
+     240.0,
+     289.0
+    ],
+    [
+     140.0,
+     121.0,
+     156.0,
+     198.0,
+     245.0,
+     295.0
+    ]
+   ]
+  ],
+  "military-press": [
+   "Press militar con barra",
+   [
+    [
+     50.0,
+     16.0,
+     25.0,
+     36.0,
+     50.0,
+     64.0
+    ],
+    [
+     55.0,
+     19.0,
+     29.0,
+     41.0,
+     55.0,
+     71.0
+    ],
+    [
+     60.0,
+     23.0,
+     33.0,
+     46.0,
+     61.0,
+     77.0
+    ],
+    [
+     65.0,
+     26.0,
+     37.0,
+     50.0,
+     66.0,
+     82.0
+    ],
+    [
+     70.0,
+     29.0,
+     40.0,
+     54.0,
+     71.0,
+     88.0
+    ],
+    [
+     75.0,
+     32.0,
+     44.0,
+     59.0,
+     75.0,
+     93.0
+    ],
+    [
+     80.0,
+     35.0,
+     47.0,
+     63.0,
+     80.0,
+     98.0
+    ],
+    [
+     85.0,
+     38.0,
+     51.0,
+     67.0,
+     84.0,
+     103.0
+    ],
+    [
+     90.0,
+     41.0,
+     54.0,
+     70.0,
+     88.0,
+     108.0
+    ],
+    [
+     95.0,
+     44.0,
+     57.0,
+     74.0,
+     93.0,
+     112.0
+    ],
+    [
+     100.0,
+     46.0,
+     61.0,
+     78.0,
+     97.0,
+     117.0
+    ],
+    [
+     105.0,
+     49.0,
+     64.0,
+     81.0,
+     100.0,
+     121.0
+    ],
+    [
+     110.0,
+     52.0,
+     67.0,
+     84.0,
+     104.0,
+     125.0
+    ],
+    [
+     115.0,
+     54.0,
+     70.0,
+     88.0,
+     108.0,
+     129.0
+    ],
+    [
+     120.0,
+     57.0,
+     72.0,
+     91.0,
+     111.0,
+     133.0
+    ],
+    [
+     125.0,
+     59.0,
+     75.0,
+     94.0,
+     115.0,
+     137.0
+    ],
+    [
+     130.0,
+     62.0,
+     78.0,
+     97.0,
+     118.0,
+     140.0
+    ],
+    [
+     135.0,
+     64.0,
+     81.0,
+     100.0,
+     122.0,
+     144.0
+    ],
+    [
+     140.0,
+     66.0,
+     83.0,
+     103.0,
+     125.0,
+     148.0
+    ]
+   ]
+  ],
+  "bent-over-row": [
+   "Remo con barra",
+   [
+    [
+     50.0,
+     23.0,
+     36.0,
+     52.0,
+     72.0,
+     94.0
+    ],
+    [
+     55.0,
+     27.0,
+     41.0,
+     59.0,
+     80.0,
+     103.0
+    ],
+    [
+     60.0,
+     31.0,
+     46.0,
+     65.0,
+     87.0,
+     111.0
+    ],
+    [
+     65.0,
+     36.0,
+     51.0,
+     71.0,
+     94.0,
+     119.0
+    ],
+    [
+     70.0,
+     40.0,
+     56.0,
+     77.0,
+     101.0,
+     127.0
+    ],
+    [
+     75.0,
+     44.0,
+     61.0,
+     83.0,
+     107.0,
+     134.0
+    ],
+    [
+     80.0,
+     48.0,
+     66.0,
+     88.0,
+     114.0,
+     141.0
+    ],
+    [
+     85.0,
+     52.0,
+     71.0,
+     93.0,
+     120.0,
+     147.0
+    ],
+    [
+     90.0,
+     56.0,
+     75.0,
+     99.0,
+     125.0,
+     154.0
+    ],
+    [
+     95.0,
+     59.0,
+     79.0,
+     104.0,
+     131.0,
+     160.0
+    ],
+    [
+     100.0,
+     63.0,
+     84.0,
+     108.0,
+     136.0,
+     166.0
+    ],
+    [
+     105.0,
+     67.0,
+     88.0,
+     113.0,
+     142.0,
+     172.0
+    ],
+    [
+     110.0,
+     70.0,
+     92.0,
+     118.0,
+     147.0,
+     178.0
+    ],
+    [
+     115.0,
+     74.0,
+     96.0,
+     122.0,
+     152.0,
+     183.0
+    ],
+    [
+     120.0,
+     77.0,
+     100.0,
+     127.0,
+     157.0,
+     188.0
+    ],
+    [
+     125.0,
+     80.0,
+     103.0,
+     131.0,
+     161.0,
+     194.0
+    ],
+    [
+     130.0,
+     84.0,
+     107.0,
+     135.0,
+     166.0,
+     199.0
+    ],
+    [
+     135.0,
+     87.0,
+     111.0,
+     139.0,
+     170.0,
+     203.0
+    ],
+    [
+     140.0,
+     90.0,
+     114.0,
+     143.0,
+     175.0,
+     208.0
+    ]
+   ]
+  ],
+  "barbell-curl": [
+   "Curl de bíceps con barra",
+   [
+    [
+     50.0,
+     11.0,
+     19.0,
+     30.0,
+     43.0,
+     58.0
+    ],
+    [
+     55.0,
+     13.0,
+     22.0,
+     33.0,
+     47.0,
+     62.0
+    ],
+    [
+     60.0,
+     15.0,
+     24.0,
+     36.0,
+     50.0,
+     66.0
+    ],
+    [
+     65.0,
+     17.0,
+     26.0,
+     39.0,
+     54.0,
+     70.0
+    ],
+    [
+     70.0,
+     18.0,
+     28.0,
+     41.0,
+     57.0,
+     74.0
+    ],
+    [
+     75.0,
+     20.0,
+     31.0,
+     44.0,
+     60.0,
+     77.0
+    ],
+    [
+     80.0,
+     22.0,
+     33.0,
+     46.0,
+     63.0,
+     80.0
+    ],
+    [
+     85.0,
+     23.0,
+     35.0,
+     49.0,
+     65.0,
+     84.0
+    ],
+    [
+     90.0,
+     25.0,
+     36.0,
+     51.0,
+     68.0,
+     87.0
+    ],
+    [
+     95.0,
+     26.0,
+     38.0,
+     53.0,
+     71.0,
+     89.0
+    ],
+    [
+     100.0,
+     28.0,
+     40.0,
+     55.0,
+     73.0,
+     92.0
+    ],
+    [
+     105.0,
+     29.0,
+     42.0,
+     57.0,
+     75.0,
+     95.0
+    ],
+    [
+     110.0,
+     31.0,
+     44.0,
+     60.0,
+     78.0,
+     97.0
+    ],
+    [
+     115.0,
+     32.0,
+     45.0,
+     61.0,
+     80.0,
+     100.0
+    ],
+    [
+     120.0,
+     34.0,
+     47.0,
+     63.0,
+     82.0,
+     102.0
+    ],
+    [
+     125.0,
+     35.0,
+     49.0,
+     65.0,
+     84.0,
+     105.0
+    ],
+    [
+     130.0,
+     36.0,
+     50.0,
+     67.0,
+     86.0,
+     107.0
+    ],
+    [
+     135.0,
+     38.0,
+     52.0,
+     69.0,
+     88.0,
+     109.0
+    ],
+    [
+     140.0,
+     39.0,
+     53.0,
+     71.0,
+     90.0,
+     111.0
+    ]
+   ]
+  ],
+  "dumbbell-bench-press": [
+   "Press de banca con mancuernas",
+   [
+    [
+     50.0,
+     9.0,
+     16.0,
+     24.0,
+     35.0,
+     47.0
+    ],
+    [
+     55.0,
+     11.0,
+     18.0,
+     27.0,
+     39.0,
+     51.0
+    ],
+    [
+     60.0,
+     13.0,
+     20.0,
+     30.0,
+     42.0,
+     55.0
+    ],
+    [
+     65.0,
+     14.0,
+     22.0,
+     33.0,
+     45.0,
+     58.0
+    ],
+    [
+     70.0,
+     16.0,
+     24.0,
+     35.0,
+     48.0,
+     62.0
+    ],
+    [
+     75.0,
+     17.0,
+     26.0,
+     37.0,
+     51.0,
+     65.0
+    ],
+    [
+     80.0,
+     19.0,
+     28.0,
+     40.0,
+     53.0,
+     68.0
+    ],
+    [
+     85.0,
+     21.0,
+     30.0,
+     42.0,
+     56.0,
+     71.0
+    ],
+    [
+     90.0,
+     22.0,
+     32.0,
+     44.0,
+     58.0,
+     74.0
+    ],
+    [
+     95.0,
+     24.0,
+     34.0,
+     46.0,
+     61.0,
+     76.0
+    ],
+    [
+     100.0,
+     25.0,
+     36.0,
+     48.0,
+     63.0,
+     79.0
+    ],
+    [
+     105.0,
+     27.0,
+     37.0,
+     50.0,
+     65.0,
+     82.0
+    ],
+    [
+     110.0,
+     28.0,
+     39.0,
+     52.0,
+     68.0,
+     84.0
+    ],
+    [
+     115.0,
+     29.0,
+     41.0,
+     54.0,
+     70.0,
+     86.0
+    ],
+    [
+     120.0,
+     31.0,
+     42.0,
+     56.0,
+     72.0,
+     89.0
+    ],
+    [
+     125.0,
+     32.0,
+     44.0,
+     58.0,
+     74.0,
+     91.0
+    ],
+    [
+     130.0,
+     33.0,
+     45.0,
+     59.0,
+     76.0,
+     93.0
+    ],
+    [
+     135.0,
+     35.0,
+     47.0,
+     61.0,
+     78.0,
+     95.0
+    ],
+    [
+     140.0,
+     36.0,
+     48.0,
+     63.0,
+     80.0,
+     97.0
+    ]
+   ]
+  ],
+  "dumbbell-row": [
+   "Remo con mancuerna",
+   [
+    [
+     50.0,
+     8.0,
+     16.0,
+     26.0,
+     38.0,
+     52.0
+    ],
+    [
+     55.0,
+     10.0,
+     18.0,
+     29.0,
+     42.0,
+     57.0
+    ],
+    [
+     60.0,
+     12.0,
+     21.0,
+     32.0,
+     46.0,
+     61.0
+    ],
+    [
+     65.0,
+     14.0,
+     23.0,
+     35.0,
+     49.0,
+     65.0
+    ],
+    [
+     70.0,
+     16.0,
+     25.0,
+     38.0,
+     53.0,
+     69.0
+    ],
+    [
+     75.0,
+     17.0,
+     27.0,
+     40.0,
+     56.0,
+     73.0
+    ],
+    [
+     80.0,
+     19.0,
+     30.0,
+     43.0,
+     59.0,
+     76.0
+    ],
+    [
+     85.0,
+     21.0,
+     32.0,
+     46.0,
+     62.0,
+     80.0
+    ],
+    [
+     90.0,
+     23.0,
+     34.0,
+     48.0,
+     65.0,
+     83.0
+    ],
+    [
+     95.0,
+     24.0,
+     36.0,
+     51.0,
+     68.0,
+     86.0
+    ],
+    [
+     100.0,
+     26.0,
+     38.0,
+     53.0,
+     70.0,
+     89.0
+    ],
+    [
+     105.0,
+     28.0,
+     40.0,
+     55.0,
+     73.0,
+     92.0
+    ],
+    [
+     110.0,
+     29.0,
+     42.0,
+     57.0,
+     75.0,
+     95.0
+    ],
+    [
+     115.0,
+     31.0,
+     44.0,
+     60.0,
+     78.0,
+     98.0
+    ],
+    [
+     120.0,
+     32.0,
+     45.0,
+     62.0,
+     80.0,
+     100.0
+    ],
+    [
+     125.0,
+     34.0,
+     47.0,
+     64.0,
+     83.0,
+     103.0
+    ],
+    [
+     130.0,
+     35.0,
+     49.0,
+     66.0,
+     85.0,
+     106.0
+    ],
+    [
+     135.0,
+     37.0,
+     51.0,
+     68.0,
+     87.0,
+     108.0
+    ],
+    [
+     140.0,
+     38.0,
+     52.0,
+     70.0,
+     89.0,
+     111.0
+    ]
+   ]
+  ],
+  "dumbbell-bulgarian-split-squat": [
+   "Sentadilla búlgara con mancuernas",
+   [
+    [
+     50.0,
+     6.0,
+     12.0,
+     21.0,
+     32.0,
+     45.0
+    ],
+    [
+     55.0,
+     7.0,
+     14.0,
+     23.0,
+     35.0,
+     48.0
+    ],
+    [
+     60.0,
+     8.0,
+     15.0,
+     25.0,
+     38.0,
+     52.0
+    ],
+    [
+     65.0,
+     9.0,
+     17.0,
+     27.0,
+     40.0,
+     55.0
+    ],
+    [
+     70.0,
+     11.0,
+     19.0,
+     29.0,
+     43.0,
+     57.0
+    ],
+    [
+     75.0,
+     12.0,
+     20.0,
+     31.0,
+     45.0,
+     60.0
+    ],
+    [
+     80.0,
+     13.0,
+     22.0,
+     33.0,
+     47.0,
+     63.0
+    ],
+    [
+     85.0,
+     14.0,
+     23.0,
+     35.0,
+     49.0,
+     65.0
+    ],
+    [
+     90.0,
+     15.0,
+     25.0,
+     37.0,
+     52.0,
+     68.0
+    ],
+    [
+     95.0,
+     17.0,
+     26.0,
+     39.0,
+     54.0,
+     70.0
+    ],
+    [
+     100.0,
+     18.0,
+     28.0,
+     40.0,
+     56.0,
+     72.0
+    ],
+    [
+     105.0,
+     19.0,
+     29.0,
+     42.0,
+     57.0,
+     75.0
+    ],
+    [
+     110.0,
+     20.0,
+     30.0,
+     44.0,
+     59.0,
+     77.0
+    ],
+    [
+     115.0,
+     21.0,
+     32.0,
+     45.0,
+     61.0,
+     79.0
+    ],
+    [
+     120.0,
+     22.0,
+     33.0,
+     47.0,
+     63.0,
+     81.0
+    ],
+    [
+     125.0,
+     23.0,
+     34.0,
+     48.0,
+     65.0,
+     83.0
+    ],
+    [
+     130.0,
+     24.0,
+     35.0,
+     50.0,
+     66.0,
+     84.0
+    ],
+    [
+     135.0,
+     25.0,
+     36.0,
+     51.0,
+     68.0,
+     86.0
+    ],
+    [
+     140.0,
+     26.0,
+     38.0,
+     52.0,
+     69.0,
+     88.0
+    ]
+   ]
+  ],
+  "dumbbell-romanian-deadlift": [
+   "Peso muerto rumano con mancuernas",
+   [
+    [
+     50.0,
+     9.0,
+     17.0,
+     27.0,
+     41.0,
+     56.0
+    ],
+    [
+     55.0,
+     10.0,
+     19.0,
+     30.0,
+     45.0,
+     61.0
+    ],
+    [
+     60.0,
+     12.0,
+     21.0,
+     33.0,
+     48.0,
+     65.0
+    ],
+    [
+     65.0,
+     14.0,
+     23.0,
+     36.0,
+     51.0,
+     69.0
+    ],
+    [
+     70.0,
+     16.0,
+     26.0,
+     39.0,
+     55.0,
+     72.0
+    ],
+    [
+     75.0,
+     17.0,
+     28.0,
+     41.0,
+     58.0,
+     76.0
+    ],
+    [
+     80.0,
+     19.0,
+     30.0,
+     44.0,
+     61.0,
+     79.0
+    ],
+    [
+     85.0,
+     20.0,
+     32.0,
+     46.0,
+     63.0,
+     82.0
+    ],
+    [
+     90.0,
+     22.0,
+     34.0,
+     48.0,
+     66.0,
+     85.0
+    ],
+    [
+     95.0,
+     23.0,
+     35.0,
+     51.0,
+     69.0,
+     88.0
+    ],
+    [
+     100.0,
+     25.0,
+     37.0,
+     53.0,
+     71.0,
+     91.0
+    ],
+    [
+     105.0,
+     26.0,
+     39.0,
+     55.0,
+     74.0,
+     94.0
+    ],
+    [
+     110.0,
+     28.0,
+     41.0,
+     57.0,
+     76.0,
+     97.0
+    ],
+    [
+     115.0,
+     29.0,
+     42.0,
+     59.0,
+     78.0,
+     99.0
+    ],
+    [
+     120.0,
+     31.0,
+     44.0,
+     61.0,
+     81.0,
+     102.0
+    ],
+    [
+     125.0,
+     32.0,
+     46.0,
+     63.0,
+     83.0,
+     104.0
+    ],
+    [
+     130.0,
+     33.0,
+     47.0,
+     65.0,
+     85.0,
+     107.0
+    ],
+    [
+     135.0,
+     35.0,
+     49.0,
+     67.0,
+     87.0,
+     109.0
+    ],
+    [
+     140.0,
+     36.0,
+     50.0,
+     68.0,
+     89.0,
+     111.0
+    ]
+   ]
+  ],
+  "dumbbell-lateral-raise": [
+   "Elevación lateral con mancuerna",
+   [
+    [
+     50.0,
+     2.0,
+     6.0,
+     11.0,
+     18.0,
+     26.0
+    ],
+    [
+     55.0,
+     3.0,
+     6.0,
+     12.0,
+     19.0,
+     28.0
+    ],
+    [
+     60.0,
+     3.0,
+     7.0,
+     13.0,
+     20.0,
+     29.0
+    ],
+    [
+     65.0,
+     4.0,
+     8.0,
+     14.0,
+     22.0,
+     31.0
+    ],
+    [
+     70.0,
+     4.0,
+     9.0,
+     15.0,
+     23.0,
+     32.0
+    ],
+    [
+     75.0,
+     5.0,
+     9.0,
+     16.0,
+     24.0,
+     33.0
+    ],
+    [
+     80.0,
+     5.0,
+     10.0,
+     16.0,
+     25.0,
+     34.0
+    ],
+    [
+     85.0,
+     6.0,
+     10.0,
+     17.0,
+     26.0,
+     35.0
+    ],
+    [
+     90.0,
+     6.0,
+     11.0,
+     18.0,
+     27.0,
+     37.0
+    ],
+    [
+     95.0,
+     6.0,
+     12.0,
+     19.0,
+     28.0,
+     38.0
+    ],
+    [
+     100.0,
+     7.0,
+     12.0,
+     19.0,
+     28.0,
+     39.0
+    ],
+    [
+     105.0,
+     7.0,
+     13.0,
+     20.0,
+     29.0,
+     40.0
+    ],
+    [
+     110.0,
+     8.0,
+     13.0,
+     21.0,
+     30.0,
+     40.0
+    ],
+    [
+     115.0,
+     8.0,
+     14.0,
+     22.0,
+     31.0,
+     41.0
+    ],
+    [
+     120.0,
+     8.0,
+     14.0,
+     22.0,
+     32.0,
+     42.0
+    ],
+    [
+     125.0,
+     9.0,
+     15.0,
+     23.0,
+     32.0,
+     43.0
+    ],
+    [
+     130.0,
+     9.0,
+     15.0,
+     23.0,
+     33.0,
+     44.0
+    ],
+    [
+     135.0,
+     10.0,
+     16.0,
+     24.0,
+     34.0,
+     45.0
+    ],
+    [
+     140.0,
+     10.0,
+     16.0,
+     25.0,
+     34.0,
+     46.0
+    ]
+   ]
+  ],
+  "dumbbell-fly": [
+   "Aperturas con mancuernas en banco plano",
+   [
+    [
+     50.0,
+     3.0,
+     8.0,
+     15.0,
+     24.0,
+     34.0
+    ],
+    [
+     55.0,
+     4.0,
+     9.0,
+     16.0,
+     26.0,
+     37.0
+    ],
+    [
+     60.0,
+     5.0,
+     10.0,
+     18.0,
+     28.0,
+     39.0
+    ],
+    [
+     65.0,
+     6.0,
+     11.0,
+     19.0,
+     30.0,
+     41.0
+    ],
+    [
+     70.0,
+     7.0,
+     13.0,
+     21.0,
+     31.0,
+     43.0
+    ],
+    [
+     75.0,
+     7.0,
+     14.0,
+     22.0,
+     33.0,
+     45.0
+    ],
+    [
+     80.0,
+     8.0,
+     15.0,
+     24.0,
+     35.0,
+     47.0
+    ],
+    [
+     85.0,
+     9.0,
+     16.0,
+     25.0,
+     36.0,
+     49.0
+    ],
+    [
+     90.0,
+     10.0,
+     17.0,
+     26.0,
+     38.0,
+     51.0
+    ],
+    [
+     95.0,
+     10.0,
+     18.0,
+     27.0,
+     39.0,
+     53.0
+    ],
+    [
+     100.0,
+     11.0,
+     19.0,
+     29.0,
+     41.0,
+     54.0
+    ],
+    [
+     105.0,
+     12.0,
+     20.0,
+     30.0,
+     42.0,
+     56.0
+    ],
+    [
+     110.0,
+     13.0,
+     20.0,
+     31.0,
+     43.0,
+     57.0
+    ],
+    [
+     115.0,
+     13.0,
+     21.0,
+     32.0,
+     45.0,
+     59.0
+    ],
+    [
+     120.0,
+     14.0,
+     22.0,
+     33.0,
+     46.0,
+     60.0
+    ],
+    [
+     125.0,
+     15.0,
+     23.0,
+     34.0,
+     47.0,
+     62.0
+    ],
+    [
+     130.0,
+     15.0,
+     24.0,
+     35.0,
+     48.0,
+     63.0
+    ],
+    [
+     135.0,
+     16.0,
+     25.0,
+     36.0,
+     49.0,
+     64.0
+    ],
+    [
+     140.0,
+     17.0,
+     25.0,
+     37.0,
+     51.0,
+     65.0
+    ]
+   ]
+  ],
+  "dumbbell-curl": [
+   "Curl de bíceps con mancuerna",
+   [
+    [
+     50.0,
+     4.0,
+     9.0,
+     15.0,
+     23.0,
+     32.0
+    ],
+    [
+     55.0,
+     5.0,
+     10.0,
+     16.0,
+     25.0,
+     34.0
+    ],
+    [
+     60.0,
+     6.0,
+     11.0,
+     18.0,
+     26.0,
+     36.0
+    ],
+    [
+     65.0,
+     6.0,
+     11.0,
+     19.0,
+     28.0,
+     38.0
+    ],
+    [
+     70.0,
+     7.0,
+     12.0,
+     20.0,
+     29.0,
+     39.0
+    ],
+    [
+     75.0,
+     8.0,
+     13.0,
+     21.0,
+     30.0,
+     41.0
+    ],
+    [
+     80.0,
+     8.0,
+     14.0,
+     22.0,
+     32.0,
+     42.0
+    ],
+    [
+     85.0,
+     9.0,
+     15.0,
+     23.0,
+     33.0,
+     44.0
+    ],
+    [
+     90.0,
+     9.0,
+     16.0,
+     24.0,
+     34.0,
+     45.0
+    ],
+    [
+     95.0,
+     10.0,
+     16.0,
+     25.0,
+     35.0,
+     47.0
+    ],
+    [
+     100.0,
+     11.0,
+     17.0,
+     26.0,
+     36.0,
+     48.0
+    ],
+    [
+     105.0,
+     11.0,
+     18.0,
+     27.0,
+     37.0,
+     49.0
+    ],
+    [
+     110.0,
+     12.0,
+     19.0,
+     28.0,
+     38.0,
+     50.0
+    ],
+    [
+     115.0,
+     12.0,
+     19.0,
+     28.0,
+     39.0,
+     51.0
+    ],
+    [
+     120.0,
+     13.0,
+     20.0,
+     29.0,
+     40.0,
+     52.0
+    ],
+    [
+     125.0,
+     13.0,
+     21.0,
+     30.0,
+     41.0,
+     53.0
+    ],
+    [
+     130.0,
+     14.0,
+     21.0,
+     31.0,
+     42.0,
+     54.0
+    ],
+    [
+     135.0,
+     14.0,
+     22.0,
+     31.0,
+     43.0,
+     55.0
+    ],
+    [
+     140.0,
+     15.0,
+     22.0,
+     32.0,
+     44.0,
+     56.0
+    ]
+   ]
+  ],
+  "hammer-curl": [
+   "Curl martillo con mancuernas",
+   [
+    [
+     50.0,
+     5.0,
+     9.0,
+     15.0,
+     22.0,
+     30.0
+    ],
+    [
+     55.0,
+     6.0,
+     10.0,
+     16.0,
+     24.0,
+     32.0
+    ],
+    [
+     60.0,
+     7.0,
+     12.0,
+     18.0,
+     26.0,
+     34.0
+    ],
+    [
+     65.0,
+     8.0,
+     13.0,
+     20.0,
+     28.0,
+     37.0
+    ],
+    [
+     70.0,
+     9.0,
+     14.0,
+     21.0,
+     29.0,
+     39.0
+    ],
+    [
+     75.0,
+     10.0,
+     15.0,
+     23.0,
+     31.0,
+     41.0
+    ],
+    [
+     80.0,
+     11.0,
+     16.0,
+     24.0,
+     33.0,
+     42.0
+    ],
+    [
+     85.0,
+     12.0,
+     18.0,
+     25.0,
+     34.0,
+     44.0
+    ],
+    [
+     90.0,
+     12.0,
+     19.0,
+     27.0,
+     36.0,
+     46.0
+    ],
+    [
+     95.0,
+     13.0,
+     20.0,
+     28.0,
+     37.0,
+     48.0
+    ],
+    [
+     100.0,
+     14.0,
+     21.0,
+     29.0,
+     39.0,
+     49.0
+    ],
+    [
+     105.0,
+     15.0,
+     22.0,
+     30.0,
+     40.0,
+     51.0
+    ],
+    [
+     110.0,
+     16.0,
+     23.0,
+     31.0,
+     41.0,
+     52.0
+    ],
+    [
+     115.0,
+     17.0,
+     24.0,
+     33.0,
+     43.0,
+     54.0
+    ],
+    [
+     120.0,
+     17.0,
+     25.0,
+     34.0,
+     44.0,
+     55.0
+    ],
+    [
+     125.0,
+     18.0,
+     26.0,
+     35.0,
+     45.0,
+     57.0
+    ],
+    [
+     130.0,
+     19.0,
+     27.0,
+     36.0,
+     46.0,
+     58.0
+    ],
+    [
+     135.0,
+     20.0,
+     27.0,
+     37.0,
+     48.0,
+     59.0
+    ],
+    [
+     140.0,
+     20.0,
+     28.0,
+     38.0,
+     49.0,
+     61.0
+    ]
+   ]
+  ],
+  "lat-pulldown": [
+   "Jalón al pecho en polea alta",
+   [
+    [
+     50.0,
+     29.0,
+     43.0,
+     60.0,
+     79.0,
+     101.0
+    ],
+    [
+     55.0,
+     32.0,
+     47.0,
+     64.0,
+     85.0,
+     107.0
+    ],
+    [
+     60.0,
+     35.0,
+     50.0,
+     69.0,
+     90.0,
+     113.0
+    ],
+    [
+     65.0,
+     39.0,
+     54.0,
+     73.0,
+     95.0,
+     118.0
+    ],
+    [
+     70.0,
+     42.0,
+     57.0,
+     77.0,
+     99.0,
+     123.0
+    ],
+    [
+     75.0,
+     44.0,
+     61.0,
+     81.0,
+     104.0,
+     128.0
+    ],
+    [
+     80.0,
+     47.0,
+     64.0,
+     85.0,
+     108.0,
+     133.0
+    ],
+    [
+     85.0,
+     50.0,
+     67.0,
+     88.0,
+     112.0,
+     137.0
+    ],
+    [
+     90.0,
+     52.0,
+     70.0,
+     92.0,
+     116.0,
+     142.0
+    ],
+    [
+     95.0,
+     55.0,
+     73.0,
+     95.0,
+     120.0,
+     146.0
+    ],
+    [
+     100.0,
+     57.0,
+     76.0,
+     98.0,
+     123.0,
+     150.0
+    ],
+    [
+     105.0,
+     60.0,
+     79.0,
+     101.0,
+     127.0,
+     154.0
+    ],
+    [
+     110.0,
+     62.0,
+     81.0,
+     104.0,
+     130.0,
+     157.0
+    ],
+    [
+     115.0,
+     64.0,
+     84.0,
+     107.0,
+     133.0,
+     161.0
+    ],
+    [
+     120.0,
+     66.0,
+     86.0,
+     110.0,
+     136.0,
+     164.0
+    ],
+    [
+     125.0,
+     68.0,
+     89.0,
+     112.0,
+     139.0,
+     167.0
+    ],
+    [
+     130.0,
+     70.0,
+     91.0,
+     115.0,
+     142.0,
+     171.0
+    ],
+    [
+     135.0,
+     72.0,
+     93.0,
+     118.0,
+     145.0,
+     174.0
+    ],
+    [
+     140.0,
+     74.0,
+     95.0,
+     120.0,
+     148.0,
+     177.0
+    ]
+   ]
+  ],
+  "tricep-pushdown": [
+   "Extensión de tríceps en polea alta",
+   [
+    [
+     50.0,
+     10.0,
+     21.0,
+     36.0,
+     55.0,
+     78.0
+    ],
+    [
+     55.0,
+     12.0,
+     23.0,
+     40.0,
+     60.0,
+     83.0
+    ],
+    [
+     60.0,
+     14.0,
+     26.0,
+     43.0,
+     64.0,
+     89.0
+    ],
+    [
+     65.0,
+     16.0,
+     29.0,
+     47.0,
+     69.0,
+     93.0
+    ],
+    [
+     70.0,
+     18.0,
+     31.0,
+     50.0,
+     73.0,
+     98.0
+    ],
+    [
+     75.0,
+     20.0,
+     34.0,
+     53.0,
+     76.0,
+     102.0
+    ],
+    [
+     80.0,
+     22.0,
+     36.0,
+     56.0,
+     80.0,
+     107.0
+    ],
+    [
+     85.0,
+     23.0,
+     39.0,
+     59.0,
+     83.0,
+     111.0
+    ],
+    [
+     90.0,
+     25.0,
+     41.0,
+     62.0,
+     87.0,
+     115.0
+    ],
+    [
+     95.0,
+     27.0,
+     43.0,
+     65.0,
+     90.0,
+     118.0
+    ],
+    [
+     100.0,
+     29.0,
+     46.0,
+     67.0,
+     93.0,
+     122.0
+    ],
+    [
+     105.0,
+     30.0,
+     48.0,
+     70.0,
+     96.0,
+     125.0
+    ],
+    [
+     110.0,
+     32.0,
+     50.0,
+     72.0,
+     99.0,
+     129.0
+    ],
+    [
+     115.0,
+     34.0,
+     52.0,
+     75.0,
+     102.0,
+     132.0
+    ],
+    [
+     120.0,
+     35.0,
+     54.0,
+     77.0,
+     105.0,
+     135.0
+    ],
+    [
+     125.0,
+     37.0,
+     56.0,
+     79.0,
+     107.0,
+     138.0
+    ],
+    [
+     130.0,
+     38.0,
+     58.0,
+     82.0,
+     110.0,
+     141.0
+    ],
+    [
+     135.0,
+     40.0,
+     59.0,
+     84.0,
+     113.0,
+     144.0
+    ],
+    [
+     140.0,
+     41.0,
+     61.0,
+     86.0,
+     115.0,
+     147.0
+    ]
+   ]
+  ],
+  "lying-dumbbell-tricep-extension": [
+   "Extensión de tríceps tumbado con mancuernas",
+   [
+    [
+     50.0,
+     2.0,
+     6.0,
+     12.0,
+     20.0,
+     30.0
+    ],
+    [
+     55.0,
+     3.0,
+     7.0,
+     14.0,
+     22.0,
+     32.0
+    ],
+    [
+     60.0,
+     4.0,
+     8.0,
+     15.0,
+     24.0,
+     34.0
+    ],
+    [
+     65.0,
+     4.0,
+     9.0,
+     17.0,
+     26.0,
+     36.0
+    ],
+    [
+     70.0,
+     5.0,
+     10.0,
+     18.0,
+     28.0,
+     39.0
+    ],
+    [
+     75.0,
+     6.0,
+     11.0,
+     19.0,
+     29.0,
+     41.0
+    ],
+    [
+     80.0,
+     7.0,
+     12.0,
+     21.0,
+     31.0,
+     42.0
+    ],
+    [
+     85.0,
+     7.0,
+     13.0,
+     22.0,
+     32.0,
+     44.0
+    ],
+    [
+     90.0,
+     8.0,
+     14.0,
+     23.0,
+     34.0,
+     46.0
+    ],
+    [
+     95.0,
+     9.0,
+     15.0,
+     24.0,
+     35.0,
+     48.0
+    ],
+    [
+     100.0,
+     10.0,
+     16.0,
+     26.0,
+     37.0,
+     49.0
+    ],
+    [
+     105.0,
+     10.0,
+     17.0,
+     27.0,
+     38.0,
+     51.0
+    ],
+    [
+     110.0,
+     11.0,
+     18.0,
+     28.0,
+     39.0,
+     52.0
+    ],
+    [
+     115.0,
+     12.0,
+     19.0,
+     29.0,
+     41.0,
+     54.0
+    ],
+    [
+     120.0,
+     12.0,
+     20.0,
+     30.0,
+     42.0,
+     55.0
+    ],
+    [
+     125.0,
+     13.0,
+     21.0,
+     31.0,
+     43.0,
+     57.0
+    ],
+    [
+     130.0,
+     14.0,
+     22.0,
+     32.0,
+     44.0,
+     58.0
+    ],
+    [
+     135.0,
+     14.0,
+     22.0,
+     33.0,
+     46.0,
+     59.0
+    ],
+    [
+     140.0,
+     15.0,
+     23.0,
+     34.0,
+     47.0,
+     61.0
+    ]
+   ]
+  ]
+ },
+ "ingles": {
+  "press de banca con barra": "Bench Press",
+  "press de banca con mancuernas": "Dumbbell Bench Press",
+  "remo con barra": "Bent Over Row",
+  "remo unilateral con mancuerna y apoyo en banco": "One Arm Dumbbell Row",
+  "flexiones declinadas": "Decline Push Up",
+  "dominadas pronas": "Pull Ups",
+  "aperturas unilaterales de pecho en polea alta": "Single Arm Cable Chest Fly",
+  "aperturas inversas unilaterales en polea alta": "Single Arm Cable Reverse Fly",
+  "elevacion lateral unilateral con mancuerna": "Single Arm Dumbbell Lateral Raise",
+  "extension de triceps en polea alta con cuerda": "Cable Rope Tricep Pushdown",
+  "curl unilateral de biceps en polea alta": "Single Arm Cable Bicep Curl",
+  "sentadilla frontal con barra": "Barbell Front Squat",
+  "hip thrust con barra": "Barbell Hip Thrust",
+  "sentadilla bulgara con mancuernas": "Dumbbell Bulgarian Split Squat",
+  "peso muerto rumano con mancuernas": "Dumbbell Romanian Deadlift",
+  "curl femoral deslizante": "Sliding Leg Curl",
+  "elevacion de talones unilateral con mancuerna": "Single Leg Dumbbell Calf Raise",
+  "crunch abdominal en polea alta": "Cable Crunch",
+  "jalon al pecho en polea alta": "Lat Pulldown",
+  "remo invertido con barra en rack": "Inverted Barbell Row",
+  "press militar con barra": "Barbell Military Press",
+  "aperturas con mancuernas en banco plano": "Dumbbell Fly",
+  "elevaciones laterales sentado con mancuernas": "Seated Dumbbell Lateral Raise",
+  "curl de biceps alterno con mancuernas": "Alternating Dumbbell Curl",
+  "extension de triceps tumbado con mancuernas": "Lying Dumbbell Tricep Extension",
+  "curl martillo con mancuernas": "Dumbbell Hammer Curl",
+  "sentadilla trasera con barra": "Barbell Back Squat",
+  "peso muerto rumano con barra": "Barbell Romanian Deadlift",
+  "zancada inversa con mancuernas": "Dumbbell Reverse Lunge",
+  "curl nordico": "Nordic Hamstring Curl",
+  "elevacion de talones de pie con mancuernas": "Dumbbell Standing Calf Raise",
+  "crunch abdominal con mancuerna": "Weighted Crunch",
+  "elevacion de rodillas colgado": "Hanging Knee Raise",
+  "pullover con mancuerna": "Dumbbell Pullover",
+  "aperturas inversas con mancuernas": "Dumbbell Reverse Fly",
+  "extension de triceps sobre la cabeza con mancuerna": "Dumbbell Overhead Tricep Extension",
+  "elevacion de talones de pie": "Standing Calf Raise",
+  "curl de biceps con barra": "Barbell Curl",
+  "crunch abdominal": "Crunches"
+ },
+ "frases": [
+  [
+   "press de banca inclinado",
+   "incline bench press"
+  ],
+  [
+   "press banca inclinado",
+   "incline bench press"
+  ],
+  [
+   "press de banca declinado",
+   "decline bench press"
+  ],
+  [
+   "press banca cerrado",
+   "close grip bench press"
+  ],
+  [
+   "press de banca",
+   "bench press"
+  ],
+  [
+   "press banca",
+   "bench press"
+  ],
+  [
+   "sentadilla bulgara",
+   "Bulgarian split squat"
+  ],
+  [
+   "sentadilla frontal",
+   "front squat"
+  ],
+  [
+   "sentadilla trasera",
+   "back squat"
+  ],
+  [
+   "sentadilla",
+   "squat"
+  ],
+  [
+   "peso muerto rumano",
+   "Romanian deadlift"
+  ],
+  [
+   "peso muerto sumo",
+   "sumo deadlift"
+  ],
+  [
+   "peso muerto",
+   "deadlift"
+  ],
+  [
+   "remo sentado en polea",
+   "seated cable row"
+  ],
+  [
+   "remo en polea baja",
+   "seated cable row"
+  ],
+  [
+   "remo con barra",
+   "barbell row"
+  ],
+  [
+   "remo con mancuerna",
+   "dumbbell row"
+  ],
+  [
+   "dominadas supinas",
+   "chin ups"
+  ],
+  [
+   "dominadas pronas",
+   "pull ups"
+  ],
+  [
+   "dominadas",
+   "pull ups"
+  ],
+  [
+   "jalon al pecho",
+   "lat pulldown"
+  ],
+  [
+   "press militar",
+   "military press"
+  ],
+  [
+   "press de hombros",
+   "shoulder press"
+  ],
+  [
+   "curl de biceps",
+   "biceps curl"
+  ],
+  [
+   "curl martillo",
+   "hammer curl"
+  ],
+  [
+   "curl femoral",
+   "leg curl"
+  ],
+  [
+   "extension de triceps",
+   "tricep extension"
+  ],
+  [
+   "elevacion lateral",
+   "lateral raise"
+  ],
+  [
+   "elevacion de talones",
+   "calf raise"
+  ],
+  [
+   "prensa de piernas",
+   "leg press"
+  ],
+  [
+   "extension de cuadriceps",
+   "leg extension"
+  ],
+  [
+   "aperturas",
+   "fly"
+  ],
+  [
+   "encogimientos",
+   "shrug"
+  ],
+  [
+   "fondos en paralelas",
+   "dips"
+  ]
+ ],
+ "tokens": {
+  "barra": "barbell",
+  "mancuerna": "dumbbell",
+  "mancuernas": "dumbbells",
+  "polea": "cable",
+  "maquina": "machine",
+  "sentadilla": "squat",
+  "remo": "row",
+  "press": "press",
+  "banca": "bench",
+  "pecho": "chest",
+  "hombros": "shoulder",
+  "biceps": "biceps",
+  "triceps": "triceps",
+  "curl": "curl",
+  "femoral": "leg",
+  "dominadas": "pullups",
+  "pronas": "pronated",
+  "supinas": "supinated",
+  "elevacion": "raise",
+  "lateral": "lateral",
+  "talones": "calf",
+  "piernas": "leg",
+  "extension": "extension",
+  "aperturas": "fly",
+  "encogimientos": "shrug"
+ }
+}

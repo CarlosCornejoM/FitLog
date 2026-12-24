@@ -1,0 +1,83 @@
+import { useState } from 'react'
+import { leave, syncNow, useDB, useSync } from '../app/estado'
+import { saveExerciseImage, savePhoto } from '../app/media'
+import { native, saveFile } from '../app/nativo'
+import { importBackups, syncDrive } from '../app/openscale'
+import { account, authCall, setAccount } from '../app/red'
+import { go } from '../app/ruta'
+import * as an from '../core/analitica'
+import * as ba from '../core/bascula'
+import { bodyRows } from '../core/cuerpo'
+import { importDesktop } from '../core/importar'
+import { commit, importPeriods, normalizePhases, periods, state } from '../core/rutina'
+import * as se from '../core/series'
+import { clearSimulation, loadSimulation, simulated, YEARS } from '../core/simulacion'
+import * as st from '../core/storage'
+import { attempt, Danger, Field, FileButton, Head, Num, Sheet, Switch, toast } from './base'
+import { Reference } from './Cuerpo'
+import { install, useInstall } from './Instalar'
+
+const bytes = async (f: File) => new Uint8Array(await f.arrayBuffer())
+const jpeg = (d: Uint8Array) => new Blob([d as BlobPart])
+type Panel = '' | 'cuenta' | 'perfil' | 'etapas' | 'bascula' | 'datos' | 'simulacion'
+
+function AccountPanel() {
+  const a = account()!, [name, setName] = useState(a.name), [old, setOld] = useState(''), [pass, setPass] = useState(''), [del, setDel] = useState('')
+  return <><p className="muted">{a.email}</p><Field label="Nombre"><input className="input" value={name} onChange={e => setName(e.target.value)} /></Field>
+    <button className="btn full" onClick={() => attempt(async () => { await authCall('update-user', { name }); setAccount({ ...a, name }); toast('Nombre guardado') })}>Guardar nombre</button>
+    <Field label="Contraseña actual"><input className="input" type="password" autoComplete="current-password" value={old} onChange={e => setOld(e.target.value)} /></Field><Field label="Contraseña nueva"><input className="input" type="password" autoComplete="new-password" value={pass} onChange={e => setPass(e.target.value)} /></Field>
+    <button className="btn full" disabled={!old || !pass} onClick={() => attempt(async () => { await authCall('change-password', { currentPassword: old, newPassword: pass, revokeOtherSessions: true }); setOld(''); setPass(''); toast('Contraseña cambiada') })}>Cambiar contraseña</button>
+    <button className="btn full" onClick={() => attempt(() => leave())}>Cerrar sesión</button><Danger label="Cerrar sesión descartando lo no subido" onConfirm={() => leave(true)} />
+    <Field label="Para eliminar la cuenta, escribe tu contraseña"><input className="input" type="password" autoComplete="off" value={del} onChange={e => setDel(e.target.value)} /></Field>
+    {del && <Danger label="Eliminar cuenta, datos y fotos" onConfirm={async () => { await authCall('delete-user', { password: del }); await leave(true) }} />}</>
+}
+function Stages() {
+  const rows = bodyRows(), [t, setT] = useState(st.getSetting('body_periods') || (rows.length ? an.serializeBodyPeriods(an.defaultBodyPeriods(rows[0][0])) : ''))
+  return <><p className="small muted">Una etapa por línea: tipo, inicio y fin. Tipos: bulk, cut o normo.</p><textarea className="input" rows={9} value={t} placeholder="bulk 2026-01-05 2026-06-01" onChange={e => setT(e.target.value)} />
+    <button className="btn main full" onClick={() => attempt(() => { st.setSetting('body_periods', an.serializeBodyPeriods(an.parseBodyPeriods(t))); toast('Etapas guardadas') })}>Guardar</button></>
+}
+function Scale() {
+  const [url, setUrl] = useState(st.getSetting('openscale_drive_url')), [user, setUser] = useState(st.getSetting('openscale_drive_user')), [sel, setSel] = useState(ba.importSelection()), [fields, setFields] = useState(false), done = (n: number) => toast(n ? `${n} días actualizados` : 'Ya estaba al día')
+  const save = () => { st.setSetting('openscale_drive_url', url.trim()); st.setSetting('openscale_drive_user', user.trim()); ba.saveImportSelection(sel) }
+  return <><Field label="Carpeta pública de Google Drive (openScale)"><input className="input" inputMode="url" value={url} onChange={e => setUrl(e.target.value)} /></Field><Field label="Perfil de openScale (si hay varios)"><input className="input" value={user} onChange={e => setUser(e.target.value)} /></Field>
+    <button className="btn main full" onClick={() => attempt(async () => { save(); done(await syncDrive()) })}>Guardar y sincronizar</button>
+    <button className="btn plain" onClick={() => setFields(!fields)}>Campos que se importan</button>{fields && ba.fieldCatalog().filter(f => f.is_numeric && !f.is_internal).map(f => <div key={f.identity} className="row small" style={{ minHeight: 42 }}><span className="grow">{f.name}</span><Switch on={sel[f.identity]} label={f.name} onChange={v => f.identity !== 'builtin.weight' && setSel({ ...sel, [f.identity]: v })} /></div>)}
+    <FileButton label="Importar ZIP de openScale" accept=".zip,application/zip" onFile={async f => { save(); done(await importBackups([{ name: f.name, data: await bytes(f) }])) }} />
+    <FileButton label="Importar CSV de báscula" accept=".csv,text/csv,text/plain" onFile={async f => { const [r, bad] = ba.readScaleCSV(await f.text()), d = ba.pickPerDay(r, user.trim() || null, 'first'); ba.applyWeighings(d); toast(`${d.size} días importados${bad ? `, ${bad} filas omitidas` : ''}`) }} /></>
+}
+function Data() {
+  const [busy, setBusy] = useState(false), out = (n: string, c: string, t = 'text/csv') => attempt(() => saveFile(n, c, t))
+  return <><h3>Importar</h3><FileButton className="btn main full" label={busy ? 'Importando…' : 'FitLog de escritorio (fitlog.db)'} accept=".db,application/octet-stream,application/x-sqlite3" onFile={async f => {
+      setBusy(true)
+      try { const r = await importDesktop(await bytes(f)); for (const p of r.photos) await savePhoto(p.date, jpeg(p.data)); for (const i of r.images) await saveExerciseImage(i.name, jpeg(i.data)); toast(`${r.sets} series, ${r.body} pesajes, ${r.meas} medidas y ${r.photos.length} fotos`) } finally { setBusy(false) } }} />
+    <FileButton label="Rutina (JSON)" accept=".json,application/json" onFile={async f => { const d = JSON.parse(await f.text()); if (Array.isArray(d.periods ?? d)) importPeriods(d.periods ?? d); else commit(normalizePhases(d)); toast('Rutina importada') }} />
+    <FileButton label="Entrenamientos (CSV)" accept=".csv,text/csv,text/plain" onFile={async f => { const [n, bad] = await se.importTraining(await f.text()); toast(n || bad ? `${n} series importadas${bad ? `, ${bad} omitidas` : ''}` : 'Ese archivo ya se había importado') }} />
+    <h3 style={{ marginTop: 22 }}>Exportar</h3><div className="grid2"><button className="btn" onClick={() => out('fitlog_entrenamientos.csv', se.exportTraining())}>Entrenamientos</button><button className="btn" onClick={() => out('fitlog_peso.csv', se.exportBody())}>Peso</button>
+      <button className="btn" onClick={() => out('rutina.json', JSON.stringify({ routine: state.plan, periods: periods() }, null, 2), 'application/json')}>Rutina</button><button className="btn" onClick={() => attempt(() => saveFile('fitlog_copia.db', st.con.export(), 'application/x-sqlite3'))}>Copia completa</button></div></>
+}
+
+function Simulation() {
+  const [busy, setBusy] = useState(false), on = simulated(), n = (x: number) => x.toLocaleString('es-CL')
+  const load = () => { setBusy(true); setTimeout(() => { attempt(() => { const r = loadSimulation(); toast(`${n(r.sets)} series, ${n(r.body)} pesajes y ${n(r.meas)} medidas simuladas`) }); setBusy(false) }, 60) }
+  return <><p className="muted">Crea {YEARS} años de entrenamientos, pesajes y medidas de ejemplo desde el inicio de tu rutina, para ver cómo evolucionan los gráficos.</p>
+    <p className="small muted">No reemplaza tus registros y se queda en este dispositivo: no se sube a tu cuenta. Si editas un dato simulado, pasa a ser tuyo.</p>
+    <button className="btn main full" disabled={busy} onClick={load}>{busy ? 'Generando…' : on ? 'Volver a generar' : 'Cargar simulación'}</button>
+    {on && !busy && <Danger label="Quitar simulación" onConfirm={() => { const r = clearSimulation(); toast(`Simulación quitada: ${n(r.sets)} series y ${n(r.body)} pesajes`) }} />}</>
+}
+
+export function Settings() {
+  useDB()
+  const sync = useSync(), a = account(), [panel, setPanel] = useState<Panel>(''), [rest, setRest] = useState(st.getSetting('rest_seconds', '120')), can = useInstall()
+  const status = sync.state === 'busy' ? 'Sincronizando…' : sync.state === 'error' ? sync.error : sync.last ? `Al día · ${new Date(sync.last).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}` : 'Pendiente'
+  const item = (p: Panel, l: string, end = '') => <button className="item" onClick={() => setPanel(p)}><span className="grow">{l}</span><span className="end">{end}</span></button>
+  const titles: Record<Panel, string> = { '': '', cuenta: 'Cuenta', perfil: 'Datos personales', etapas: 'Etapas corporales', bascula: 'Báscula', datos: 'Importar y exportar', simulacion: 'Simulación' }
+  return <div className="page"><Head title="Ajustes" back /><div style={{ maxWidth: 640 }}>
+    <div className="list">{item('cuenta', a?.name || 'Cuenta', a?.email)}<button className="item" onClick={() => attempt(async () => { await syncNow(); toast('Todo al día') })}><span className="grow">Sincronizar<br /><span className={'tiny ' + (sync.state === 'error' ? 'danger' : 'muted')}>{status}</span></span></button></div>
+    <section className="section"><h2>Entrenamiento</h2><div className="list"><button className="item" onClick={() => go('rutina')}>Rutina y períodos</button>
+      <div className="item"><span className="grow">Descanso al guardar</span><Switch on={st.getSetting('auto_rest', '0') === '1'} label="Descanso al guardar" onChange={v => st.setSetting('auto_rest', v ? 1 : 0)} /></div><div className="item"><span className="grow">Sonido del descanso</span><Switch on={st.getSetting('local.sonido', '1') === '1'} label="Sonido del descanso" onChange={v => st.setSetting('local.sonido', v ? 1 : 0)} /></div>
+      <div className="item"><span className="grow">Segundos de descanso</span><div style={{ width: 90 }} onBlur={() => attempt(() => { const n = Number(rest); if (!(n >= 5 && n <= 3600)) throw new Error('Entre 5 y 3600 segundos.'); st.setSetting('rest_seconds', Math.round(n)) })}><Num label="" value={rest} onChange={setRest} /></div></div></div></section>
+    <section className="section"><h2>Cuerpo y datos</h2><div className="list">{item('perfil', 'Datos personales')}{item('etapas', 'Etapas corporales')}{item('bascula', 'Báscula openScale')}{item('datos', 'Importar y exportar')}{item('simulacion', 'Simulación', simulated() ? 'Activa' : '')}</div></section>
+    {!native && can && <button className="btn main full" style={{ marginTop: 28 }} onClick={install}>Instalar FitLog</button>}</div>
+    {panel && <Sheet title={titles[panel]} onClose={() => setPanel('')}>{panel === 'cuenta' ? <AccountPanel /> : panel === 'perfil' ? <Reference done={() => setPanel('')} /> : panel === 'etapas' ? <Stages /> : panel === 'bascula' ? <Scale /> : panel === 'datos' ? <Data /> : <Simulation />}</Sheet>}
+  </div>
+}

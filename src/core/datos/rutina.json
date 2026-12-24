@@ -1,0 +1,310 @@
+{
+ "short": "SEM",
+ "title": "PROGRAMA SEMANAL · EQUIPO DOMÉSTICO",
+ "description": "Programa Upper/Lower de hipertrofia de cuatro días: martes Torso A, jueves Piernas A, sábado Torso B y domingo Piernas B. Equipo: barra, rack con seguros, mancuernas, banco plano, colchoneta, barra de dominadas y una única polea alta (sin polea baja ni banco inclinable). Se usan los aislamientos posibles en polea alta los días A y aislamientos con mancuernas los días B; cuando la polea alta no ofrece una resistencia adecuada, se usan mancuernas o peso corporal. La zancada inversa del domingo utiliza mancuernas, sin bandas ni polea baja, y requiere un suelo firme y libre de obstáculos. El curl nórdico de isquiotibiales exige anclaje seguro. Volumen: 86 series físicas semanales (25/19/25/17), 12 series directas de espalda y 12 de cuádriceps. Los cuatro tirones compuestos de espalda, las tres variantes de sentadilla y las zancadas inversas se programan a 3 series para alcanzar el objetivo de cuádriceps; el resto de compuestos siguen con 2 y todos los aislamientos con 3. Las series unilaterales se cuentan por pareja de lados. Descansos: 2–4 minutos para compuestos y 1,5–3 para aislamientos. Esfuerzo orientativo: 1–3 RIR en compuestos y 0–2 RIR en aislamientos. Doble progresión de repeticiones y luego carga. Las series de calentamiento no se incluyen. En el rack, usa siempre seguros y fija completamente la barra para el remo invertido. Evalúa la tolerancia y progreso del volumen tras 6–8 semanas.",
+ "days": {
+  "1": {
+   "name": "TORSO A",
+   "subtitle": "Pecho y espalda · polea alta + mancuernas (25 series)",
+   "exercises": [
+    [
+     "Press de banca con barra",
+     2,
+     "6-10",
+     "Empuje horizontal",
+     "Barra de 2,2 m + banco + rack con seguros",
+     "",
+     "Pecho"
+    ],
+    [
+     "Remo unilateral con mancuerna y apoyo en banco",
+     3,
+     "8-12",
+     "Tirón horizontal unilateral",
+     "Mancuerna + banco plano",
+     "",
+     "Espalda"
+    ],
+    [
+     "Flexiones declinadas",
+     2,
+     "8-12",
+     "Empuje declinado",
+     "Banco plano firme para elevar los pies + suelo",
+     "",
+     "Pecho"
+    ],
+    [
+     "Dominadas pronas",
+     3,
+     "6-10",
+     "Tirón vertical",
+     "Barra de dominadas firme",
+     "",
+     "Espalda"
+    ],
+    [
+     "Aperturas unilaterales de pecho en polea alta",
+     3,
+     "10-15",
+     "Aducción horizontal",
+     "Una polea alta + agarre individual",
+     "",
+     "Pecho"
+    ],
+    [
+     "Aperturas inversas unilaterales en polea alta",
+     3,
+     "12-20",
+     "Deltoide posterior",
+     "Una polea alta + agarre individual",
+     "",
+     "Hombros"
+    ],
+    [
+     "Elevación lateral unilateral con mancuerna",
+     3,
+     "12-20",
+     "Deltoide lateral",
+     "Mancuerna + apoyo estable",
+     "",
+     "Hombros"
+    ],
+    [
+     "Extensión de tríceps en polea alta con cuerda",
+     3,
+     "10-15",
+     "Extensión de codo",
+     "Una polea alta + cuerda",
+     "",
+     "Tríceps"
+    ],
+    [
+     "Curl unilateral de bíceps en polea alta",
+     3,
+     "8-15",
+     "Flexión de codo",
+     "Una polea alta + agarre individual",
+     "",
+     "Bíceps"
+    ]
+   ]
+  },
+  "3": {
+   "name": "PIERNAS A",
+   "subtitle": "Cuádriceps y glúteos · polea alta + aislamientos libres (19 series)",
+   "exercises": [
+    [
+     "Sentadilla frontal con barra",
+     3,
+     "6-10",
+     "Dominante de rodilla",
+     "Barra de 2,2 m + rack con seguros",
+     "",
+     "Cuádriceps"
+    ],
+    [
+     "Hip thrust con barra",
+     2,
+     "8-12",
+     "Extensión de cadera",
+     "Barra + discos + banco firme",
+     "",
+     "Glúteos"
+    ],
+    [
+     "Sentadilla búlgara con mancuernas",
+     3,
+     "8-12",
+     "Unilateral dominante de rodilla",
+     "Mancuernas + banco estable",
+     "",
+     "Cuádriceps"
+    ],
+    [
+     "Peso muerto rumano con mancuernas",
+     2,
+     "8-12",
+     "Bisagra de cadera",
+     "Mancuernas",
+     "",
+     "Isquiotibiales"
+    ],
+    [
+     "Curl femoral deslizante",
+     3,
+     "10-15",
+     "Flexión de rodilla",
+     "Superficie lisa + toallas o discos deslizantes",
+     "",
+     "Isquiotibiales"
+    ],
+    [
+     "Elevación de talones unilateral con mancuerna",
+     3,
+     "10-20",
+     "Flexión plantar",
+     "Mancuerna + apoyo estable + escalón opcional",
+     "",
+     "Pantorrillas"
+    ],
+    [
+     "Crunch abdominal en polea alta",
+     3,
+     "10-20",
+     "Flexión abdominal",
+     "Polea alta + cuerda + colchoneta",
+     "",
+     "Core"
+    ]
+   ]
+  },
+  "5": {
+   "name": "TORSO B",
+   "subtitle": "Jalón al pecho · aislamientos con mancuernas (25 series)",
+   "exercises": [
+    [
+     "Press de banca con barra",
+     2,
+     "5-8",
+     "Empuje horizontal",
+     "Barra de 2,2 m + banco + rack con seguros",
+     "",
+     "Pecho"
+    ],
+    [
+     "Jalón al pecho en polea alta",
+     3,
+     "8-12",
+     "Tirón vertical",
+     "Polea alta + barra de jalón",
+     "",
+     "Espalda"
+    ],
+    [
+     "Remo invertido con barra en rack",
+     3,
+     "8-12",
+     "Tirón horizontal",
+     "Rack con barra fijada de forma segura a altura baja",
+     "",
+     "Espalda"
+    ],
+    [
+     "Press militar con barra",
+     2,
+     "6-10",
+     "Empuje vertical",
+     "Barra + discos; espacio vertical despejado",
+     "",
+     "Hombros"
+    ],
+    [
+     "Aperturas con mancuernas en banco plano",
+     3,
+     "12-20",
+     "Aducción horizontal",
+     "Mancuernas + banco plano",
+     "",
+     "Pecho"
+    ],
+    [
+     "Elevaciones laterales sentado con mancuernas",
+     3,
+     "12-20",
+     "Deltoide lateral",
+     "Mancuernas + banco",
+     "",
+     "Hombros"
+    ],
+    [
+     "Curl de bíceps alterno con mancuernas",
+     3,
+     "8-12",
+     "Flexión de codo",
+     "Mancuernas",
+     "",
+     "Bíceps"
+    ],
+    [
+     "Extensión de tríceps tumbado con mancuernas",
+     3,
+     "10-15",
+     "Extensión de codo",
+     "Mancuernas + banco plano",
+     "",
+     "Tríceps"
+    ],
+    [
+     "Curl martillo con mancuernas",
+     3,
+     "10-15",
+     "Flexión de codo con agarre neutro",
+     "Mancuernas",
+     "",
+     "Bíceps"
+    ]
+   ]
+  },
+  "6": {
+   "name": "PIERNAS B",
+   "subtitle": "Sentadilla · zancada inversa y curl nórdico (17 series)",
+   "exercises": [
+    [
+     "Sentadilla trasera con barra",
+     3,
+     "5-8",
+     "Dominante de rodilla",
+     "Barra de 2,2 m + rack con seguros",
+     "",
+     "Cuádriceps"
+    ],
+    [
+     "Peso muerto rumano con barra",
+     2,
+     "6-10",
+     "Bisagra de cadera",
+     "Barra de 2,2 m + discos",
+     "",
+     "Isquiotibiales"
+    ],
+    [
+     "Zancada inversa con mancuernas",
+     3,
+     "8-12",
+     "Zancada inversa unilateral dominante de rodilla",
+     "Mancuernas + superficie firme sin obstáculos",
+     "",
+     "Cuádriceps"
+    ],
+    [
+     "Curl nórdico",
+     3,
+     "6-10",
+     "Flexión de rodilla",
+     "Anclaje firme y seguro de tobillos + colchoneta + apoyo para manos",
+     "",
+     "Isquiotibiales"
+    ],
+    [
+     "Elevación de talones de pie con mancuernas",
+     3,
+     "10-20",
+     "Flexión plantar",
+     "Mancuernas + apoyo estable",
+     "",
+     "Pantorrillas"
+    ],
+    [
+     "Crunch abdominal con mancuerna",
+     3,
+     "10-15",
+     "Flexión abdominal",
+     "Mancuerna ligera + colchoneta",
+     "",
+     "Core"
+    ]
+   ]
+  }
+ }
+}

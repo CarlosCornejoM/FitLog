@@ -1,0 +1,358 @@
+{
+ "tipos": [
+  {
+   "identity": "builtin.weight",
+   "name": "Peso corporal",
+   "unit": "KG",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.impedance",
+   "name": "Impedancia",
+   "unit": "OHM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": true,
+   "is_numeric": true,
+   "is_enabled": false
+  },
+  {
+   "identity": "builtin.impedance_low",
+   "name": "Impedancia (baja frecuencia)",
+   "unit": "OHM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": true,
+   "is_numeric": true,
+   "is_enabled": false
+  },
+  {
+   "identity": "builtin.bmi",
+   "name": "Índice de masa corporal (IMC)",
+   "unit": "NONE",
+   "input_type": "FLOAT",
+   "is_derived": true,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.body_fat",
+   "name": "Grasa corporal BIA",
+   "unit": "PERCENT",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.water",
+   "name": "Agua corporal",
+   "unit": "PERCENT",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.muscle",
+   "name": "Masa muscular",
+   "unit": "PERCENT",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.lbm",
+   "name": "Masa libre de grasa",
+   "unit": "KG",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.bone",
+   "name": "Masa ósea",
+   "unit": "KG",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.waist",
+   "name": "Cintura",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.whr",
+   "name": "Relación cintura/cadera (WHR)",
+   "unit": "NONE",
+   "input_type": "FLOAT",
+   "is_derived": true,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.whtr",
+   "name": "Relación cintura/estatura (WHtR)",
+   "unit": "NONE",
+   "input_type": "FLOAT",
+   "is_derived": true,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.hips",
+   "name": "Cadera",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.visceral_fat",
+   "name": "Grasa visceral",
+   "unit": "NONE",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.chest",
+   "name": "Pecho",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.thigh",
+   "name": "Muslo",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.neck",
+   "name": "Cuello",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.caliper_1",
+   "name": "Pliegue cutáneo 1",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.biceps",
+   "name": "Bíceps",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.caliper_2",
+   "name": "Pliegue cutáneo 2",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.caliper_3",
+   "name": "Pliegue cutáneo 3",
+   "unit": "CM",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.caliper",
+   "name": "Grasa por calibrador",
+   "unit": "PERCENT",
+   "input_type": "FLOAT",
+   "is_derived": true,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.bmr",
+   "name": "Metabolismo basal (BMR)",
+   "unit": "KCAL",
+   "input_type": "FLOAT",
+   "is_derived": true,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.tdee",
+   "name": "Gasto energético total (TDEE)",
+   "unit": "KCAL",
+   "input_type": "FLOAT",
+   "is_derived": true,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.heart_rate",
+   "name": "Frecuencia cardíaca",
+   "unit": "BPM",
+   "input_type": "INT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.protein",
+   "name": "Proteína corporal",
+   "unit": "PERCENT",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.calories",
+   "name": "Calorías",
+   "unit": "KCAL",
+   "input_type": "FLOAT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": true,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.comment",
+   "name": "Comentario",
+   "unit": "NONE",
+   "input_type": "TEXT",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": false,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.photo",
+   "name": "Fotografía",
+   "unit": "NONE",
+   "input_type": "IMAGE",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": false,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.date",
+   "name": "Fecha",
+   "unit": "NONE",
+   "input_type": "DATE",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": false,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.time",
+   "name": "Hora",
+   "unit": "NONE",
+   "input_type": "TIME",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": false,
+   "is_enabled": true
+  },
+  {
+   "identity": "builtin.user",
+   "name": "Perfil de usuario",
+   "unit": "NONE",
+   "input_type": "USER",
+   "is_derived": false,
+   "is_internal": false,
+   "is_numeric": false,
+   "is_enabled": true
+  }
+ ],
+ "etiquetas": {
+  "builtin.weight": "Peso corporal",
+  "builtin.impedance": "Impedancia",
+  "builtin.impedance_low": "Impedancia (baja frecuencia)",
+  "builtin.bmi": "Índice de masa corporal (IMC)",
+  "builtin.body_fat": "Grasa corporal BIA",
+  "builtin.water": "Agua corporal",
+  "builtin.muscle": "Masa muscular",
+  "builtin.lbm": "Masa libre de grasa",
+  "builtin.bone": "Masa ósea",
+  "builtin.waist": "Cintura",
+  "builtin.whr": "Relación cintura/cadera (WHR)",
+  "builtin.whtr": "Relación cintura/estatura (WHtR)",
+  "builtin.hips": "Cadera",
+  "builtin.visceral_fat": "Grasa visceral",
+  "builtin.chest": "Pecho",
+  "builtin.thigh": "Muslo",
+  "builtin.neck": "Cuello",
+  "builtin.caliper_1": "Pliegue cutáneo 1",
+  "builtin.biceps": "Bíceps",
+  "builtin.caliper_2": "Pliegue cutáneo 2",
+  "builtin.caliper_3": "Pliegue cutáneo 3",
+  "builtin.caliper": "Grasa por calibrador",
+  "builtin.bmr": "Metabolismo basal (BMR)",
+  "builtin.tdee": "Gasto energético total (TDEE)",
+  "builtin.heart_rate": "Frecuencia cardíaca",
+  "builtin.protein": "Proteína corporal",
+  "builtin.calories": "Calorías",
+  "builtin.comment": "Comentario",
+  "builtin.photo": "Fotografía",
+  "builtin.date": "Fecha",
+  "builtin.time": "Hora",
+  "builtin.user": "Perfil de usuario"
+ }
+}

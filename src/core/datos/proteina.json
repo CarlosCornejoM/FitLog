@@ -1,0 +1,20 @@
+{
+ "bulk": {
+  "name": "Volumen",
+  "low": 1.6,
+  "target": 1.8,
+  "high": 2.2
+ },
+ "maintain": {
+  "name": "Mantenimiento",
+  "low": 1.6,
+  "target": 1.8,
+  "high": 2.2
+ },
+ "cut": {
+  "name": "Definición",
+  "low": 1.9,
+  "target": 2.2,
+  "high": 2.4
+ }
+}
