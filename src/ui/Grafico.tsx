@@ -4,11 +4,11 @@ import { nf, Sheet } from './base'
 
 export interface Line { label: string; dates: ISO[]; vals: number[]; lower?: number[] | null; upper?: number[] | null; dots?: boolean[] }
 export interface Area { from: ISO; low: number[]; high: number[]; target: number[] }
-type View = { x0: number; x1: number }
+type View = { x0: number; x1: number; y0: number; y1: number }
 type Point = { x: number; y: number }
 type Gesture =
-  | { kind: 'pan'; startX: number; startView: View }
-  | { kind: 'pinch'; startDistance: number; startCenter: number; startView: View }
+  | { kind: 'pan'; startX: number; startY: number; startView: View }
+  | { kind: 'pinch'; startDistance: number; startCenter: number; startCenterY: number; startView: View }
 const COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)']
 
 function ticks(lo: number, hi: number, n = 4) {
@@ -42,7 +42,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
       .filter(p => Number.isFinite(p.y) && (!from || p.d >= from))
   })), [lines, from])
   const all = data.flatMap(l => l.pts), xs = [...new Set(all.map(p => p.x))].sort((a, b) => a - b)
-  const H = 220, L = 42, R = 10, T = 12, B = 24, plotW = Math.max(1, W - L - R)
+  const H = 220, L = 42, R = 10, T = 12, B = 24, plotW = Math.max(1, W - L - R), plotH = H - T - B
   if (!all.length && !refs.length) return <p className="empty">Sin datos en este intervalo.</p>
   let domainMin = xs[0] ?? 0, domainMax = xs[xs.length - 1] ?? 1
   if (domainMin === domainMax) { domainMin -= 3; domainMax += 3 }
@@ -53,26 +53,33 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     let x0 = v.x0, x1 = x0 + span
     if (x0 < min) { x0 = min; x1 = min + span }
     if (x1 > max) { x1 = max; x0 = max - span }
-    return { x0, x1 }
+    const ySpan = Math.max(1e-6, Math.min(v.y1 - v.y0, Math.max(1e-6, (yBase1 - yBase0) * 1000)))
+    return { x0, x1, y0: v.y1 - ySpan, y1: v.y1 }
   }
-  const view = viewState ?? { x0: domainMin, x1: domainMax }
-  const { x0, x1 } = view
+  const viewX = viewState ?? { x0: domainMin, x1: domainMax }
+  const { x0, x1 } = viewX
   const visible = all.filter(p => p.x >= x0 && p.x <= x1)
   const yData = visible.length ? visible : all
   const clipped = areas.map(a => ({ s: ord(a.from), a })).filter(({ s, a }) => s < x1 && s + a.low.length > x0)
   const ys = [...yData.map(p => p.y), ...(data.length === 1 ? yData.flatMap(p => [p.lo, p.hi]) : []), ...refs.map(([v]) => v)]
     .filter((v): v is number => Number.isFinite(v as number))
-  let y0 = Math.min(...ys), y1 = Math.max(...ys)
-  refs.forEach(([v]) => { y0 = Math.min(y0, v); y1 = Math.max(y1, v) })
-  const pad = (y1 - y0) * 0.1 || Math.max(1, Math.abs(y1) * 0.05)
-  y0 = y0 >= 0 ? Math.max(0, y0 - pad) : y0 - pad
-  y1 += pad
+  let yBase0 = Math.min(...ys), yBase1 = Math.max(...ys)
+  refs.forEach(([v]) => { yBase0 = Math.min(yBase0, v); yBase1 = Math.max(yBase1, v) })
+  const pad = (yBase1 - yBase0) * 0.1 || Math.max(1, Math.abs(yBase1) * 0.05)
+  yBase0 = yBase0 >= 0 ? Math.max(0, yBase0 - pad) : yBase0 - pad
+  yBase1 += pad
+  const view = viewState ? { ...viewState, x0, x1 } : { x0, x1, y0: yBase0, y1: yBase1 }
+  const y0 = view.y0, y1 = view.y1
   const X = (v: number) => L + ((v - x0) / (x1 - x0)) * plotW
   const Y = (v: number) => T + ((y1 - v) / (y1 - y0)) * (H - T - B)
   const path = (p: [number, number][]) => p.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join('')
   const localX = (clientX: number) => {
     const r = box.current?.getBoundingClientRect()
     return r ? (clientX - r.left) * (W / Math.max(1, r.width)) : L
+  }
+  const localY = (clientY: number) => {
+    const r = box.current?.getBoundingClientRect()
+    return r ? (clientY - r.top) * (H / Math.max(1, r.height)) : T
   }
   const nearest = (clientX: number) => {
     if (!xs.length) return
@@ -90,11 +97,11 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     const pts = [...pointers.current.values()]
     if (pts.length === 1) {
       moved.current = false; held.current = false; setAt(null)
-      gesture.current = { kind: 'pan', startX: e.clientX, startView: view }
+      gesture.current = { kind: 'pan', startX: e.clientX, startY: e.clientY, startView: view }
       if (equations.length) holdTimer.current = window.setTimeout(() => { held.current = true; setEquationOpen(true) }, 600)
     } else if (pts.length === 2) {
       clearHold(); moved.current = true
-      gesture.current = { kind: 'pinch', startDistance: Math.max(1, distance(pts[0], pts[1])), startCenter: (pts[0].x + pts[1].x) / 2, startView: view }
+      gesture.current = { kind: 'pinch', startDistance: Math.max(1, distance(pts[0], pts[1])), startCenter: (pts[0].x + pts[1].x) / 2, startCenterY: (pts[0].y + pts[1].y) / 2, startView: view }
     }
   }
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -106,20 +113,24 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     const pts = [...pointers.current.values()], g = gesture.current
     if (pts.length >= 2 && g?.kind === 'pinch') {
-      const dist = Math.max(1, distance(pts[0], pts[1])), center = (pts[0].x + pts[1].x) / 2
-      const start = g.startView, span = (start.x1 - start.x0) * (g.startDistance / dist)
+      const dist = Math.max(1, distance(pts[0], pts[1])), center = (pts[0].x + pts[1].x) / 2, centerY = (pts[0].y + pts[1].y) / 2
+      const start = g.startView, zoom = g.startDistance / dist, span = (start.x1 - start.x0) * zoom
       const startCoord = localX(g.startCenter), centerCoord = localX(center), fraction = (startCoord - L) / plotW
       const anchor = start.x0 + fraction * (start.x1 - start.x0)
       const nextX0 = anchor - ((centerCoord - L) / plotW) * span
-      setViewState(clampView({ x0: nextX0, x1: nextX0 + span }))
+      const ySpan = (start.y1 - start.y0) * zoom
+      const yFraction = (localY(g.startCenterY) - T) / plotH, yAnchor = start.y1 - yFraction * (start.y1 - start.y0)
+      const nextY1 = yAnchor + ((localY(centerY) - T) / plotH) * ySpan
+      setViewState(clampView({ x0: nextX0, x1: nextX0 + span, y0: nextY1 - ySpan, y1: nextY1 }))
       clearHold(); moved.current = true
     } else if (pts.length === 1 && g?.kind === 'pan') {
-      const dx = e.clientX - g.startX
-      if (Math.abs(dx) > 5) { clearHold(); moved.current = true }
+      const dx = e.clientX - g.startX, dy = e.clientY - g.startY
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) { clearHold(); moved.current = true }
       if (moved.current) {
-        const r = box.current?.getBoundingClientRect(), scale = r ? W / Math.max(1, r.width) : 1
-        const shift = (dx * scale / plotW) * (g.startView.x1 - g.startView.x0)
-        setViewState(clampView({ x0: g.startView.x0 - shift, x1: g.startView.x1 - shift }))
+        const r = box.current?.getBoundingClientRect(), scaleX = r ? W / Math.max(1, r.width) : 1, scaleY = r ? H / Math.max(1, r.height) : 1
+        const shiftX = (dx * scaleX / plotW) * (g.startView.x1 - g.startView.x0)
+        const shiftY = -(dy * scaleY / plotH) * (g.startView.y1 - g.startView.y0)
+        setViewState(clampView({ x0: g.startView.x0 - shiftX, x1: g.startView.x1 - shiftX, y0: g.startView.y0 + shiftY, y1: g.startView.y1 + shiftY }))
       }
     }
   }
@@ -130,7 +141,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
     pointers.current.delete(e.pointerId)
     const remaining = [...pointers.current.values()]
     if (remaining.length === 1) {
-      gesture.current = { kind: 'pan', startX: remaining[0].x, startView: viewState ?? view }
+      gesture.current = { kind: 'pan', startX: remaining[0].x, startY: remaining[0].y, startView: viewState ? { ...viewState, y0: viewState.y0 ?? view.y0, y1: viewState.y1 ?? view.y1 } : view }
       moved.current = true
     } else if (!remaining.length) {
       gesture.current = null; moved.current = false; held.current = false
