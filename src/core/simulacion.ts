@@ -118,7 +118,7 @@ export const loadSimulation = (): Loaded => st.tx(() => st.muted(() => {
   // Desplaza el calendario completo conservando orden, tipos, duraciones y pausas,
   // de modo que la primera etapa coincida exactamente con el inicio simulado.
   const shift = Math.round((new Date(start + 'T00:00:00Z').getTime() - new Date(periods[0][1] + 'T00:00:00Z').getTime()) / 86400000)
-  periods = periods.map(([kind, a, b]) => [kind, addDays(a, shift), addDays(b, shift)])
+  periods = periods.map(([kind, a, b]): (typeof periods)[number] => [kind, addDays(a, shift), addDays(b, shift)])
   const serialized = serializeBodyPeriods(periods)
   st.setSetting('body_periods', serialized)
   st.setSetting('local.simulation_body_periods', serialized)
