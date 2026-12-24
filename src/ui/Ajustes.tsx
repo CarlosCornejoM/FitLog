@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { addDays, isDate, today, type ISO } from '../core/fechas'
+import { addDays, isDate, today } from '../core/fechas'
 import { leave, syncNow, useDB, useSync } from '../app/estado'
 import { saveExerciseImage, savePhoto } from '../app/media'
 import { native, saveFile } from '../app/nativo'
