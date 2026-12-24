@@ -163,12 +163,13 @@ export function Body() {
   const s = cu.scaleStats(cu.bodyRows(), today(), cu.kvFloat('height_cm'))
   const add = (f: Form) => { setDate(today()); setMenu(false); setForm(f) }
   const F = form && { peso: ['Pesaje', WeighForm], medidas: ['Medidas', MeasureForm], grasa: ['Estimar grasa', FatForm], referencia: ['Datos personales', null] }[form] as [string, typeof WeighForm | null] | null
-  return <div className="page"><Head title="Cuerpo"><IconButton name="mas" label="Registrar" onClick={() => setMenu(true)} /></Head>
+  return <div className="page"><Head title="Cuerpo"><IconButton name="mas" label="Más opciones" onClick={() => setMenu(true)} /></Head>
+    <div className="grid2" style={{ marginBottom: 16 }}><button className="btn main full" onClick={() => add('peso')}>Registrar peso</button><button className="btn full" onClick={() => add('medidas')}>Registrar medidas</button></div>
     <div className="stats"><Stat label="Peso" value={nf(s.current, 2)} unit="kg" /><Stat label="Media 7 días" value={nf(s.avg7, 2)} unit="kg" note={s.n7 ? `${s.n7} pesajes` : undefined} /><Stat label="Cambio semanal" value={s.delta === null ? '—' : plus(s.delta, 2)} unit="kg" note={s.delta_pct === null ? undefined : plus(s.delta_pct, 2) + ' %'} /><Stat label="Grasa 7 días" value={nf(s.fat7)} unit="%" note={s.bmi ? `IMC ${nf(s.bmi)}` : undefined} /></div>
     {!wide ? <><div style={{ marginTop: 18 }}><Seg value={tab} options={[['evolucion', 'Evolución'], ['medidas', 'Medidas'], ['fotos', 'Fotos']]} onChange={setTab} /></div>
     <div style={{ marginTop: 12 }}>{tab === 'evolucion' ? <Evolution /> : tab === 'medidas' ? <Tape /> : <Photos />}</div></> :
     <div style={{ marginTop: 28 }}><div className="cols"><Evolution /><section><h2 style={{ marginBottom: 12 }}>Medidas</h2><Tape /></section></div><section className="section"><h2>Fotos</h2><Photos /></section></div>}
-    {menu && <Sheet title="Registrar" onClose={() => setMenu(false)}><div className="list">{([['peso', 'Pesaje'], ['medidas', 'Medidas con cinta'], ['grasa', 'Estimar grasa corporal'], ['referencia', 'Datos personales']] as const).map(([k, l]) => <button key={k} className="item" onClick={() => add(k)}>{l}</button>)}</div></Sheet>}
+    {menu && <Sheet title="Registrar" onClose={() => setMenu(false)}><div className="list">{([['grasa', 'Estimar grasa corporal'], ['referencia', 'Datos personales']] as const).map(([k, l]) => <button key={k} className="item" onClick={() => add(k)}>{l}</button>)}</div></Sheet>}
     {F && <Sheet title={F[0]} onClose={() => setForm(null)}>{F[1] ? (() => { const C = F[1]!; return <C key={date} date={date} set={setDate} /> })() : <Reference done={() => setForm(null)} />}</Sheet>}
   </div>
 }
