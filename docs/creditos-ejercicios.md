@@ -1,14 +1,17 @@
-# Créditos de las imágenes de ejercicios
+# Créditos de las imágenes y fichas de ejercicios
 
-Las animaciones GIF y sus versiones WebP de respaldo incorporadas mediante URL en FitLog provienen de **Open Exercises Dataset**, de Laurent Wu:
+Las animaciones GIF y los datos técnicos de ejercicios utilizados por FitLog provienen de **Open Exercises Dataset**, de Laurent Wu:
 
 - Repositorio: https://github.com/laurentwu/open-exercises-dataset
-- Licencia de datos y medios: Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+- Catálogo: https://laurentwu.github.io/open-exercises-dataset/
+- Licencia: Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 - Revisión fijada para las URL de medios: 02e4fd1a676455a4a7624d8d2d96cb8e2fd59e70
-- Archivos utilizados: `media/<exercise-id>.gif` y `media/<exercise-id>.webp`.
+- GIF: `media/<exercise-id>.gif`
+- Datos técnicos: `exercises/<exercise-id>.json`
+- Pasos y consejos: `locales/en/exercises/<exercise-id>.json`
 
 Atribución: “Open Exercises Dataset by Laurent Wu, licensed under CC BY 4.0”.
 
-Las imágenes existentes de `public/catalogo/` se mantienen como respaldo local. Las imágenes personales guardadas por cada usuario siguen teniendo prioridad. Los GIF se sirven desde el repositorio original y requieren conexión a Internet; cuando el GIF no carga, FitLog intenta el WebP de la misma fuente y después la imagen local antigua, si existe.
+FitLog busca una animación GIF correspondiente al identificador del ejercicio. No utiliza imágenes WebP estáticas como respaldo. Si no existe una coincidencia en el dataset, se muestra un marcador vacío. Las imágenes personales que el usuario haya cargado conservan prioridad sobre el catálogo.
 
-La asociación entre los identificadores numéricos de FitLog y los identificadores del dataset se mantiene en `src/core/datos/ejercicios-media.ts`.
+Las fichas técnicas se cargan desde el catálogo inglés del dataset e incluyen músculos, equipamiento, mecánica, lateralidad, variaciones, pasos y consejos cuando esos datos están disponibles. Los campos que duplican el registro habitual de FitLog se omiten.
