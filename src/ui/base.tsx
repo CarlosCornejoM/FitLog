@@ -69,7 +69,7 @@ export function ExerciseImage({ id, name, className }: { id: number; name: strin
   const src = urls[sourceIndex]
   return src
     ? <img src={src} loading="lazy" className={className} alt={name} onError={() => setSourceIndex(n => Math.min(n + 1, urls.length))} />
-    : className === 'thumb' ? <div className={className + ' none'}><Icon name="entreno" /></div> : null
+    : <div className={className + ' none'}><Icon name="entreno" /></div>
 }
 const WIDE = window.matchMedia('(min-width:960px)')
 export const useWide = () => useSyncExternalStore(f => { WIDE.addListener(f); return () => WIDE.removeListener(f) }, () => WIDE.matches)
