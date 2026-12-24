@@ -17,12 +17,12 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from }
   useEffect(() => { const f = () => box.current && setW(box.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f) }, [table])
   const data = useMemo(() => lines.map(l => ({ ...l, pts: l.dates.map((d, i) => ({ d, x: ord(d), y: l.vals[i], lo: l.lower?.[i], hi: l.upper?.[i], dot: l.dots?.[i] !== false })).filter(p => Number.isFinite(p.y) && (!from || p.d >= from)) })), [lines, from])
   const all = data.flatMap(l => l.pts), H = 220, L = 42, R = 10, T = 12, B = 24
-  if (!all.length) return <p className="empty">Sin datos en este intervalo.</p>
+  if (!all.length && !refs.length) return <p className="empty">Sin datos en este intervalo.</p>
   const xs = [...new Set(all.map(p => p.x))].sort((a, b) => a - b)
-  let x0 = xs[0], x1 = xs[xs.length - 1]
+  let x0 = xs[0] ?? 0, x1 = xs[xs.length - 1] ?? 1
   if (x0 === x1) { x0 -= 3; x1 += 3 }
   const clipped = areas.map(a => ({ s: ord(a.from), a })).filter(({ s, a }) => s < x1 && s + a.low.length > x0)
-  const ys = [...all.map(p => p.y), ...(data.length === 1 ? all.flatMap(p => [p.lo, p.hi]) : [])].filter((v): v is number => Number.isFinite(v as number))
+  const ys = [...all.map(p => p.y), ...(data.length === 1 ? all.flatMap(p => [p.lo, p.hi]) : []), ...refs.map(([v]) => v)].filter((v): v is number => Number.isFinite(v as number))
   let y0 = Math.min(...ys), y1 = Math.max(...ys)
   const near = refs
   near.forEach(([v]) => { y0 = Math.min(y0, v); y1 = Math.max(y1, v) })
@@ -31,7 +31,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from }
   y1 += pad
   const X = (v: number) => L + ((v - x0) / (x1 - x0)) * (W - L - R), Y = (v: number) => T + ((y1 - v) / (y1 - y0)) * (H - T - B)
   const path = (p: [number, number][]) => p.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join('')
-  const move = (e: PointerEvent) => { const r = box.current!.getBoundingClientRect(), v = x0 + ((e.clientX - r.left - L) / (W - L - R)) * (x1 - x0); setAt(xs.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a))) }
+  const move = (e: PointerEvent) => { if (!xs.length) return; const r = box.current!.getBoundingClientRect(), v = x0 + ((e.clientX - r.left - L) / (W - L - R)) * (x1 - x0); setAt(xs.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a))) }
   const hit = at === null ? [] : data.map((l, i) => ({ l, i, p: l.pts.find(p => p.x === at) })).filter(h => h.p)
   const count = Math.min(4, xs.length), dates = [...new Set(Array.from({ length: count }, (_, i) => xs[Math.round((i * (xs.length - 1)) / Math.max(1, count - 1))]))].filter((v, i, a) => !i || X(v) - X(a[i - 1]) > 52)
   const label = (x: number) => { const d = all.find(p => p.x === x)!.d; return x1 - x0 > 300 ? d.slice(5, 7) + '/' + d.slice(2, 4) : dm(d) }
