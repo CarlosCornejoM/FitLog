@@ -113,6 +113,9 @@ export function nutritionEquations(t: NonNullable<ReturnType<typeof automaticTar
     t.bmr
       ? `Intervalo energético previo: mantenimiento × 0,82 a 1,18. El BMR se acepta solo si tiene 45 días o menos.`
       : `Intervalo energético previo: peso × 28 a 38 kcal/kg, al no existir BMR reciente.`,
+    t.kcal_low !== null && t.kcal_high !== null
+      ? `Intervalo energético después del ajuste de etapa: ${f(t.kcal_low, 0)}–${f(t.kcal_high, 0)} kcal/día.`
+      : 'No se muestra un intervalo calórico porque la estimación no superó los criterios mínimos de uso.',
     `Ajuste por etapa: ${phase.name} = ${adjustment > 0 ? '+' : ''}${adjustment} kcal/día.`,
     t.kcal_goal !== null
       ? `Objetivo energético = redondear((mantenimiento + ajuste) / 25) × 25 = ${f(t.kcal_goal, 0)} kcal/día.`
@@ -123,8 +126,13 @@ export function nutritionEquations(t: NonNullable<ReturnType<typeof automaticTar
       ? `Carbohidratos = (kcal − 4 × proteína − 9 × grasa) / 4 = ${f(t.carbs_g)} g/día.`
       : 'Carbohidratos: no se calculan mientras no exista un objetivo energético utilizable.',
     `Distribución energética: proteína 4 kcal/g, carbohidratos 4 kcal/g y grasa 9 kcal/g.`,
-    `Entrenamiento: ${t.training.sessions_28d} sesiones en 28 días. El factor de actividad es heurístico; no mide pasos, trabajo ni actividad cotidiana.`,
-    `Preparación de comidas: ${f(t.prep_pct, 0)} % de proteína y carbohidratos objetivo asignados a meal prep; el resto queda para otras comidas.`,
+    t.training.reliable
+      ? `Factor de actividad = mínimo(1,65; 1,35 + 0,05 × sesiones/semana) = ${f(t.activity_factor ?? 1.45, 2)}. Se considera fiable con al menos 4 sesiones en 28 días.`
+      : `Factor de actividad por defecto = 1,45 (menos de 4 sesiones en 28 días). Es una aproximación, no mide pasos, trabajo ni actividad cotidiana.`,
+    t.carbs_min_g !== null && t.carbs_max_g !== null
+      ? `Rango de carbohidratos = (kcal baja − 4 × proteína máxima − 9 × grasa máxima)/4 a (kcal alta − 4 × proteína mínima − 9 × grasa mínima)/4 = ${f(t.carbs_min_g)}–${f(t.carbs_max_g)} g/día.`
+      : 'No se calcula un rango de carbohidratos sin intervalo energético utilizable.',
+    `Preparación de comidas: ${f(t.prep_pct, 0)} % de la proteína (${f(t.prep_protein_g)} g) y carbohidratos (${f(t.prep_carbs_g ?? 0)} g) objetivo; el resto queda para otras comidas. Grasa para meal prep: ${f(t.prep_fat_g)} g.`,
     'Son estimaciones y rangos de planificación, no mediciones de gasto energético ni una prescripción clínica.'
   ]
   return out
