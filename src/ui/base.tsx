@@ -62,7 +62,14 @@ export function BlobImage({ path, className, alt = '' }: { path: string; classNa
 }
 export function ExerciseImage({ id, name, className }: { id: number; name: string; className: string }) {
   const i = exerciseImage(id, name)
-  return i?.path ? <BlobImage path={i.path} className={className} /> : i?.url ? <img src={i.url} loading="lazy" className={className} alt="" /> : className === 'thumb' ? <div className={className + ' none'}><Icon name="entreno" /></div> : null
+  const [sourceIndex, setSourceIndex] = useState(0)
+  const urls = i?.urls ?? []
+  useEffect(() => setSourceIndex(0), [id, name])
+  if (i?.path) return <BlobImage path={i.path} className={className} />
+  const src = urls[sourceIndex]
+  return src
+    ? <img src={src} loading="lazy" className={className} alt={name} onError={() => setSourceIndex(n => Math.min(n + 1, urls.length))} />
+    : className === 'thumb' ? <div className={className + ' none'}><Icon name="entreno" /></div> : null
 }
 const WIDE = window.matchMedia('(min-width:960px)')
 export const useWide = () => useSyncExternalStore(f => { WIDE.addListener(f); return () => WIDE.removeListener(f) }, () => WIDE.matches)
