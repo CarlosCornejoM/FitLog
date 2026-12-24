@@ -68,6 +68,7 @@ function bodyEquations(metric: string, eq: string | null): string[] {
   const h = cu.kvFloat('height_cm'), wrist = cu.kvFloat('wrist_cm'), ankle = cu.kvFloat('ankle_cm')
   const out: string[] = []
   const butt = h && wrist && ankle ? cu.buttPotential(h, wrist, ankle) : null
+  if (metric === cu.WEIGHT_METRIC && !butt) out.push('Para calcular el peso de referencia por estructura ósea, completa estatura, circunferencia de muñeca y circunferencia de tobillo en Datos personales.')
   if (metric === cu.WEIGHT_METRIC && butt) {
     const H = h! / 2.54, W = wrist! / 2.54, A = ankle! / 2.54
     out.push(`Entradas del modelo: estatura ${nf(h, 1)} cm (${nf(H, 2)} in), muñeca ${nf(wrist, 1)} cm (${nf(W, 2)} in), tobillo ${nf(ankle, 1)} cm (${nf(A, 2)} in).`)
@@ -84,6 +85,7 @@ function bodyEquations(metric: string, eq: string | null): string[] {
     Muslo: 'Muslo (cm) = (1,3868 × tobillo + 0,1805 × estatura) × 2,54.',
     Pantorrilla: 'Pantorrilla (cm) = (0,9298 × tobillo + 0,121 × estatura) × 2,54.'
   }
+  if (formulas[site] && !butt) out.push('Completa estatura, muñeca y tobillo en Datos personales para calcular la referencia Casey Butt de esta circunferencia.')
   if (formulas[site] && butt) {
     const H = h! / 2.54, W = wrist! / 2.54, A = ankle! / 2.54
     const key: Record<string, keyof typeof butt.circ> = { Pecho: 'chest', Brazo: 'biceps', Antebrazo: 'forearm', Cuello: 'neck', Muslo: 'thigh', Pantorrilla: 'calf' }
