@@ -22,7 +22,7 @@ const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, equations = [] }: {
   lines: Line[]; unit?: string; dec?: number; refs?: [number, string][]; areas?: Area[]; from?: ISO | null; equations?: string[]
 }) {
-  const clip = useId().replace(/\\W/g, ''), box = useRef<HTMLDivElement>(null)
+  const clip = useId().replaceAll(':', '').replaceAll('-', ''), box = useRef<HTMLDivElement>(null)
   const [W, setW] = useState(340), [at, setAt] = useState<number | null>(null), [table, setTable] = useState(false)
   const [viewState, setViewState] = useState<View | null>(null), [equationOpen, setEquationOpen] = useState(false)
   const pointers = useRef(new Map<number, Point>()), gesture = useRef<Gesture | null>(null)
@@ -167,7 +167,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
       </div>}
     {data.length > 1 && !table && <div className="legend">{data.map((l, i) => <span key={l.label}><i className="key" style={{ background: COLORS[i] }} />{l.label}</span>)}</div>}
     {refs.map(([v, n]) => <p key={n} className="tiny muted">┄ {n}: {nf(v, dec)} {unit}</p>)}
-    {!table && <p className="tiny muted chart-hint">Arrastra para desplazar · pellizca con dos dedos para zoom · ${equations.length ? 'mantén presionado para ver ecuaciones · ' : ''}doble toque/clic para restablecer.</p>}
+    {!table && <p className="tiny muted chart-hint">Arrastra para desplazar · pellizca con dos dedos para zoom · {equations.length > 0 && 'mantén presionado para ver ecuaciones · '}doble toque/clic para restablecer.</p>}
     <div className="row"><button className="btn plain small" onClick={() => setTable(!table)}>{table ? 'Ver gráfico' : 'Ver tabla'}</button>{viewState && <button className="btn plain small" onClick={() => setViewState(null)}>Restablecer zoom</button>}</div>
     {equationOpen && <Sheet title="Ecuaciones y referencias" onClose={() => setEquationOpen(false)}>
       <div className="stack">{equations.map((eq, i) => <p key={i} className="small">{eq}</p>)}</div>
