@@ -83,7 +83,7 @@ function DatasetInfo({ exercise, catalog }: { exercise: DatasetExercise; catalog
     ['Músculos principales', exercise.muscles.primary.map(v => label('muscles', v)).join(', ')],
     ...optionalFact('Músculos secundarios', exercise.muscles.secondary.map(v => label('muscles', v)).join(', ')),
     ...optionalFact('Equipamiento', exercise.equipment.map(v => label('equipment', v)).join(', ')),
-    ...optionalFact('Categoría', exercise.category === 'strength' ? '' : label('categories', exercise.category)),
+    ...optionalFact('Categoría', label('categories', exercise.category)),
     ...optionalFact('Mecánica', exercise.mechanic ? label('mechanics', exercise.mechanic) : ''),
     ...optionalFact('Lados', exercise.laterality ? label('laterality', exercise.laterality) : ''),
     ...optionalFact('Registro', exercise.metrics.join('+') === 'weight+reps' ? '' : exercise.metrics.map(v => label('metrics', v)).join(' + ')),
