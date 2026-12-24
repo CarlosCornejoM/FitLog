@@ -24,7 +24,7 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from }
   const clipped = areas.map(a => ({ s: ord(a.from), a })).filter(({ s, a }) => s < x1 && s + a.low.length > x0)
   const ys = [...all.map(p => p.y), ...(data.length === 1 ? all.flatMap(p => [p.lo, p.hi]) : [])].filter((v): v is number => Number.isFinite(v as number))
   let y0 = Math.min(...ys), y1 = Math.max(...ys)
-  const near = refs.filter(([v]) => v > y0 - (y1 - y0 || 1) * 1.5 && v < y1 + (y1 - y0 || 1) * 1.5)
+  const near = refs
   near.forEach(([v]) => { y0 = Math.min(y0, v); y1 = Math.max(y1, v) })
   const pad = (y1 - y0) * 0.1 || Math.max(1, Math.abs(y1) * 0.05)
   y0 = y0 >= 0 ? Math.max(0, y0 - pad) : y0 - pad
