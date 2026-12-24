@@ -17,27 +17,30 @@ const RAW = [0, -0.05, -0.1, -0.05, 0.05, 0.2, 0.25], AVG = RAW.reduce((a, b) =>
 const BASE: Record<string, number> = { Pecho: 45, Espalda: 55, Hombros: 25, Bíceps: 25, Tríceps: 22, Cuádriceps: 55, Isquiotibiales: 50, Glúteos: 55, Pantorrillas: 35, Core: 15 }
 const potential = () => buttPotential(kvFloat('height_cm') || 176, kvFloat('wrist_cm') || 17.2, kvFloat('ankle_cm') || 22)
 
-function simulateBody(start: ISO, W0: number) {
+function simulateBody(start: ISO, W0: number, periods: ReturnType<typeof parseBodyPeriods>) {
   const rng = new Random('1234'), days: { d: ISO; w: number; L: number; F: number }[] = []
-  let L = W0 * (1 - 0.15), F = W0 * 0.15, cur = -1, kind: Kind = 'bulk', dW = 0, target = 0, bulk = 0, cut = 0, q = CUT_Q[0], water = 0, noise = 0
-  const L0 = L, pot = Math.max(potential().lbm, L0 / 0.85), ends: number[] = []
-  for (const [, w] of PLAN) ends.push((ends[ends.length - 1] ?? 0) + w * 7)
-  for (let day = 0; day <= DAYS; day++) {
-    const i = Math.min(ends.filter(e => e <= day).length, PLAN.length - 1)
-    if (i !== cur) {
-      cur = i; kind = PLAN[i][0]
+  const horizon = Math.max(1, ...periods.map(([, , end]) => Math.max(0, (new Date(end + 'T00:00:00Z').getTime() - new Date(start + 'T00:00:00Z').getTime()) / 86400000)))
+  let L = W0 * (1 - 0.15), F = W0 * 0.15, current = '', kind: Kind = 'normo', dW = 0, target = 0, bulk = 0, cut = 0, q = CUT_Q[0], water = 0, noise = 0
+  const L0 = L, pot = Math.max(potential().lbm, L0 / 0.85)
+  for (let day = 0; day <= horizon; day++) {
+    const d = addDays(start, day)
+    const index = periods.findIndex(([, a, b]) => a <= d && d < b)
+    const nextKind: Kind = index < 0 ? 'normo' : periods[index][0]
+    const key = index < 0 ? `gap:${day}` : `period:${index}`
+    if (key !== current) {
+      current = key; kind = nextKind
+      const durationDays = index < 0 ? 7 : Math.max(7, (new Date(periods[index][2] + 'T00:00:00Z').getTime() - new Date(periods[index][1] + 'T00:00:00Z').getTime()) / 86400000)
       let rate = 0
       const sign = kind === 'bulk' ? 1 : kind === 'cut' ? -1 : 0
       if (kind === 'bulk') rate = at(BULK, bulk++)
       else if (kind === 'cut') {
         const bf = at(CUT_BF, cut)
         q = at(CUT_Q, cut++)
-        rate = clip(Math.max(F - (bf / (1 - bf)) * L, 0) / (1 - q) / (((L + F) * PLAN[i][1] * 7) / 7), ...CUT_BAND)
+        rate = clip(Math.max(F - (bf / (1 - bf)) * L, 0) / (1 - q) / ((L + F) * (durationDays / 7)), ...CUT_BAND)
       }
-      dW = (sign * rate * (L + F)) / 7
+      dW = sign * rate * (L + F) / 7
       target = 0.6 * sign
     }
-    const d = addDays(start, day)
     noise = 0.6 * noise + rng.normal(0, 0.22)
     days.push({ d, w: round(Math.max(35, day === 0 ? W0 : L + F + water + noise + WEEKDAY[weekday(d)]), 2), L, F })
     const bf = F / (L + F), lean = 0.3 * Math.exp(-(day / 7) / 95) * clip((pot - L) / (0.1 * pot), 0, 1)
@@ -74,9 +77,9 @@ function tape({ days, L0, pot }: Sim): [ISO, string, number][] {
     out.push([x.d, 'Cintura', round(77 + 1.1 * df + 0.08 * dl + rng.normal(0, 0.4), 1)])
   }
 }
-function training(start: ISO): [ISO, number, number, number][] {
+function training(start: ISO, horizon: number): [ISO, number, number, number][] {
   const ids = new Map(st.query('SELECT name,id FROM exs').map(r => [r[0], r[1]] as [string, number])), rng = new Random('42'), out: [ISO, number, number, number][] = []
-  for (let i = 0; i <= DAYS; i++) {
+  for (let i = 0; i <= horizon; i++) {
     const d = addDays(start, i), workout = workoutFor(d)
     if (!workout) continue
     const months = Math.floor(i / 7) / 4.345, grow = months < 12 ? 1 + 0.015 * months : months < 24 ? 1.18 + 0.008 * (months - 12) : 1.276 + 0.0015 * Math.min(months - 24, 36)
@@ -107,24 +110,22 @@ export const clearSimulation = (): Loaded => st.tx(() => st.muted(() => { const 
 export const loadSimulation = (): Loaded => st.tx(() => st.muted(() => {
   wipe()
   const start = protocolStart()
-  // La simulación también crea las etapas que corresponden a su calendario.
-  // Si el plan anterior fue generado por la simulación, se vuelve a alinear;
-  // si el usuario lo modificó o definió uno propio, se conserva.
+  // Las etapas guardadas gobiernan el modelo: ya no se simula con un ciclo fijo separado.
   const currentPeriods = st.getSetting('body_periods').trim()
-  const generatedPeriods = st.getSetting('local.simulation_body_periods')
-  let hasValidPeriods = false
-  try { hasValidPeriods = parseBodyPeriods(currentPeriods).length > 0 } catch { /* reemplazar un plan inválido */ }
-  if (!hasValidPeriods || (generatedPeriods && currentPeriods === generatedPeriods)) {
-    const serialized = serializeBodyPeriods(defaultBodyPeriods(start))
-    st.setSetting('body_periods', serialized)
-    st.setSetting('local.simulation_body_periods', serialized)
-  } else if (generatedPeriods) {
-    // Una diferencia indica que el usuario editó el plan: ya no es automático.
-    st.setSetting('local.simulation_body_periods', '')
-  }
+  let periods: ReturnType<typeof parseBodyPeriods> = []
+  try { periods = parseBodyPeriods(currentPeriods) } catch { /* plan inválido: se usa el predeterminado */ }
+  if (!periods.length) periods = defaultBodyPeriods(start)
+  // Desplaza el calendario completo conservando orden, tipos, duraciones y pausas,
+  // de modo que la primera etapa coincida exactamente con el inicio simulado.
+  const shift = Math.round((new Date(start + 'T00:00:00Z').getTime() - new Date(periods[0][1] + 'T00:00:00Z').getTime()) / 86400000)
+  periods = periods.map(([kind, a, b]) => [kind, addDays(a, shift), addDays(b, shift)])
+  const serialized = serializeBodyPeriods(periods)
+  st.setSetting('body_periods', serialized)
+  st.setSetting('local.simulation_body_periods', serialized)
+  const horizon = Math.max(1, ...periods.map(([, , end]) => Math.max(0, (new Date(end + 'T00:00:00Z').getTime() - new Date(start + 'T00:00:00Z').getTime()) / 86400000)))
   st.con.run("INSERT INTO _demo(tbl,pk) VALUES('meta',?)", [JSON.stringify(['simulation_start', start])])
-  const sim = simulateBody(start, st.query('SELECT w FROM body WHERE date<=? ORDER BY date DESC LIMIT 1', [start])[0]?.[0] ?? 68), scale = scaleReadings(sim)
-  const first = (st.newId() ?? st.query('SELECT COALESCE(MAX(id),0)+1 FROM sets')[0][0]) as number, rows = training(start).map((r, i) => [first + i, ...r])
+  const sim = simulateBody(start, st.query('SELECT w FROM body WHERE date<=? ORDER BY date DESC LIMIT 1', [start])[0]?.[0] ?? 68, periods), scale = scaleReadings(sim)
+  const first = (st.newId() ?? st.query('SELECT COALESCE(MAX(id),0)+1 FROM sets')[0][0]) as number, rows = training(start, horizon).map((r, i) => [first + i, ...r])
   const put = (t: string, cols: string[], pk: string[], data: unknown[][]) => {
     const j = JSON.stringify(data), v = (c: string) => `json_extract(value,'$[${cols.indexOf(c)}]')`, key = `json_array(${pk.map(v).join(',')})`
     // La marca se escribe después: cualquier escritura posterior sobre la fila la borra y el dato pasa a ser propio.
