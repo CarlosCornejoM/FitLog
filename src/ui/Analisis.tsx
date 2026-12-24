@@ -26,6 +26,7 @@ const range = (a: number | null, b: number | null) => (a === null || b === null 
 function Nutrition() {
   useDB()
   const t = nu.automaticTargets(today()), phase = st.getSetting('nutrition_phase'), planned = st.getSetting('body_periods').trim() !== '' || simulationStart() !== null
+  const [formulaOpen, setFormulaOpen] = useState(false)
   if (!t) return <p className="empty">Registra tu peso para calcular tus objetivos.</p>
   const equations = nu.nutritionEquations(t)
   return <div className="stack">
