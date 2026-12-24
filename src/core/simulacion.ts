@@ -2,6 +2,7 @@
 import { Random } from './azar'
 import { buttPotential, FAT_RANGE, kvFloat, roundScale } from './cuerpo'
 import { addDays, weekday, type ISO } from './fechas'
+import { defaultBodyPeriods, parseBodyPeriods, serializeBodyPeriods } from './analitica'
 import { round } from './py'
 import { protocolStart, state, workoutFor } from './rutina'
 import * as st from './storage'
@@ -106,6 +107,21 @@ export const clearSimulation = (): Loaded => st.tx(() => st.muted(() => { const 
 export const loadSimulation = (): Loaded => st.tx(() => st.muted(() => {
   wipe()
   const start = protocolStart()
+  // La simulación también crea las etapas que corresponden a su calendario.
+  // Si el plan anterior fue generado por la simulación, se vuelve a alinear;
+  // si el usuario lo modificó o definió uno propio, se conserva.
+  const currentPeriods = st.getSetting('body_periods').trim()
+  const generatedPeriods = st.getSetting('local.simulation_body_periods')
+  let hasValidPeriods = false
+  try { hasValidPeriods = parseBodyPeriods(currentPeriods).length > 0 } catch { /* reemplazar un plan inválido */ }
+  if (!hasValidPeriods || (generatedPeriods && currentPeriods === generatedPeriods)) {
+    const serialized = serializeBodyPeriods(defaultBodyPeriods(start))
+    st.setSetting('body_periods', serialized)
+    st.setSetting('local.simulation_body_periods', serialized)
+  } else if (generatedPeriods) {
+    // Una diferencia indica que el usuario editó el plan: ya no es automático.
+    st.setSetting('local.simulation_body_periods', '')
+  }
   st.con.run("INSERT INTO _demo(tbl,pk) VALUES('meta',?)", [JSON.stringify(['simulation_start', start])])
   const sim = simulateBody(start, st.query('SELECT w FROM body WHERE date<=? ORDER BY date DESC LIMIT 1', [start])[0]?.[0] ?? 68), scale = scaleReadings(sim)
   const first = (st.newId() ?? st.query('SELECT COALESCE(MAX(id),0)+1 FROM sets')[0][0]) as number, rows = training(start).map((r, i) => [first + i, ...r])
