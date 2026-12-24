@@ -1,5 +1,6 @@
 /** Imágenes: se guardan en el teléfono y se suben a Vercel Blob cuando hay conexión. */
 import catalogo from '../core/datos/catalogo'
+import exerciseGifs from '../core/datos/ejerciciosGif'
 import type { ISO } from '../core/fechas'
 import * as st from '../core/storage'
 import { idb } from './idb'
@@ -69,11 +70,20 @@ export async function deleteExerciseImage(name: string) {
 }
 
 const LAST = catalogo.exs[catalogo.exs.length - 1][0], NONE = new Set(catalogo.sinImagen)
-/** Imagen propia (Blob) o la del catálogo incluida en la app. */
-export function exerciseImage(id: number, name: string): { path?: string; url?: string } | null {
+const DATASET_MEDIA = 'https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/main/media/'
+/**
+ * Prioridad: imagen personalizada > GIF animado > catálogo WebP antiguo.
+ * Si no hay ninguna imagen, devuelve una búsqueda de Google Imágenes como
+ * acceso manual; los resultados externos no se incrustan automáticamente.
+ */
+export function exerciseImage(id: number, name: string): { path?: string; url?: string; fallbackUrl?: string; searchUrl: string } {
   const own = st.query('SELECT path FROM exercise_images WHERE k=?', [`exercise:${name}`])[0]?.[0]
-  if (own) return { path: own }
-  return id >= 1 && id <= LAST && !NONE.has(id) ? { url: `./catalogo/${id}.webp` } : null
+  const searchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' ejercicio')}`
+  if (own) return { path: own, searchUrl }
+  const oldUrl = id >= 1 && id <= LAST && !NONE.has(id) ? `./catalogo/${id}.webp` : undefined
+  const gif = exerciseGifs[id]
+  if (gif) return { url: DATASET_MEDIA + gif + '.gif', fallbackUrl: oldUrl, searchUrl }
+  return { url: oldUrl, searchUrl }
 }
 
 const urls = new Map<string, Promise<string>>()
