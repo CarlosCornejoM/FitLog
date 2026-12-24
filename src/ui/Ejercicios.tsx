@@ -122,7 +122,7 @@ export function ExerciseDetail({ id }: { id: number }) {
   if (!name) return <p className="empty">Selecciona un ejercicio.</p>
   const m = Number(metric), rel = m === 2, vals = rel ? data.metrics[1].map(x => (kg ? x / kg : NaN)) : data.metrics[m]
   const reps = slug ? fu.INDEX[slug].measure === 'reps' : false
-  const chartRefs: [number, string][] = slug && !reps ? bounds.map((value, i) => [value, fu.LEVELS[i]]) : []
+  const chartRefs: [number, string][] = slug && !reps && m === 1 ? bounds.map((value, i) => [value, fu.LEVELS[i]]) : []
   const video = fu.videoFor(id, name), unit = [0, 1, 7].includes(m) ? 'kg' : m === 9 ? '%' : ''
   return <div className="stack">
     <div className="row between"><div className="grow"><h1>{name}</h1><p className="small muted">{group}</p></div><button className="btn plain" onClick={() => setEdit(true)}>Editar</button></div>
