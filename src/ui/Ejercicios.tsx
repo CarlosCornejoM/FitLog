@@ -43,7 +43,7 @@ async function datasetJson(url: string) {
   if (!r.ok) throw new Error(`Dataset HTTP ${r.status}`)
   return r.json()
 }
-function useDatasetExercise(id: number, name: string) {
+function useDatasetExercise(id: number, name: string | null) {
   const [result, setResult] = useState<{ exercise: DatasetExercise; catalog: DatasetCatalog } | null>(null)
   const [loading, setLoading] = useState(true)
   useEffect(() => {
