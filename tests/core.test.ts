@@ -88,7 +88,7 @@ describe('peso, medidas y composición corporal', () => {
     const e = estimateBf({ height: 176, weight: 70, waist: 80, neck: 37, hip: 95, age: 25 })
     expect(e['US Navy']).toBeGreaterThan(0)
     expect(e['RFM']).toBeGreaterThan(0)
-    expect(e['YMCA']).toBeFinite()
+    expect(Number.isFinite(e['YMCA'])).toBe(true)
     expect(() => estimateBf({ height: -1 })).toThrow()
   })
 
@@ -125,7 +125,7 @@ describe('nutrición y snapshots', () => {
 
   it('valida peso, fase, calorías y porcentaje de preparación', () => {
     for (const args of [[19, 'bulk'], [70, 'unknown'], [70, 'bulk', 400], [70, 'bulk', null, 101]] as any[])
-      expect(() => targets(...args)).toThrow()
+      expect(() => targets(args[0], args[1] as any, args[2], args[3])).toThrow()
     expect(targets(70, 'cut').carbs_g).toBeNull()
   })
 
