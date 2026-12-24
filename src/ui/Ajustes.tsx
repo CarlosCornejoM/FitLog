@@ -43,7 +43,7 @@ function Stages() {
   }
   const names: Record<an.Kind, string> = { bulk: 'Volumen', cut: 'Definición', normo: 'Mantenimiento' }
   return <div className="stack">
-    <p className="small muted">Define el orden y las fechas de cada etapa con controles visuales. Las fechas finales no se incluyen en la etapa siguiente.</p>
+    <p className="small muted">Define el orden y las fechas de cada etapa con controles visuales. Si solo existe una etapa, FitLog la conserva y completa automáticamente el plan con ciclos posteriores de Volumen, Definición y Mantenimiento. Las fechas finales no se incluyen en la etapa siguiente.</p>
     {periods.map(([kind, start, end], i) => <div className="card stage-editor" key={i}>
       <div className="row between"><strong>Etapa {i + 1} · {names[kind]}</strong><button className="btn plain small" onClick={() => setPeriods(old => old.filter((_, j) => j !== i))}>Quitar</button></div>
       <div className="stage-types">
