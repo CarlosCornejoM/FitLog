@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { pushLayer } from '../app/ruta'
-import { exerciseImage, imageUrl } from '../app/media'
+import { exerciseImage, imageUrl, resolveExerciseGif } from '../app/media'
 
 const PATHS = {
   entreno: 'M9 12h6M6.5 7v10M17.5 7v10M3 9.5v5M21 9.5v5', ejercicios: 'M4 6h16M4 12h16M4 18h10', cuerpo: 'M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5 10h14M9 10v12M15 10v12M9 16h6',
@@ -62,13 +62,22 @@ export function BlobImage({ path, className, alt = '' }: { path: string; classNa
 }
 export function ExerciseImage({ id, name, className }: { id: number; name: string; className: string }) {
   const i = exerciseImage(id, name)
-  const [sourceIndex, setSourceIndex] = useState(0)
-  const urls = i?.urls ?? []
-  useEffect(() => setSourceIndex(0), [id, name])
+  const [sourceIndex, setSourceIndex] = useState(0), [catalogUrl, setCatalogUrl] = useState<string | null | undefined>(undefined)
+  const fallbackUrls = i?.urls ?? []
+  const urls = catalogUrl ? [catalogUrl, ...fallbackUrls.filter(url => url !== catalogUrl)] : fallbackUrls
+  useEffect(() => {
+    let live = true
+    setSourceIndex(0); setCatalogUrl(undefined)
+    if (!i?.path) resolveExerciseGif(id, name).then(url => { if (live) setCatalogUrl(url) })
+    return () => { live = false }
+  }, [id, name])
   if (i?.path) return <BlobImage path={i.path} className={className} />
   const src = urls[sourceIndex]
   return src
-    ? <img src={src} loading="lazy" className={className} alt={name} onError={() => setSourceIndex(n => Math.min(n + 1, urls.length))} />
+    ? <img src={src} loading="lazy" className={className} alt={name} onError={() => {
+      if (catalogUrl && sourceIndex === 0) { setCatalogUrl(null); setSourceIndex(0) }
+      else setSourceIndex(n => Math.min(n + 1, urls.length))
+    }} />
     : <div className={className + ' none'}><Icon name="entreno" /></div>
 }
 const WIDE = window.matchMedia('(min-width:960px)')
