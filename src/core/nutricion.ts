@@ -4,6 +4,7 @@ import { defaultBodyPeriods, parseBodyPeriods } from './analitica'
 import { addDays, diff, type ISO } from './fechas'
 import { fnum, g, round, sum } from './py'
 import * as st from './storage'
+import { simulationStart } from './simulacion'
 
 export type Phase = 'bulk' | 'maintain' | 'cut'
 export const PHASES = FASES as Record<Phase, { name: string; low: number; target: number; high: number }>
@@ -50,7 +51,7 @@ export function automaticPhase(day: ISO, snap: Snapshot | null): [Phase, string]
   const raw = st.getSetting('body_periods').trim()
   let periods: ReturnType<typeof parseBodyPeriods> = []
   if (raw) { try { periods = parseBodyPeriods(raw) } catch { /* texto dañado */ } } else {
-    const first = st.query('SELECT MIN(date) FROM body WHERE w>=20 AND w<=400')[0][0]
+    const first = simulationStart() ?? st.query('SELECT MIN(date) FROM body WHERE w>=20 AND w<=400')[0][0]
     if (first) periods = defaultBodyPeriods(first)
   }
   const cur = periods.find(([, a, b]) => a <= day && day < b)
@@ -99,4 +100,32 @@ export function automaticTargets(day: ISO) {
       : '33 kcal/kg/día, intervalo 28–38; regla de aproximación sin BMR reciente ni actividad cotidiana medida',
     activity_factor: bmr ? factor : null,
     prep_carbs_g: plan.carbs_g !== null ? (plan.carbs_g * prep) / 100 : null, prep_fat_g: (plan.fat_g * prep) / 100 }
+}
+/** Explicación reproducible de los objetivos calculados para mostrarlos bajo demanda. */
+export function nutritionEquations(t: NonNullable<ReturnType<typeof automaticTargets>>): string[] {
+  const f = (v: number, d = 2) => new Intl.NumberFormat('es-CL', { maximumFractionDigits: d }).format(v)
+  const phase = PHASES[t.phase], adjustment = ({ bulk: 200, maintain: 0, cut: -300 } as const)[t.phase]
+  const out = [
+    `Peso de referencia: ${f(t.weight_kg)} kg. Se usa la media de 7 días si hay al menos 3 pesajes; en caso contrario, el último peso disponible.`,
+    t.bmr
+      ? `Mantenimiento estimado = BMR de báscula (${f(t.bmr.value, 0)} kcal) × factor de actividad (${f(t.activity_factor ?? 1.45, 2)}) = ${f(t.bmr.value * (t.activity_factor ?? 1.45), 0)} kcal.`
+      : `Mantenimiento estimado = peso × 33 kcal/kg = ${f(t.weight_kg)} × 33 = ${f(t.weight_kg * 33, 0)} kcal.`,
+    t.bmr
+      ? `Intervalo energético previo: mantenimiento × 0,82 a 1,18. El BMR se acepta solo si tiene 45 días o menos.`
+      : `Intervalo energético previo: peso × 28 a 38 kcal/kg, al no existir BMR reciente.`,
+    `Ajuste por etapa: ${phase.name} = ${adjustment > 0 ? '+' : ''}${adjustment} kcal/día.`,
+    t.kcal_goal !== null
+      ? `Objetivo energético = redondear((mantenimiento + ajuste) / 25) × 25 = ${f(t.kcal_goal, 0)} kcal/día.`
+      : `No se fija un objetivo calórico: los datos disponibles no permiten validar un intervalo energético suficiente.`,
+    `Proteína = peso × ${f(phase.target, 2)} g/kg = ${f(t.protein_g)} g/día (rango ${f(phase.low, 2)}–${f(phase.high, 2)} g/kg).`,
+    `Grasa = peso × 0,8 g/kg = ${f(t.fat_g)} g/día (rango orientativo 0,6–1,0 g/kg).`,
+    t.carbs_g !== null
+      ? `Carbohidratos = (kcal − 4 × proteína − 9 × grasa) / 4 = ${f(t.carbs_g)} g/día.`
+      : 'Carbohidratos: no se calculan mientras no exista un objetivo energético utilizable.',
+    `Distribución energética: proteína 4 kcal/g, carbohidratos 4 kcal/g y grasa 9 kcal/g.`,
+    `Entrenamiento: ${t.training.sessions_28d} sesiones en 28 días. El factor de actividad es heurístico; no mide pasos, trabajo ni actividad cotidiana.`,
+    `Preparación de comidas: ${f(t.prep_pct, 0)} % de proteína y carbohidratos objetivo asignados a meal prep; el resto queda para otras comidas.`,
+    'Son estimaciones y rangos de planificación, no mediciones de gasto energético ni una prescripción clínica.'
+  ]
+  return out
 }
