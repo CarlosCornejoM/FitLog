@@ -99,14 +99,15 @@ function useDatasetExercise(id: number, name: string) {
 function DatasetInfo({ exercise, catalog }: { exercise: DatasetExercise; catalog: DatasetCatalog }) {
   const labels = catalog.taxonomy.labels?.en ?? catalog.taxonomy
   const label = (section: string, value: string) => labels[section]?.[value] ?? value
+  const optionalFact = (key: string, value: string): [string, string][] => value ? [[key, value]] : []
   const facts: [string, string][] = [
     ['Músculos principales', exercise.muscles.primary.map(v => label('muscles', v)).join(', ')],
-    ...(exercise.muscles.secondary.length ? [['Músculos secundarios', exercise.muscles.secondary.map(v => label('muscles', v)).join(', ')] as [string, string][]] : []),
-    ...(exercise.equipment.length ? [['Equipamiento', exercise.equipment.map(v => label('equipment', v)).join(', ')] as [string, string][]] : []),
-    ...(exercise.category && exercise.category !== 'strength' ? [['Categoría', label('categories', exercise.category)] as [string, string][]] : []),
-    ...(exercise.mechanic ? [['Mecánica', label('mechanics', exercise.mechanic)] as [string, string][]] : []),
-    ...(exercise.laterality ? [['Lados', label('laterality', exercise.laterality)] as [string, string][]] : []),
-    ...(exercise.metrics.join('+') !== 'weight+reps' ? [['Registro', exercise.metrics.map(v => label('metrics', v)).join(' + ')] as [string, string][]] : []),
+    ...optionalFact('Músculos secundarios', exercise.muscles.secondary.map(v => label('muscles', v)).join(', ')),
+    ...optionalFact('Equipamiento', exercise.equipment.map(v => label('equipment', v)).join(', ')),
+    ...optionalFact('Categoría', exercise.category === 'strength' ? '' : label('categories', exercise.category)),
+    ...optionalFact('Mecánica', exercise.mechanic ? label('mechanics', exercise.mechanic) : ''),
+    ...optionalFact('Lados', exercise.laterality ? label('laterality', exercise.laterality) : ''),
+    ...optionalFact('Registro', exercise.metrics.join('+') === 'weight+reps' ? '' : exercise.metrics.map(v => label('metrics', v)).join(' + ')),
   ]
   const variants = catalog.exercises.filter(v => v.variantOf === exercise.id)
   const base = exercise.variantOf ? catalog.byId.get(exercise.variantOf) : undefined
