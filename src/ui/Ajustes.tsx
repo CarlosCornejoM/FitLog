@@ -12,7 +12,7 @@ import { bodyRows } from '../core/cuerpo'
 import { importDesktop } from '../core/importar'
 import { commit, importPeriods, normalizePhases, periods, state } from '../core/rutina'
 import * as se from '../core/series'
-import { clearSimulation, loadSimulation, simulated, simulationStart, YEARS } from '../core/simulacion'
+import { clearSimulation, loadSimulation, simulated, simulationStart } from '../core/simulacion'
 import * as st from '../core/storage'
 import { attempt, Danger, Field, FileButton, Head, Num, Sheet, Switch, toast } from './base'
 import { Reference } from './Cuerpo'
@@ -89,9 +89,9 @@ function Data() {
 function Simulation() {
   const [busy, setBusy] = useState(false), on = simulated(), n = (x: number) => x.toLocaleString('es-CL')
   const load = () => { setBusy(true); setTimeout(() => { attempt(() => { const r = loadSimulation(); toast(`${n(r.sets)} series, ${n(r.body)} pesajes y ${n(r.meas)} medidas simuladas`) }); setBusy(false) }, 60) }
-  return <><p className="muted">Crea {YEARS} años de entrenamientos, pesajes y medidas de ejemplo desde el inicio de tu rutina, para ver cómo evolucionan los gráficos.</p>
+  return <><p className="muted">Genera entrenamientos, pesajes y medidas de ejemplo desde el inicio de tu rutina. La evolución del peso y la composición corporal sigue las etapas y duraciones que hayas guardado.</p>
     <p className="small muted">No reemplaza tus registros y se queda en este dispositivo: no se sube a tu cuenta. Si editas un dato simulado, pasa a ser tuyo.</p>
-    <p className="small muted">El calendario de Volumen, Definición y Mantenimiento se alinea con la fecha inicial de la simulación. Si ya guardaste etapas propias, se conservan y tienen prioridad.</p>
+    <p className="small muted">Volumen, Definición y Mantenimiento controlan directamente el modelo de peso y composición corporal. Se conserva el orden, tipo y duración de tus etapas; el calendario se desplaza para comenzar en la fecha inicial de la simulación.</p>
     <button className="btn main full" disabled={busy} onClick={load}>{busy ? 'Generando…' : on ? 'Volver a generar' : 'Cargar simulación'}</button>
     {on && !busy && <Danger label="Quitar simulación" onConfirm={() => { const r = clearSimulation(); toast(`Simulación quitada: ${n(r.sets)} series y ${n(r.body)} pesajes`) }} />}</>
 }
