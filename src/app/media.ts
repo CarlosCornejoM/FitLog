@@ -102,7 +102,7 @@ export function loadExerciseDataset(): Promise<ExerciseDatasetCatalog> {
   })().catch(e => { exerciseDatasetCache = null; throw e })
   return exerciseDatasetCache
 }
-const datasetNorm = (value: string) => value.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const datasetNorm = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 /** Busca primero por ID y luego por nombre/alias inglés exacto, sin emparejamientos aproximados. */
 export function findExerciseDatasetEntry(id: number, name: string, catalog: ExerciseDatasetCatalog): ExerciseDatasetEntry | undefined {
   const bySlug = exerciseDatasetCandidates(id, name).map(slug => catalog.byId.get(slug)).find(Boolean)
