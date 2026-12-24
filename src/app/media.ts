@@ -1,6 +1,6 @@
 /** Imágenes: se guardan en el teléfono y se suben a Vercel Blob cuando hay conexión. */
-import catalogo from '../core/datos/catalogo'
 import exerciseGifs from '../core/datos/ejercicios-media'
+import { englishName } from '../core/fuerza'
 import type { ISO } from '../core/fechas'
 import * as st from '../core/storage'
 import { idb } from './idb'
@@ -69,17 +69,18 @@ export async function deleteExerciseImage(name: string) {
   await discard(old)
 }
 
-const LAST = catalogo.exs[catalogo.exs.length - 1][0], NONE = new Set(catalogo.sinImagen)
 const EXERCISE_MEDIA_REV = '02e4fd1a676455a4a7624d8d2d96cb8e2fd59e70'
 const EXERCISE_MEDIA_BASE = `https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/${EXERCISE_MEDIA_REV}/media/`
-/** Imagen propia; después GIF/WebP del catálogo abierto; finalmente WebP antiguo local. */
+const exerciseSlug = (name: string) => name.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** Identificadores candidatos del dataset; solo se solicitan animaciones GIF. */
+export function exerciseDatasetCandidates(id: number, name: string): string[] {
+  return [...new Set([exerciseGifs[id], exerciseSlug(englishName(name)), exerciseSlug(name)].filter((v): v is string => !!v))]
+}
+/** Imagen propia; si no existe, usa exclusivamente GIFs del Open Exercises Dataset. */
 export function exerciseImage(id: number, name: string): { path?: string; urls?: string[] } | null {
   const own = st.query('SELECT path FROM exercise_images WHERE k=?', [`exercise:${name}`])[0]?.[0]
   if (own) return { path: own }
-  const urls: string[] = []
-  const mediaId = exerciseGifs[id]
-  if (mediaId) urls.push(`${EXERCISE_MEDIA_BASE}${mediaId}.gif`, `${EXERCISE_MEDIA_BASE}${mediaId}.webp`)
-  if (id >= 1 && id <= LAST && !NONE.has(id)) urls.push(`./catalogo/${id}.webp`)
+  const urls = exerciseDatasetCandidates(id, name).map(slug => `${EXERCISE_MEDIA_BASE}${slug}.gif`)
   return urls.length ? { urls } : null
 }
 
