@@ -4,7 +4,6 @@ import { deleteExerciseImage, exerciseDatasetCandidates, exerciseImage, saveExer
 import { fetchPage, native } from '../app/nativo'
 import { go, replace } from '../app/ruta'
 import { cutoffFor } from '../core/cuerpo'
-import { dmy } from '../core/fechas'
 import * as fu from '../core/fuerza'
 import * as ru from '../core/rutina'
 import { chartSeries, METRICS } from '../core/series'
@@ -72,6 +71,7 @@ function useDatasetExercise(id: number, name: string) {
   useEffect(() => {
     let live = true
     setResult(null); setLoading(true)
+    if (!name) { setLoading(false); return () => { live = false } }
     const candidates = exerciseDatasetCandidates(id, name)
     ;(async () => {
       let catalog: DatasetCatalog | null = null
@@ -101,12 +101,12 @@ function DatasetInfo({ exercise, catalog }: { exercise: DatasetExercise; catalog
   const label = (section: string, value: string) => labels[section]?.[value] ?? value
   const facts: [string, string][] = [
     ['Músculos principales', exercise.muscles.primary.map(v => label('muscles', v)).join(', ')],
-    ...(exercise.muscles.secondary.length ? [['Músculos secundarios', exercise.muscles.secondary.map(v => label('muscles', v)).join(', ')] as [string, string]][] : []),
-    ...(exercise.equipment.length ? [['Equipamiento', exercise.equipment.map(v => label('equipment', v)).join(', ')] as [string, string]][] : []),
-    ...(exercise.category && exercise.category !== 'strength' ? [['Categoría', label('categories', exercise.category)] as [string, string]][] : []),
-    ...(exercise.mechanic ? [['Mecánica', label('mechanics', exercise.mechanic)] as [string, string]][] : []),
-    ...(exercise.laterality ? [['Lados', label('laterality', exercise.laterality)] as [string, string]][] : []),
-    ...(exercise.metrics.join('+') !== 'weight+reps' ? [['Registro', exercise.metrics.map(v => label('metrics', v)).join(' + ')] as [string, string]][] : []),
+    ...(exercise.muscles.secondary.length ? [['Músculos secundarios', exercise.muscles.secondary.map(v => label('muscles', v)).join(', ')] as [string, string][]] : []),
+    ...(exercise.equipment.length ? [['Equipamiento', exercise.equipment.map(v => label('equipment', v)).join(', ')] as [string, string][]] : []),
+    ...(exercise.category && exercise.category !== 'strength' ? [['Categoría', label('categories', exercise.category)] as [string, string][]] : []),
+    ...(exercise.mechanic ? [['Mecánica', label('mechanics', exercise.mechanic)] as [string, string][]] : []),
+    ...(exercise.laterality ? [['Lados', label('laterality', exercise.laterality)] as [string, string][]] : []),
+    ...(exercise.metrics.join('+') !== 'weight+reps' ? [['Registro', exercise.metrics.map(v => label('metrics', v)).join(' + ')] as [string, string][]] : []),
   ]
   const variants = catalog.exercises.filter(v => v.variantOf === exercise.id)
   const base = exercise.variantOf ? catalog.byId.get(exercise.variantOf) : undefined
@@ -136,7 +136,7 @@ function useThresholds(slug: string | null, kg: number | null) {
 
 export function ExerciseDetail({ id }: { id: number }) {
   const v = useDB(), [name, group] = ru.exerciseMeta(id), [metric, setMetric] = useState('1'), [range, setRange] = useState<'90' | '365' | '0'>('365'), [edit, setEdit] = useState(false), [match, setMatch] = useState(false), [q, setQ] = useState('')
-  const [kg, kgDate] = fu.lastBodyweight(), slug = name ? fu.matchFor(id, name) : null, bounds = useThresholds(slug, kg)
+  const [kg] = fu.lastBodyweight(), slug = name ? fu.matchFor(id, name) : null, bounds = useThresholds(slug, kg)
   const dataset = useDatasetExercise(id, name)
   const data = useMemo(() => chartSeries(id), [id, v])
   if (!name) return <p className="empty">Selecciona un ejercicio.</p>
@@ -149,7 +149,7 @@ export function ExerciseDetail({ id }: { id: number }) {
     <div className="card"><ExerciseImage id={id} name={name} className="wide" /><div className="row" style={{ marginTop: 12 }}><a className="btn full" href={video.url} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{video.saved ? 'Ver técnica' : 'Buscar técnica'}</a></div></div>
     <div className="row"><select className="input" aria-label="Métrica" value={metric} onChange={e => setMetric(e.target.value)}>{METRICS.map((x, i) => <option key={x} value={i}>{x}</option>)}</select></div>
     <Seg value={range} options={RANGES} onChange={setRange} />
-    <div className="card"><Chart lines={[{ label: METRICS[m], dates: data.dates, vals }]} unit={unit} dec={rel ? 2 : 1} refs={chartRefs} from={cutoffFor(data.dates, Number(range))} /></div>
+    <div className="card stack"><div className="row between"><h2>Progreso y niveles</h2><button className="btn plain small" onClick={() => setMatch(true)}>Cambiar ficha</button></div><Chart lines={[{ label: METRICS[m], dates: data.dates, vals }]} unit={unit} dec={rel ? 2 : 1} refs={chartRefs} from={cutoffFor(data.dates, Number(range))} /></div>
     {dataset.exercise ? <DatasetInfo exercise={dataset.exercise} catalog={dataset.catalog!} /> : <div className="card"><h2>Información del ejercicio</h2><p className="small muted">{dataset.loading ? 'Cargando ficha técnica…' : 'No hay una ficha GIF asociada a este ejercicio en Open Exercises Dataset.'}</p></div>}
     {edit && <Edit id={id} onClose={() => setEdit(false)} />}
     {match && <Sheet title="Ficha de Strength Level" onClose={() => setMatch(false)}><input className="input" placeholder="Buscar en inglés" value={q} onChange={e => setQ(e.target.value)} /><div className="list">
