@@ -68,7 +68,7 @@ export function ExerciseImage({ id, name, className }: { id: number; name: strin
   useEffect(() => {
     let live = true
     setSourceIndex(0); setCatalogUrl(undefined)
-    if (!i?.path) resolveExerciseGif(id, name).then(url => { if (live) setCatalogUrl(url) })
+    if (!i?.path) resolveExerciseGif(id, name).then(url => { if (live) { setSourceIndex(0); setCatalogUrl(url) } })
     return () => { live = false }
   }, [id, name])
   if (i?.path) return <BlobImage path={i.path} className={className} />
