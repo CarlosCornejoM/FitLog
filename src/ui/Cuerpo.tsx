@@ -69,6 +69,8 @@ function bodyEquations(metric: string, eq: string | null): string[] {
   const out: string[] = []
   const butt = h && wrist && ankle ? cu.buttPotential(h, wrist, ankle) : null
   if (metric === cu.WEIGHT_METRIC && butt) {
+    const H = h! / 2.54, W = wrist! / 2.54, A = ankle! / 2.54
+    out.push(`Entradas del modelo: estatura ${nf(h, 1)} cm (${nf(H, 2)} in), muñeca ${nf(wrist, 1)} cm (${nf(W, 2)} in), tobillo ${nf(ankle, 1)} cm (${nf(A, 2)} in).`)
     out.push(`Casey Butt · masa magra (kg) = H^1,5 × (√W / 22,667 + √A / 17,0104) × (1 + %grasa / 224) × 0,45359237; H, W y A se expresan en pulgadas. Referencia mostrada: ${nf(butt.lbm, 1)} kg de masa magra a 10 % de grasa.`)
     out.push(`Peso de referencia = masa magra / (1 − 0,10) = ${nf(butt.lbm, 1)} / 0,90 = ${nf(butt.weight, 1)} kg.`)
     out.push('La referencia estatura − 100 es solo un escenario orientativo; no es un límite fisiológico.')
@@ -82,7 +84,13 @@ function bodyEquations(metric: string, eq: string | null): string[] {
     Muslo: 'Muslo (cm) = (1,3868 × tobillo + 0,1805 × estatura) × 2,54.',
     Pantorrilla: 'Pantorrilla (cm) = (0,9298 × tobillo + 0,121 × estatura) × 2,54.'
   }
-  if (formulas[site] && butt) out.push(`Casey Butt · ${formulas[site]} Las medidas óseas y la estatura se convierten de cm a pulgadas antes de aplicar el modelo.`)
+  if (formulas[site] && butt) {
+    const H = h! / 2.54, W = wrist! / 2.54, A = ankle! / 2.54
+    const key: Record<string, keyof typeof butt.circ> = { Pecho: 'chest', Brazo: 'biceps', Antebrazo: 'forearm', Cuello: 'neck', Muslo: 'thigh', Pantorrilla: 'calf' }
+    out.push(`Entradas: H=${nf(H, 2)} in, muñeca=${nf(W, 2)} in, tobillo=${nf(A, 2)} in.`)
+    out.push(`Casey Butt · ${formulas[site]} Referencia calculada para ${site.toLowerCase()}: ${nf(butt.circ[key[site]], 1)} cm.`)
+  }
+  if (butt && ['Hombros', 'Cadera', 'Cintura'].includes(site)) out.push('Casey Butt no proporciona una ecuación de límite para esta circunferencia; FitLog no inventa una referencia ósea para ella.')
   const method = (eq ?? '').replace(/^Calculado · /, '').replace(/^Guardada · /, '')
   const bf: Record<string, string> = {
     'US Navy': '% grasa = 495 / (1,0324 − 0,19077 × log10(cintura − cuello) + 0,15456 × log10(estatura)) − 450. Cintas y estatura en cm.',
