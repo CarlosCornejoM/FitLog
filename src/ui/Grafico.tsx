@@ -123,8 +123,10 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
       if (moved.current) {
         const r = box.current?.getBoundingClientRect(), scaleX = r ? W / Math.max(1, r.width) : 1, scaleY = r ? H / Math.max(1, r.height) : 1
         const shiftX = (dx * scaleX / plotW) * (g.startView.x1 - g.startView.x0)
-        const shiftY = -(dy * scaleY / plotH) * (g.startView.y1 - g.startView.y0)
-        setViewState(clampView({ x0: g.startView.x0 - shiftX, x1: g.startView.x1 - shiftX, y0: g.startView.y0 + shiftY, y1: g.startView.y1 + shiftY }))
+        const shiftY = (dy * scaleY / plotH) * (g.startView.y1 - g.startView.y0)
+        // Invierte ambos ejes: al arrastrar, el contenido se desplaza
+        // en sentido contrario al dedo, tanto horizontal como verticalmente.
+        setViewState(clampView({ x0: g.startView.x0 + shiftX, x1: g.startView.x1 + shiftX, y0: g.startView.y0 - shiftY, y1: g.startView.y1 - shiftY }))
       }
     }
   }
