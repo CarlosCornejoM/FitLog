@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useDB } from '../app/estado'
-import { deleteExerciseImage, exerciseImage, saveExerciseImage } from '../app/media'
+import { deleteExerciseImage, exerciseDatasetCandidates, exerciseImage, saveExerciseImage } from '../app/media'
 import { fetchPage, native } from '../app/nativo'
 import { go, replace } from '../app/ruta'
 import { cutoffFor } from '../core/cuerpo'
@@ -35,6 +35,92 @@ function Edit({ id, onClose }: { id: number | null; onClose: () => void }) {
   </Sheet>
 }
 
+
+interface DatasetExercise {
+  id: string; name: string; category: string; mechanic?: string; laterality: string
+  equipment: string[]; muscles: { primary: string[]; secondary: string[] }; metrics: string[]
+  variantOf?: string; steps: string[]; tips: string[]
+}
+interface DatasetTaxonomy {
+  [key: string]: any
+}
+interface DatasetCatalog { exercises: DatasetExercise[]; byId: Map<string, DatasetExercise>; taxonomy: DatasetTaxonomy }
+const DATASET_SITE = 'https://laurentwu.github.io/open-exercises-dataset/'
+const DATASET_RAW = 'https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/02e4fd1a676455a4a7624d8d2d96cb8e2fd59e70/'
+let datasetCatalogPromise: Promise<DatasetCatalog> | null = null
+async function datasetJson(url: string) {
+  const r = await fetch(url, { cache: 'force-cache' })
+  if (!r.ok) throw new Error(`Dataset HTTP ${r.status}`)
+  return r.json()
+}
+/** Carga el índice inglés una sola vez: contiene pasos, consejos y relaciones entre variantes. */
+function loadDatasetCatalog(): Promise<DatasetCatalog> {
+  if (!datasetCatalogPromise) datasetCatalogPromise = (async () => {
+    const index = await datasetJson(DATASET_SITE + 'data/index.json')
+    const [language, taxonomy] = await Promise.all([
+      datasetJson(new URL(index.files.languages.en, DATASET_SITE).toString()),
+      datasetJson(new URL(index.files.taxonomy, DATASET_SITE).toString()),
+    ])
+    const exercises = language.exercises as DatasetExercise[]
+    return { exercises, byId: new Map(exercises.map(e => [e.id, e])), taxonomy }
+  })().catch(e => { datasetCatalogPromise = null; throw e })
+  return datasetCatalogPromise
+}
+function useDatasetExercise(id: number, name: string) {
+  const [result, setResult] = useState<{ exercise: DatasetExercise; catalog: DatasetCatalog } | null>(null)
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    let live = true
+    setResult(null); setLoading(true)
+    const candidates = exerciseDatasetCandidates(id, name)
+    ;(async () => {
+      let catalog: DatasetCatalog | null = null
+      try { catalog = await loadDatasetCatalog() } catch { /* se intenta el JSON individual */ }
+      for (const slug of candidates) {
+        const found = catalog?.byId.get(slug)
+        if (found && catalog) { if (live) setResult({ exercise: found, catalog }); return }
+        try {
+          const [meta, locale, taxonomy] = await Promise.all([
+            datasetJson(DATASET_RAW + `exercises/${slug}.json`),
+            datasetJson(DATASET_RAW + `locales/en/exercises/${slug}.json`),
+            catalog ? Promise.resolve(catalog.taxonomy) : datasetJson(DATASET_RAW + 'locales/en/taxonomy.json'),
+          ])
+          const exercise = { ...meta, ...locale } as DatasetExercise
+          const fallback: DatasetCatalog = { exercises: [exercise], byId: new Map([[exercise.id, exercise]]), taxonomy }
+          if (live) setResult({ exercise, catalog: catalog ?? fallback })
+          return
+        } catch { /* siguiente identificador candidato */ }
+      }
+    })().catch(() => {}).finally(() => { if (live) setLoading(false) })
+    return () => { live = false }
+  }, [id, name])
+  return { ...result, loading }
+}
+function DatasetInfo({ exercise, catalog }: { exercise: DatasetExercise; catalog: DatasetCatalog }) {
+  const labels = catalog.taxonomy.labels?.en ?? catalog.taxonomy
+  const label = (section: string, value: string) => labels[section]?.[value] ?? value
+  const facts: [string, string][] = [
+    ['Músculos principales', exercise.muscles.primary.map(v => label('muscles', v)).join(', ')],
+    ...(exercise.muscles.secondary.length ? [['Músculos secundarios', exercise.muscles.secondary.map(v => label('muscles', v)).join(', ')] as [string, string]][] : []),
+    ...(exercise.equipment.length ? [['Equipamiento', exercise.equipment.map(v => label('equipment', v)).join(', ')] as [string, string]][] : []),
+    ...(exercise.category && exercise.category !== 'strength' ? [['Categoría', label('categories', exercise.category)] as [string, string]][] : []),
+    ...(exercise.mechanic ? [['Mecánica', label('mechanics', exercise.mechanic)] as [string, string]][] : []),
+    ...(exercise.laterality ? [['Lados', label('laterality', exercise.laterality)] as [string, string]][] : []),
+    ...(exercise.metrics.join('+') !== 'weight+reps' ? [['Registro', exercise.metrics.map(v => label('metrics', v)).join(' + ')] as [string, string]][] : []),
+  ]
+  const variants = catalog.exercises.filter(v => v.variantOf === exercise.id)
+  const base = exercise.variantOf ? catalog.byId.get(exercise.variantOf) : undefined
+  const link = (e: DatasetExercise) => <a href={`https://laurentwu.github.io/open-exercises-dataset/?lang=en#/${e.id}`} target="_blank" rel="noreferrer">{e.name}</a>
+  return <div className="card stack exercise-info">
+    <h2>Información del ejercicio</h2>
+    <dl className="exercise-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    {(base || variants.length > 0) && <section><h3>Variaciones</h3>{base && <p>Variación de: {link(base)}</p>}{variants.length > 0 && <p>{variants.map((v, i) => <span key={v.id}>{i > 0 ? ', ' : ''}{link(v)}</span>)}</p>}</section>}
+    {exercise.steps.length > 0 && <section><h3>Pasos</h3><ol>{exercise.steps.map((step, i) => <li key={i}>{step}</li>)}</ol></section>}
+    {exercise.tips.length > 0 && <section><h3>Consejos</h3><ul>{exercise.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul></section>}
+    <p className="tiny muted">Fuente: Open Exercises Dataset · CC BY 4.0</p>
+  </div>
+}
+
 const RANGES = [['90', '3 meses'], ['365', '1 año'], ['0', 'Todo']] as const
 /** Tabla en vivo de Strength Level (solo app instalada), con caché de 30 días; si no, tabla incluida. */
 function useThresholds(slug: string | null, kg: number | null) {
@@ -51,21 +137,20 @@ function useThresholds(slug: string | null, kg: number | null) {
 export function ExerciseDetail({ id }: { id: number }) {
   const v = useDB(), [name, group] = ru.exerciseMeta(id), [metric, setMetric] = useState('1'), [range, setRange] = useState<'90' | '365' | '0'>('365'), [edit, setEdit] = useState(false), [match, setMatch] = useState(false), [q, setQ] = useState('')
   const [kg, kgDate] = fu.lastBodyweight(), slug = name ? fu.matchFor(id, name) : null, bounds = useThresholds(slug, kg)
+  const dataset = useDatasetExercise(id, name)
   const data = useMemo(() => chartSeries(id), [id, v])
   if (!name) return <p className="empty">Selecciona un ejercicio.</p>
-  const m = Number(metric), rel = m === 2, vals = rel ? data.metrics[1].map(x => (kg ? x / kg : NaN)) : data.metrics[m], best = Math.max(0, ...data.metrics[1])
-  const reps = slug ? fu.INDEX[slug].measure === 'reps' : false, [level, next] = fu.levelFor(best, bounds), video = fu.videoFor(id, name), unit = [0, 1, 7].includes(m) ? 'kg' : m === 9 ? '%' : ''
+  const m = Number(metric), rel = m === 2, vals = rel ? data.metrics[1].map(x => (kg ? x / kg : NaN)) : data.metrics[m]
+  const reps = slug ? fu.INDEX[slug].measure === 'reps' : false
+  const chartRefs: [number, string][] = slug && !reps ? bounds.map((value, i) => [value, fu.LEVELS[i]]) : []
+  const video = fu.videoFor(id, name), unit = [0, 1, 7].includes(m) ? 'kg' : m === 9 ? '%' : ''
   return <div className="stack">
     <div className="row between"><div className="grow"><h1>{name}</h1><p className="small muted">{group}</p></div><button className="btn plain" onClick={() => setEdit(true)}>Editar</button></div>
     <div className="card"><ExerciseImage id={id} name={name} className="wide" /><div className="row" style={{ marginTop: 12 }}><a className="btn full" href={video.url} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{video.saved ? 'Ver técnica' : 'Buscar técnica'}</a></div></div>
     <div className="row"><select className="input" aria-label="Métrica" value={metric} onChange={e => setMetric(e.target.value)}>{METRICS.map((x, i) => <option key={x} value={i}>{x}</option>)}</select></div>
     <Seg value={range} options={RANGES} onChange={setRange} />
-    <div className="card"><Chart lines={[{ label: METRICS[m], dates: data.dates, vals }]} unit={unit} dec={rel ? 2 : 1} from={cutoffFor(data.dates, Number(range))} /></div>
-    <div className="card stack"><div className="row between"><h2>Nivel de fuerza</h2><button className="btn plain small" onClick={() => setMatch(true)}>Cambiar ficha</button></div>
-      {!slug ? <p className="small muted">Sin ficha equivalente en Strength Level.</p> : !kg ? <p className="small muted">Registra tu peso corporal para calcularlo.</p> : reps ? <p className="small muted">Esta ficha mide repeticiones, no carga; no se compara con el 1RM.</p> : !bounds.length ? <p className="small muted">No hay tabla disponible para {nf(kg)} kg{native ? '' : ' en el navegador'}.</p> : <>
-        <p>{best > 0 ? <><b>{level}</b> <span className="muted num">· 1RM {nf(best)} kg{next !== null && ` · faltan ${nf(next - best)} kg`}</span></> : <span className="muted">Aún sin series registradas.</span>}</p>
-        <table className="table num"><tbody>{fu.LEVELS.map((l, i) => <tr key={l}><td style={{ color: l === level ? 'var(--accent)' : undefined }}>{l}</td><td style={{ textAlign: 'right' }}>{nf(bounds[i])} kg</td></tr>)}</tbody></table><p className="tiny muted">{st.getSetting('strengthlevel_gender') === 'female' ? 'Mujeres' : 'Hombres'}, {nf(kg)} kg de peso ({dmy(kgDate!)}).</p></>}
-      <a className="small" style={{ color: 'var(--accent)' }} href={fu.strengthUrl(id, name)} target="_blank" rel="noreferrer">{slug ? `${fu.INDEX[slug].name} en Strength Level` : 'Buscar en Strength Level'}</a></div>
+    <div className="card"><Chart lines={[{ label: METRICS[m], dates: data.dates, vals }]} unit={unit} dec={rel ? 2 : 1} refs={chartRefs} from={cutoffFor(data.dates, Number(range))} /></div>
+    {dataset.exercise ? <DatasetInfo exercise={dataset.exercise} catalog={dataset.catalog!} /> : <div className="card"><h2>Información del ejercicio</h2><p className="small muted">{dataset.loading ? 'Cargando ficha técnica…' : 'No hay una ficha GIF asociada a este ejercicio en Open Exercises Dataset.'}</p></div>}
     {edit && <Edit id={id} onClose={() => setEdit(false)} />}
     {match && <Sheet title="Ficha de Strength Level" onClose={() => setMatch(false)}><input className="input" placeholder="Buscar en inglés" value={q} onChange={e => setQ(e.target.value)} /><div className="list">
       {([['', 'Automática'], ['-', 'Ninguna'], ...Object.entries(fu.INDEX).filter(([, x]) => norm(x.name).includes(norm(q))).slice(0, 50).map(([s, x]) => [s, x.name])] as [string, string][]).map(([s, l]) => <button key={s} className="item" onClick={() => { st.setSetting(`strengthlevel_match:${id}`, s); setMatch(false) }}>{l}</button>)}</div></Sheet>}
