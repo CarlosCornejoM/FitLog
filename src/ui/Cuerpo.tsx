@@ -69,7 +69,6 @@ function bodyEquations(metric: string, eq: string | null): string[] {
   const out: string[] = []
   const butt = h && wrist && ankle ? cu.buttPotential(h, wrist, ankle) : null
   if (metric === cu.WEIGHT_METRIC && butt) {
-    const H = h! / 2.54, W = wrist! / 2.54, A = ankle! / 2.54
     out.push(`Casey Butt · masa magra (kg) = H^1,5 × (√W / 22,667 + √A / 17,0104) × (1 + %grasa / 224) × 0,45359237; H, W y A se expresan en pulgadas. Referencia mostrada: ${nf(butt.lbm, 1)} kg de masa magra a 10 % de grasa.`)
     out.push(`Peso de referencia = masa magra / (1 − 0,10) = ${nf(butt.lbm, 1)} / 0,90 = ${nf(butt.weight, 1)} kg.`)
     out.push('La referencia estatura − 100 es solo un escenario orientativo; no es un límite fisiológico.')
@@ -104,7 +103,9 @@ function bodyEquations(metric: string, eq: string | null): string[] {
   if (metric === 'IMC') out.push('IMC = peso (kg) / estatura(m)^2.')
   if (metric === 'Cintura / estatura') out.push('Relación cintura/estatura = circunferencia de cintura / estatura; ambas en la misma unidad.')
   if (!out.length) out.push('Esta serie muestra mediciones registradas directamente. No se aplica una ecuación de estimación a los valores observados.')
-  if (eq && !bf[method] && !method.includes('BIA') && !out.length) out.push(`Método usado: ${eq}.`)
+  if (method.includes('BIA') && metric !== '% grasa') out.push('El porcentaje de grasa utilizado como dato base procede de bioimpedancia de la báscula; no es una medición DXA.')
+  if (!out.length && eq) out.push(`Serie calculada con el método: ${eq}. Consulta la ficha de composición corporal para ver los datos de entrada conservados.`)
+  if (!out.length) out.push('Esta serie muestra mediciones registradas directamente. No se aplica una ecuación de estimación a los valores observados.')
   return [...new Set(out)]
 }
 
