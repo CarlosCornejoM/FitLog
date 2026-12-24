@@ -39,12 +39,6 @@ export const toast = (text: string, bad = false) => show({ text, bad })
 export const fail = (e: unknown) => toast((e as Error)?.message || 'No se pudo completar.', true)
 /** Ejecuta y muestra el error, si lo hay. */
 export const attempt = (fn: () => unknown) => { try { const r = fn(); if (r instanceof Promise) r.catch(fail) } catch (e) { fail(e) } }
-export function Toasts() {
-  const [m, set] = useState<{ text: string; bad: boolean } | null>(null)
-  show = set
-  useEffect(() => { if (!m) return; const t = setTimeout(() => set(null), m.bad ? 5000 : 2600); return () => clearTimeout(t) }, [m])
-  return m && <div className={'toast' + (m.bad ? ' bad' : '')} role="status" onClick={() => set(null)}>{m.text}</div>
-}
 
 /** Botón destructivo: pide un segundo toque. */
 export function Danger({ label, onConfirm }: { label: string; onConfirm: () => unknown }) {
@@ -62,7 +56,16 @@ export function BlobImage({ path, className, alt = '' }: { path: string; classNa
 }
 export function ExerciseImage({ id, name, className }: { id: number; name: string; className: string }) {
   const i = exerciseImage(id, name)
-  return i?.path ? <BlobImage path={i.path} className={className} /> : i?.url ? <img src={i.url} loading="lazy" className={className} alt="" /> : className === 'thumb' ? <div className={className + ' none'}><Icon name="entreno" /></div> : null
+  const [fallback, setFallback] = useState(false), [broken, setBroken] = useState(false)
+  useEffect(() => { setFallback(false); setBroken(false) }, [id, name])
+  if (i.path) return <BlobImage path={i.path} className={className} />
+  const src = fallback ? i.fallbackUrl : i.url
+  if (src && !broken) return <img src={src} loading="lazy" className={className} alt="" onError={() => {
+    if (!fallback && i.fallbackUrl) setFallback(true)
+    else setBroken(true)
+  }} />
+  if (className === 'thumb') return <a className={className + ' none'} href={i.searchUrl} target="_blank" rel="noopener noreferrer" title={`Buscar imágenes de ${name} en Google`} aria-label={`Buscar imágenes de ${name} en Google`}><Icon name="buscar" /></a>
+  return null
 }
 const WIDE = window.matchMedia('(min-width:960px)')
 export const useWide = () => useSyncExternalStore(f => { WIDE.addListener(f); return () => WIDE.removeListener(f) }, () => WIDE.matches)
