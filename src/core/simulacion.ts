@@ -2,7 +2,7 @@
 import { Random } from './azar'
 import { buttPotential, FAT_RANGE, kvFloat, roundScale } from './cuerpo'
 import { addDays, weekday, type ISO } from './fechas'
-import { loadBodyPeriods, serializeBodyPeriods } from './analitica'
+import { loadBodyPeriods, parseBodyPeriods, serializeBodyPeriods } from './analitica'
 import { round } from './py'
 import { protocolStart, state, workoutFor } from './rutina'
 import * as st from './storage'
