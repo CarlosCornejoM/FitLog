@@ -2,7 +2,7 @@
 import { Random } from './azar'
 import { buttPotential, FAT_RANGE, kvFloat, roundScale } from './cuerpo'
 import { addDays, weekday, type ISO } from './fechas'
-import { defaultBodyPeriods, parseBodyPeriods, serializeBodyPeriods } from './analitica'
+import { loadBodyPeriods, serializeBodyPeriods } from './analitica'
 import { round } from './py'
 import { protocolStart, state, workoutFor } from './rutina'
 import * as st from './storage'
@@ -111,10 +111,9 @@ export const loadSimulation = (): Loaded => st.tx(() => st.muted(() => {
   wipe()
   const start = protocolStart()
   // Las etapas guardadas gobiernan el modelo: ya no se simula con un ciclo fijo separado.
-  const currentPeriods = st.getSetting('body_periods').trim()
-  let periods: ReturnType<typeof parseBodyPeriods> = []
-  try { periods = parseBodyPeriods(currentPeriods) } catch { /* plan inválido: se usa el predeterminado */ }
-  if (!periods.length) periods = defaultBodyPeriods(start)
+  // Usa el mismo plan expandido que muestra el editor: una etapa aislada
+  // se conserva y se completa con los ciclos posteriores del plan inicial.
+  let periods = loadBodyPeriods(start)
   // Desplaza el calendario completo conservando orden, tipos, duraciones y pausas,
   // de modo que la primera etapa coincida exactamente con el inicio simulado.
   const shift = Math.round((new Date(start + 'T00:00:00Z').getTime() - new Date(periods[0][1] + 'T00:00:00Z').getTime()) / 86400000)
