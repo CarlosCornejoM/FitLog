@@ -53,7 +53,7 @@ textarea.input{height:auto;padding:12px 14px;line-height:1.45;resize:vertical}.i
 @keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0}}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(80px + var(--bottom));max-width:440px;margin:0 auto;background:#2b2b30;border-radius:14px;padding:13px 16px;z-index:40;font-size:15px;animation:up .2s}.toast.bad{color:var(--danger)}
 .switch{width:50px;height:30px;border-radius:15px;background:#3a3a40;position:relative;flex:none;transition:background .15s}.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:transform .15s}.switch.on{background:var(--s1)}.switch.on i{transform:translateX(20px)}
-.chart{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:var(--muted);font-size:11.5px}
+.chart{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.chart:active{cursor:grabbing}.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:var(--muted);font-size:11.5px}
 .tip{position:absolute;top:0;background:#2b2b30;border-radius:10px;padding:7px 10px;font-size:13px;pointer-events:none;white-space:nowrap;max-width:240px}.tip b{font-weight:600}.key{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
 .legend{display:flex;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}.legend span{margin-right:14px}
 .table{width:100%;border-collapse:collapse;font-size:14px}.table th{font-weight:500;color:var(--muted);text-align:left}.table td,.table th{padding:8px 8px 8px 0;vertical-align:top}.scroll{overflow:auto;max-height:340px}
@@ -95,3 +95,11 @@ textarea.input{height:auto;padding:12px 14px;line-height:1.45;resize:vertical}.i
 .exercise-facts dt{font-size:12px;color:var(--muted)}
 .exercise-facts dd{margin:2px 0 0;font-size:14px;font-weight:550}
 @media(max-width:420px){.exercise-facts{grid-template-columns:1fr}}
+
+.stage-editor{display:flex;flex-direction:column;gap:12px}
+.stage-editor>.row{margin:0}
+.stage-types{display:flex;flex-wrap:wrap;gap:8px}
+.stage-types .btn{min-height:38px;padding:0 12px;font-size:13px}
+.stage-editor .grid2{margin:0}
+.nutrition-stats{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart-hint{margin-top:8px}
