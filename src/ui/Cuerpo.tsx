@@ -6,6 +6,7 @@ import * as cu from '../core/cuerpo'
 import GUIAS from '../core/datos/guias.json'
 import { dmy, human, isDate, today, type ISO } from '../core/fechas'
 import * as st from '../core/storage'
+import { simulationStart } from '../core/simulacion'
 import { attempt, BlobImage, Danger, Field, FileButton, Head, IconButton, nf, Num, plus, Seg, Sheet, Stat, toast, useWide } from './base'
 import { Chart, type Line } from './Grafico'
 
@@ -40,9 +41,71 @@ function FatForm({ date, set }: { date: ISO; set: (d: ISO) => void }) {
 export function Reference({ done }: { done?: () => void }) {
   const keys = [['height_cm', 'Estatura (cm)', 100, 250], ['age', 'Edad', 10, 110], ['wrist_cm', 'Muñeca (cm)', 5, 40], ['ankle_cm', 'Tobillo (cm)', 5, 60], ['manual_bf', 'Grasa manual (%)', 3, 60]] as const
   const [f, setF] = useState<Record<string, string>>(Object.fromEntries(keys.map(([k]) => [k, st.getSetting(k)]))), [sex, setSex] = useState(st.getSetting('strengthlevel_gender', 'male'))
-  return <><Field label="Sexo (tablas de fuerza y ecuaciones)"><select className="input" value={sex} onChange={e => setSex(e.target.value)}><option value="male">Hombre</option><option value="female">Mujer</option></select></Field>
+  const potential = useMemo(() => {
+    const h = Number(f.height_cm?.replace(',', '.')), wrist = Number(f.wrist_cm?.replace(',', '.')), ankle = Number(f.ankle_cm?.replace(',', '.'))
+    if (sex !== 'male' || !(h > 0 && wrist > 0 && ankle > 0)) return null
+    try { return cu.buttPotential(h, wrist, ankle) } catch { return null }
+  }, [f, sex])
+  const labels: Record<string, string> = { chest: 'Pecho', biceps: 'Brazo', forearm: 'Antebrazo', neck: 'Cuello', thigh: 'Muslo', calf: 'Pantorrilla' }
+  return <div className="stack"><Field label="Sexo (tablas de fuerza y ecuaciones)"><select className="input" value={sex} onChange={e => setSex(e.target.value)}><option value="male">Hombre</option><option value="female">Mujer</option></select></Field>
     <div className="grid2">{keys.map(([k, l]) => <Num key={k} label={l} value={f[k]} onChange={v => setF({ ...f, [k]: v })} />)}</div>
-    <button className="btn main full" onClick={() => attempt(() => { const v = keys.map(([k, l, a, b]) => [k, cu.optionalNumber(f[k], a, b, l)] as const); st.tx(() => { v.forEach(([k, n]) => st.setSetting(k, n ?? '')); st.setSetting('strengthlevel_gender', sex) }); toast('Datos guardados'); done?.() })}>Guardar</button></>
+    <p className="tiny muted">Para estimar potencial muscular, mide la circunferencia de la muñeca y del tobillo sobre la zona ósea, sin apretar la cinta.</p>
+    {potential ? <div className="card stack">
+      <h3>Referencias estimadas por estructura ósea</h3>
+      <div className="grid2">
+        <Stat label="Peso estimado máx. (10 % grasa)" value={nf(potential.weight, 1)} unit="kg" />
+        <Stat label="Masa magra estimada" value={nf(potential.lbm, 1)} unit="kg" />
+      </div>
+      <div className="grid2">{Object.entries(potential.circ).map(([k, v]) => <Stat key={k} label={`${labels[k]} · referencia`} value={nf(v, 1)} unit="cm" />)}</div>
+      {potential.warn.map(w => <p key={w} className="tiny muted">{w}</p>)}
+      <p className="tiny muted">Modelo Casey Butt: utiliza estatura, muñeca y tobillo. Son estimaciones de potencial muscular, no límites anatómicos ni garantías de resultado. Las referencias disponibles aparecen como líneas horizontales en los gráficos correspondientes.</p>
+    </div> : <p className="tiny muted">Completa estatura, muñeca y tobillo para calcular las referencias. El modelo Casey Butt disponible en FitLog está formulado para hombres.</p>}
+    <button className="btn main full" onClick={() => attempt(() => { const v = keys.map(([k, l, a, b]) => [k, cu.optionalNumber(f[k], a, b, l)] as const); st.tx(() => { v.forEach(([k, n]) => st.setSetting(k, n ?? '')); st.setSetting('strengthlevel_gender', sex) }); toast('Datos guardados'); done?.() })}>Guardar</button></div>
+}
+
+
+function bodyEquations(metric: string, eq: string | null): string[] {
+  const h = cu.kvFloat('height_cm'), wrist = cu.kvFloat('wrist_cm'), ankle = cu.kvFloat('ankle_cm')
+  const out: string[] = []
+  const butt = h && wrist && ankle ? cu.buttPotential(h, wrist, ankle) : null
+  if (metric === cu.WEIGHT_METRIC && butt) {
+    const H = h! / 2.54, W = wrist! / 2.54, A = ankle! / 2.54
+    out.push(`Casey Butt · masa magra (kg) = H^1,5 × (√W / 22,667 + √A / 17,0104) × (1 + %grasa / 224) × 0,45359237; H, W y A se expresan en pulgadas. Referencia mostrada: ${nf(butt.lbm, 1)} kg de masa magra a 10 % de grasa.`)
+    out.push(`Peso de referencia = masa magra / (1 − 0,10) = ${nf(butt.lbm, 1)} / 0,90 = ${nf(butt.weight, 1)} kg.`)
+    out.push('La referencia estatura − 100 es solo un escenario orientativo; no es un límite fisiológico.')
+  }
+  const site = metric.replace(' (cm)', '')
+  const formulas: Record<string, string> = {
+    Pecho: 'Pecho (cm) = (1,6817 × muñeca + 1,3759 × tobillo + 0,3314 × estatura) × 2,54.',
+    Brazo: 'Brazo (cm) = (1,2033 × muñeca + 0,1236 × estatura) × 2,54.',
+    Antebrazo: 'Antebrazo (cm) = (0,9626 × muñeca + 0,0989 × estatura) × 2,54.',
+    Cuello: 'Cuello (cm) = (1,1424 × muñeca + 0,1236 × estatura) × 2,54.',
+    Muslo: 'Muslo (cm) = (1,3868 × tobillo + 0,1805 × estatura) × 2,54.',
+    Pantorrilla: 'Pantorrilla (cm) = (0,9298 × tobillo + 0,121 × estatura) × 2,54.'
+  }
+  if (formulas[site] && butt) out.push(`Casey Butt · ${formulas[site]} Las medidas óseas y la estatura se convierten de cm a pulgadas antes de aplicar el modelo.`)
+  const method = (eq ?? '').replace(/^Calculado · /, '').replace(/^Guardada · /, '')
+  const bf: Record<string, string> = {
+    'US Navy': '% grasa = 495 / (1,0324 − 0,19077 × log10(cintura − cuello) + 0,15456 × log10(estatura)) − 450. Cintas y estatura en cm.',
+    YMCA: '% grasa = [−98,42 + 4,15 × cintura(in) − 0,082 × peso(lb)] / peso(lb) × 100.',
+    RFM: '% grasa = 64 − 20 × estatura / cintura. Estatura y cintura en la misma unidad.',
+    'Taylor 2024 · abdomen+peso': '% grasa = −27,05 + 2,06 × abdomen(in) − 0,12 × peso(lb).',
+    'Taylor 2024 · abdomen+cadera+peso': '% grasa = −41,39 + 1,89 × abdomen(in) + 0,74 × cadera(in) − 0,17 × peso(lb).',
+    'Deurenberg (adultos)': '% grasa = 1,2 × IMC + 0,23 × edad − 16,2. Fórmula de adultos; la estimación no es DXA.'
+  }
+  if (bf[method]) out.push(bf[method])
+  if (metric === '% grasa' && method.includes('BIA')) out.push('El porcentaje procede de bioimpedancia de la báscula; no se calcula con una ecuación de FitLog y no equivale a DXA.')
+  if (metric === 'Masa magra (kg)') out.push('Masa magra (kg) = peso × (1 − % grasa / 100).')
+  if (metric === 'Masa grasa (kg)') out.push('Masa grasa (kg) = peso × % grasa / 100.')
+  if (metric === 'FFMI' || metric === 'FFMI normalizado') {
+    out.push('FFMI = masa magra (kg) / estatura(m)^2.')
+    if (metric === 'FFMI normalizado') out.push('FFMI normalizado = FFMI + 6,3 × (1,8 − estatura en m).')
+  }
+  if (metric === 'IMC') out.push('IMC = peso (kg) / estatura(m)^2.')
+  if (metric === 'Cintura / estatura') out.push('Relación cintura/estatura = circunferencia de cintura / estatura; ambas en la misma unidad.')
+  if (!out.length) out.push('Esta serie muestra mediciones registradas directamente. No se aplica una ecuación de estimación a los valores observados.')
+  if (eq && !bf[method] && !method.includes('BIA') && !out.length) out.push(`Método usado: ${eq}.`)
+  return [...new Set(out)]
 }
 
 const RANGES = [['90', '3 meses'], ['365', '1 año'], ['0', 'Todo']] as const
@@ -50,7 +113,7 @@ function Evolution() {
   const v = useDB(), rows = useMemo(cu.bodyRows, [v]), { series, source } = useMemo(() => cu.bodyMetrics(rows), [rows])
   const [name, setName] = useState(cu.WEIGHT_METRIC), [range, setRange] = useState<'90' | '365' | '0'>('365'), [extra, setExtra] = useState<string[]>([]), [weekly, setWeekly] = useState(false)
   const s = series.get(name) ?? series.get(cu.WEIGHT_METRIC)!, weight = name === cu.WEIGHT_METRIC, from = cu.cutoffFor(s.dates, Number(range))
-  const bands = useMemo(() => (rows.length ? an.computeBodyPeriods(an.loadBodyPeriods(rows[0][0]), rows.map(r => r[0]), rows.map(r => r[1])) : []), [rows])
+  const bands = useMemo(() => (rows.length ? an.computeBodyPeriods(an.loadBodyPeriods(simulationStart() ?? rows[0][0]), rows.map(r => r[0]), rows.map(r => r[1])) : []), [rows])
   const lines: Line[] = [{ label: s.base_label ?? name, dates: s.dates, vals: s.vals, dots: s.meas }, ...s.calc.filter(c => extra.includes(c.label) && c.label !== s.eq).slice(0, 2).map(c => ({ label: c.label, dates: c.dates, vals: c.vals, lower: c.lower, upper: c.upper, dots: c.mask }))]
   if (weight && weekly) { const w = new Map<ISO, number[]>(); s.dates.forEach((d, i) => { const m = an.mondayOf(d); w.set(m, [...(w.get(m) ?? []), s.vals[i]]) }); lines[0] = { label: 'Media semanal', dates: [...w.keys()], vals: [...w.values()].map(x => x.reduce((a, b) => a + b, 0) / x.length) } }
   const cur = bands.find(b => b.d0 <= today() && today() < b.d1), deltas = cu.periodDeltas(bands, s)
@@ -58,7 +121,7 @@ function Evolution() {
   return <div className="stack">
     <select className="input" aria-label="Métrica" value={name} onChange={e => { setName(e.target.value); setExtra([]) }}>{[...series.keys()].map(k => <option key={k}>{k}</option>)}</select>
     <Seg value={range} options={RANGES} onChange={setRange} />
-    <div className="card"><Chart lines={lines} unit={s.unit} dec={s.dec} refs={s.refs} from={from} areas={weight ? bands.map(b => ({ from: b.d0, low: b.low.map(x => Math.min(...x)), high: b.high.map(x => Math.max(...x)), target: b.target })) : []} />
+    <div className="card"><Chart lines={lines} unit={s.unit} dec={s.dec} refs={s.refs} from={from} equations={bodyEquations(name, s.eq)} areas={weight ? bands.map(b => ({ from: b.d0, low: b.low.map(x => Math.min(...x)), high: b.high.map(x => Math.max(...x)), target: b.target })) : []} />
       {weight && <button className="btn plain small" onClick={() => setWeekly(!weekly)}>{weekly ? 'Ver pesajes' : 'Ver media semanal'}</button>}</div>
     {!weight && !s.direct && source && <p className="tiny muted">{source}</p>}
     {s.calc.some(c => c.label !== s.eq) && <div className="card"><h2>Comparar ecuaciones</h2><p className="tiny muted">Hasta dos a la vez.</p>{s.calc.filter(c => c.label !== s.eq).map(c => <label key={c.label} className="row small" style={{ minHeight: 40 }}><input type="checkbox" checked={extra.includes(c.label)} disabled={!extra.includes(c.label) && extra.length >= 2} onChange={e => setExtra(e.target.checked ? [...extra, c.label] : extra.filter(x => x !== c.label))} /><span className="grow">{c.label}</span>{c.rmse && <span className="muted">± {nf(c.rmse)} pp</span>}</label>)}</div>}
