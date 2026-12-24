@@ -1,5 +1,6 @@
 /** Imágenes: se guardan en el teléfono y se suben a Vercel Blob cuando hay conexión. */
 import catalogo from '../core/datos/catalogo'
+import exerciseGifs from '../core/datos/ejercicios-media'
 import type { ISO } from '../core/fechas'
 import * as st from '../core/storage'
 import { idb } from './idb'
@@ -69,11 +70,17 @@ export async function deleteExerciseImage(name: string) {
 }
 
 const LAST = catalogo.exs[catalogo.exs.length - 1][0], NONE = new Set(catalogo.sinImagen)
-/** Imagen propia (Blob) o la del catálogo incluida en la app. */
-export function exerciseImage(id: number, name: string): { path?: string; url?: string } | null {
+const EXERCISE_MEDIA_REV = '02e4fd1a676455a4a7624d8d2d96cb8e2fd59e70'
+const EXERCISE_MEDIA_BASE = `https://raw.githubusercontent.com/laurentwu/open-exercises-dataset/${EXERCISE_MEDIA_REV}/media/`
+/** Imagen propia; después GIF/WebP del catálogo abierto; finalmente WebP antiguo local. */
+export function exerciseImage(id: number, name: string): { path?: string; urls?: string[] } | null {
   const own = st.query('SELECT path FROM exercise_images WHERE k=?', [`exercise:${name}`])[0]?.[0]
   if (own) return { path: own }
-  return id >= 1 && id <= LAST && !NONE.has(id) ? { url: `./catalogo/${id}.webp` } : null
+  const urls: string[] = []
+  const mediaId = exerciseGifs[id]
+  if (mediaId) urls.push(`${EXERCISE_MEDIA_BASE}${mediaId}.gif`, `${EXERCISE_MEDIA_BASE}${mediaId}.webp`)
+  if (id >= 1 && id <= LAST && !NONE.has(id)) urls.push(`./catalogo/${id}.webp`)
+  return urls.length ? { urls } : null
 }
 
 const urls = new Map<string, Promise<string>>()
