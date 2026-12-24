@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useDB } from '../app/estado'
 import { saveFile } from '../app/nativo'
 import { post } from '../app/red'
@@ -11,6 +11,7 @@ import { byId, selectedId, periods } from '../core/rutina'
 import * as st from '../core/storage'
 import { attempt, Danger, Head, IconButton, nf, Seg, Sheet, Stat } from './base'
 import { Markdown } from './Markdown'
+import { simulationStart } from '../core/simulacion'
 import { VolumeBars } from './Volumen'
 
 function Volume() {
@@ -24,13 +25,32 @@ function Volume() {
 const range = (a: number | null, b: number | null) => (a === null || b === null ? undefined : `${nf(a, 0)}–${nf(b, 0)} g`)
 function Nutrition() {
   useDB()
-  const t = nu.automaticTargets(today()), phase = st.getSetting('nutrition_phase'), planned = st.getSetting('body_periods').trim() !== ''
+  const t = nu.automaticTargets(today()), phase = st.getSetting('nutrition_phase'), planned = st.getSetting('body_periods').trim() !== '' || simulationStart() !== null
+  const [formulaOpen, setFormulaOpen] = useState(false), hold = useRef<number | null>(null)
+  const clearHold = () => { if (hold.current !== null) window.clearTimeout(hold.current); hold.current = null }
+  const startHold = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    clearHold(); hold.current = window.setTimeout(() => setFormulaOpen(true), 600)
+  }
   if (!t) return <p className="empty">Registra tu peso para calcular tus objetivos.</p>
-  return <div className="stack"><div className="stats"><Stat label="Energía" value={nf(t.kcal_goal, 0)} unit="kcal" note={t.kcal_low !== null ? `${nf(t.kcal_low, 0)}–${nf(t.kcal_high, 0)}` : undefined} /><Stat label="Proteína" value={nf(t.protein_g, 0)} unit="g" note={range(t.protein_min_g, t.protein_max_g)} /><Stat label="Carbohidratos" value={nf(t.carbs_g, 0)} unit="g" note={range(t.carbs_min_g, t.carbs_max_g)} /><Stat label="Grasa" value={nf(t.fat_g, 0)} unit="g" note={range(t.fat_min_g, t.fat_max_g)} /></div>
-    <div className="card"><h2>{nu.PHASES[t.phase].name}</h2><p className="small muted">{t.phase_source}</p><p className="small muted" style={{ marginTop: 8 }}>Son objetivos recomendados, no consumo registrado. {t.energy_source}.</p></div>
-    {!planned && <><h3>Estrategia preferida</h3><Seg value={phase} options={[['', 'Automática'], ['bulk', 'Volumen'], ['maintain', 'Mantener'], ['cut', 'Definición']]} onChange={v => st.setSetting('nutrition_phase', v)} /><p className="tiny muted">Las etapas del plan corporal tienen prioridad sobre esta preferencia.</p></>}</div>
+  const equations = nu.nutritionEquations(t)
+  return <div className="stack">
+    <div className="stats nutrition-stats" onPointerDown={startHold} onPointerUp={clearHold} onPointerLeave={clearHold} onContextMenu={e => { e.preventDefault(); setFormulaOpen(true) }}>
+      <Stat label="Energía" value={nf(t.kcal_goal, 0)} unit="kcal" note={t.kcal_low !== null ? `${nf(t.kcal_low, 0)}–${nf(t.kcal_high, 0)}` : undefined} />
+      <Stat label="Proteína" value={nf(t.protein_g, 0)} unit="g" note={range(t.protein_min_g, t.protein_max_g)} />
+      <Stat label="Carbohidratos" value={nf(t.carbs_g, 0)} unit="g" note={range(t.carbs_min_g, t.carbs_max_g)} />
+      <Stat label="Grasa" value={nf(t.fat_g, 0)} unit="g" note={range(t.fat_min_g, t.fat_max_g)} />
+    </div>
+    <div className="row between"><p className="tiny muted">Mantén presionados los objetivos para ver las ecuaciones y supuestos.</p><button className="btn plain small" onClick={() => setFormulaOpen(true)}>Ver ecuaciones</button></div>
+    <div className="card"><h2>{nu.PHASES[t.phase].name}</h2><p className="small muted">{t.phase_source}</p><p className="small muted" style={{ marginTop: 8 }}>Son objetivos recomendados, no consumo registrado. {t.energy_source}.</p>
+      <p className="tiny muted" style={{ marginTop: 8 }}>Peso de referencia: {nf(t.weight_kg, 2)} kg · entrenamiento: {t.training.sessions_28d} sesiones en 28 días{t.bmr ? ` · BMR de báscula del ${t.bmr.date}` : ' · sin BMR reciente'}.</p>
+    </div>
+    {!planned && <><h3>Estrategia preferida</h3><Seg value={phase} options={[['', 'Automática'], ['bulk', 'Volumen'], ['maintain', 'Mantener'], ['cut', 'Definición']]} onChange={v => st.setSetting('nutrition_phase', v)} /><p className="tiny muted">Las etapas del plan corporal tienen prioridad sobre esta preferencia.</p></>}
+    {formulaOpen && <Sheet title="Cálculo de objetivos nutricionales" onClose={() => setFormulaOpen(false)}>
+      <div className="stack">{equations.map((line, i) => <p className="small" key={i}>{line}</p>)}</div>
+    </Sheet>}
+  </div>
 }
-
 function AI() {
   useDB()
   const [scale, setScale] = useState<Scale>('Todo el historial'), [detail, setDetail] = useState<'profundo' | 'rapido'>('profundo'), [q, setQ] = useState(''), [busy, setBusy] = useState(false), [open, setOpen] = useState<number | null>(null), [part, setPart] = useState('0'), [ask, setAsk] = useState(false)
