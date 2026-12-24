@@ -81,3 +81,17 @@ textarea.input{height:auto;padding:12px 14px;line-height:1.45;resize:vertical}.i
 .item:hover,.ex>button:hover,.side button:hover,.day:hover{background:var(--raised)}.btn:hover{opacity:.88}.rest .clock{font-size:220px}.md{max-width:760px}
 }
 .login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}.login form,.login>div{width:100%;max-width:360px}
+
+/* Ficha técnica del Open Exercises Dataset */
+.exercise-info{line-height:1.5}
+.exercise-info h2{margin:0 0 4px}
+.exercise-info h3{font-size:15px;margin:8px 0 6px}
+.exercise-info section{margin-top:8px}
+.exercise-info ol,.exercise-info ul{padding-left:22px;margin:6px 0 0}
+.exercise-info li{margin:0 0 7px;color:var(--muted);font-size:14px}
+.exercise-info a{color:var(--accent);text-decoration:none}
+.exercise-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:4px 0}
+.exercise-facts div{min-width:0}
+.exercise-facts dt{font-size:12px;color:var(--muted)}
+.exercise-facts dd{margin:2px 0 0;font-size:14px;font-weight:550}
+@media(max-width:420px){.exercise-facts{grid-template-columns:1fr}}
