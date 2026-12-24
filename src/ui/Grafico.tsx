@@ -47,15 +47,6 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
   let domainMin = xs[0] ?? 0, domainMax = xs[xs.length - 1] ?? 1
   if (domainMin === domainMax) { domainMin -= 3; domainMax += 3 }
   const domainSpan = domainMax - domainMin
-  const clampView = (v: View): View => {
-    const span = Math.max(domainSpan / 1000, Math.min(v.x1 - v.x0, domainSpan * 1.2))
-    const min = domainMin - domainSpan * 0.1, max = domainMax + domainSpan * 0.1
-    let x0 = v.x0, x1 = x0 + span
-    if (x0 < min) { x0 = min; x1 = min + span }
-    if (x1 > max) { x1 = max; x0 = max - span }
-    const ySpan = Math.max(1e-6, Math.min(v.y1 - v.y0, Math.max(1e-6, (yBase1 - yBase0) * 1000)))
-    return { x0, x1, y0: v.y1 - ySpan, y1: v.y1 }
-  }
   const viewX = viewState ?? { x0: domainMin, x1: domainMax }
   const { x0, x1 } = viewX
   const visible = all.filter(p => p.x >= x0 && p.x <= x1)
@@ -70,6 +61,15 @@ export function Chart({ lines, unit = '', dec = 1, refs = [], areas = [], from, 
   yBase1 += pad
   const view = viewState ? { ...viewState, x0, x1 } : { x0, x1, y0: yBase0, y1: yBase1 }
   const y0 = view.y0, y1 = view.y1
+  const clampView = (v: View): View => {
+    const span = Math.max(domainSpan / 1000, Math.min(v.x1 - v.x0, domainSpan * 1.2))
+    const min = domainMin - domainSpan * 0.1, max = domainMax + domainSpan * 0.1
+    let x0 = v.x0, x1 = x0 + span
+    if (x0 < min) { x0 = min; x1 = min + span }
+    if (x1 > max) { x1 = max; x0 = max - span }
+    const ySpan = Math.max(1e-6, Math.min(v.y1 - v.y0, Math.max(1e-6, (yBase1 - yBase0) * 1000)))
+    return { x0, x1, y0: v.y1 - ySpan, y1: v.y1 }
+  }
   const X = (v: number) => L + ((v - x0) / (x1 - x0)) * plotW
   const Y = (v: number) => T + ((y1 - v) / (y1 - y0)) * (H - T - B)
   const path = (p: [number, number][]) => p.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join('')
