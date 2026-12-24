@@ -95,7 +95,7 @@ const TABLES = [['sets', 'json_array(id)'], ['body', 'json_array(date)'], ['scal
 const counts = (): Loaded => { const c = Object.fromEntries(st.query('SELECT tbl,COUNT(*) FROM _demo GROUP BY tbl')); return { sets: c.sets ?? 0, body: c.body ?? 0, meas: c.meas ?? 0 } }
 export const simulated = () => st.query('SELECT 1 FROM _demo LIMIT 1').length > 0
 export const simulationStart = (): ISO | null => {
-  const value = st.query("SELECT MIN(json_extract(pk,'$[0]')) FROM _demo WHERE tbl='body'")[0]?.[0]
+  const value = st.query("SELECT json_extract(pk,'$[1]') FROM _demo WHERE tbl='meta' AND json_extract(pk,'$[0]')='simulation_start' LIMIT 1")[0]?.[0]
   return typeof value === 'string' ? value as ISO : null
 }
 const wipe = () => { for (const [t, pk] of TABLES) st.con.run(`DELETE FROM ${t} WHERE ${pk} IN (SELECT pk FROM _demo WHERE tbl='${t}')`); st.con.run('DELETE FROM _demo') }
@@ -105,7 +105,9 @@ export const clearSimulation = (): Loaded => st.tx(() => st.muted(() => { const 
 /** Carga la simulación; reemplaza la anterior y nunca pisa registros propios. */
 export const loadSimulation = (): Loaded => st.tx(() => st.muted(() => {
   wipe()
-  const start = protocolStart(), sim = simulateBody(start, st.query('SELECT w FROM body WHERE date<=? ORDER BY date DESC LIMIT 1', [start])[0]?.[0] ?? 68), scale = scaleReadings(sim)
+  const start = protocolStart()
+  st.con.run("INSERT INTO _demo(tbl,pk) VALUES('meta',?)", [JSON.stringify(['simulation_start', start])])
+  const sim = simulateBody(start, st.query('SELECT w FROM body WHERE date<=? ORDER BY date DESC LIMIT 1', [start])[0]?.[0] ?? 68), scale = scaleReadings(sim)
   const first = (st.newId() ?? st.query('SELECT COALESCE(MAX(id),0)+1 FROM sets')[0][0]) as number, rows = training(start).map((r, i) => [first + i, ...r])
   const put = (t: string, cols: string[], pk: string[], data: unknown[][]) => {
     const j = JSON.stringify(data), v = (c: string) => `json_extract(value,'$[${cols.indexOf(c)}]')`, key = `json_array(${pk.map(v).join(',')})`
